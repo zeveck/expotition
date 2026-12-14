@@ -169,10 +169,11 @@ function logo(ctx, y, size = 64) {
 }
 
 // Menu overlays: a paper card with a column of buttons.
-export function menuOverlay(title, sub, items, onBack, { w = 420, head = 0 } = {}) {
-  const bh = 50, gap = 10;
+export function menuOverlay(title, sub, items, onBack, { w = 420, head = 0, compact = false, foot = 0 } = {}) {
+  // compact: smaller buttons and title, for a long menu with lines under it (Settings), so it fits the screen.
+  const bh = compact ? 40 : 50, gap = compact ? 6 : 10, above = compact ? 66 : 96;
   const total = items.length * (bh + gap) - gap + head;
-  const top = Math.max(120, (VH - total) / 2 + 40);
+  const top = compact ? Math.round((VH - (above + total + 24 + foot)) / 2) + above : Math.max(120, (VH - total) / 2 + 40);
   const m = {
     name: 'menu', focus: 0,
     buttons: items.map(([label, act], i) => ({ label, act, x: VW / 2 - w / 2 + 30, y: top + head + i * (bh + gap), w: w - 60, h: bh })),
@@ -182,8 +183,8 @@ export function menuOverlay(title, sub, items, onBack, { w = 420, head = 0 } = {
     },
     draw(ctx) {
       ctx.fillStyle = 'rgba(30,22,15,0.5)'; ctx.fillRect(0, 0, VW, VH);
-      paper(ctx, VW / 2 - w / 2, top - 96, w, total + 126, 22);
-      text(ctx, title, VW / 2, top - 62, { size: 40, font: 'IM Fell English' });
+      paper(ctx, VW / 2 - w / 2, top - above, w, total + above + 24 + foot, 22);
+      text(ctx, title, VW / 2, top - (compact ? 38 : 62), { size: compact ? 34 : 40, font: 'IM Fell English' });
       if (sub) text(ctx, sub, VW / 2, top - 24, { size: 24, color: UI.soft, max: w - 30 });
       drawButtons(ctx, m);
     },
@@ -518,7 +519,8 @@ export function settings(onBack) {
     else if (sure === 1) { const keep = game.save.settings; game.save = freshSave(); game.save.settings = keep; persist(); sure = 2; }
   }]);
   items.push(['Back', () => onBack()]);
-  const m = menuOverlay('Settings', null, items, onBack, { w: 440 });
+  const P2 = window.gamePwa, nLines = (P2?.versionLine ? 1 : 0) + (P2?.showApp?.() && P2.iosHint?.() ? 1 : 0);
+  const m = menuOverlay('Settings', null, items, onBack, { w: 440, compact: true, foot: nLines * 24 });
   m.name = 'settings';
   const base = m.draw;
   m.draw = (ctx) => {
@@ -527,7 +529,7 @@ export function settings(onBack) {
     const lines = [];
     if (P?.showApp?.() && P.iosHint?.()) lines.push('To install, tap Share, then Add to Home Screen');
     if (P?.versionLine) lines.push(P.versionLine());
-    lines.forEach((l, i) => text(ctx, l, VW / 2, last.y + last.h + 24 + i * 24, { size: 22, color: UI.soft }));
+    lines.forEach((l, i) => text(ctx, l, VW / 2, last.y + last.h + 20 + i * 24, { size: 21, color: UI.soft }));
   };
   return m;
 }
