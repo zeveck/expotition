@@ -1,0 +1,31 @@
+{
+  "name": "log-short-snowy",
+  "claygenVersion": "2026.12.14",
+  "angle": "side",
+  "frame": [
+    344,
+    120
+  ],
+  "anchor": [
+    171,
+    109
+  ],
+  "height": 0.1613,
+  "heightPx": 101,
+  "directions": [
+    "right"
+  ],
+  "mirror": "The strips face right; flip them for left (the light flips with them).",
+  "shadow": false,
+  "clips": {
+    "still": {
+      "frames": 1,
+      "fps": 12,
+      "loop": false,
+      "files": {
+        "right": "log-short-snowy-still.png"
+      }
+    }
+  },
+  "bytes": 60976
+}

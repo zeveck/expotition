@@ -1,0 +1,46 @@
+{
+ "name": "tigger",
+ "claygenVersion": "2026.12.14",
+ "angle": "side",
+ "frame": [
+  258,
+  310
+ ],
+ "anchor": [
+  129,
+  294
+ ],
+ "height": 0.38,
+ "heightPx": 258,
+ "directions": [
+  "front",
+  "front-right",
+  "right",
+  "back-right",
+  "back",
+  "back-left",
+  "left",
+  "front-left"
+ ],
+ "mirror": null,
+ "shadow": false,
+ "clips": {
+  "idle": {
+   "frames": 8,
+   "fps": 4,
+   "loop": true,
+   "files": {
+    "front-right": "tigger-idle-front-right.png"
+   }
+  },
+  "cheer": {
+   "frames": 12,
+   "fps": 12,
+   "loop": true,
+   "files": {
+    "front-right": "tigger-cheer-front-right.png"
+   }
+  }
+ },
+ "bytes": 8068278
+}

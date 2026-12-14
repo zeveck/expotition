@@ -1,0 +1,47 @@
+{
+  "name": "woozle",
+  "claygenVersion": "2026.12.14",
+  "angle": "side",
+  "frame": [
+    268,
+    200
+  ],
+  "anchor": [
+    143,
+    183
+  ],
+  "height": 0.22,
+  "heightPx": 169,
+  "directions": [
+    "right"
+  ],
+  "mirror": "The strips face right; flip them for left (the light flips with them).",
+  "shadow": false,
+  "clips": {
+    "walk": {
+      "frames": 8,
+      "fps": 12,
+      "loop": true,
+      "files": {
+        "right": "woozle-walk.png"
+      }
+    },
+    "sniff": {
+      "frames": 6,
+      "fps": 6,
+      "loop": true,
+      "files": {
+        "right": "woozle-sniff.png"
+      }
+    },
+    "oh": {
+      "frames": 6,
+      "fps": 12,
+      "loop": false,
+      "files": {
+        "right": "woozle-oh.png"
+      }
+    }
+  },
+  "bytes": 745433
+}

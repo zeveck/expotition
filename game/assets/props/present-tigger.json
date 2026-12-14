@@ -1,0 +1,31 @@
+{
+  "name": "present-tigger",
+  "claygenVersion": "2026.12.14",
+  "angle": "side",
+  "frame": [
+    144,
+    150
+  ],
+  "anchor": [
+    77,
+    140
+  ],
+  "height": 0.15,
+  "heightPx": 98,
+  "directions": [
+    "right"
+  ],
+  "mirror": "The strips face right; flip them for left (the light flips with them).",
+  "shadow": false,
+  "clips": {
+    "open": {
+      "frames": 8,
+      "fps": 12,
+      "loop": false,
+      "files": {
+        "right": "present-tigger-open.png"
+      }
+    }
+  },
+  "bytes": 208483
+}

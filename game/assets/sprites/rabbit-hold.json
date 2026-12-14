@@ -1,0 +1,55 @@
+{
+  "name": "rabbit-hold",
+  "claygenVersion": "2026.12.14",
+  "angle": "side",
+  "frame": [
+    175,
+    272
+  ],
+  "anchor": [
+    62,
+    257
+  ],
+  "height": 0.37,
+  "heightPx": 246,
+  "directions": [
+    "right"
+  ],
+  "mirror": "The strips face right; flip them for left (the light flips with them).",
+  "shadow": false,
+  "clips": {
+    "idle": {
+      "frames": 8,
+      "fps": 4,
+      "loop": true,
+      "files": {
+        "right": "rabbit-hold-idle.png"
+      }
+    },
+    "walk": {
+      "frames": 12,
+      "fps": 12,
+      "loop": true,
+      "files": {
+        "right": "rabbit-hold-walk.png"
+      }
+    },
+    "lift": {
+      "frames": 8,
+      "fps": 12,
+      "loop": false,
+      "files": {
+        "right": "rabbit-hold-lift.png"
+      }
+    },
+    "give": {
+      "frames": 8,
+      "fps": 12,
+      "loop": false,
+      "files": {
+        "right": "rabbit-hold-give.png"
+      }
+    }
+  },
+  "bytes": 1370861
+}

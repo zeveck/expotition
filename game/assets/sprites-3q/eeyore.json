@@ -1,0 +1,46 @@
+{
+ "name": "eeyore",
+ "claygenVersion": "2026.12.14",
+ "angle": "side",
+ "frame": [
+  340,
+  288
+ ],
+ "anchor": [
+  170,
+  261
+ ],
+ "height": 0.38,
+ "heightPx": 241,
+ "directions": [
+  "front",
+  "front-right",
+  "right",
+  "back-right",
+  "back",
+  "back-left",
+  "left",
+  "front-left"
+ ],
+ "mirror": null,
+ "shadow": false,
+ "clips": {
+  "idle": {
+   "frames": 8,
+   "fps": 4,
+   "loop": true,
+   "files": {
+    "front-right": "eeyore-idle-front-right.png"
+   }
+  },
+  "cheer": {
+   "frames": 10,
+   "fps": 12,
+   "loop": true,
+   "files": {
+    "front-right": "eeyore-cheer-front-right.png"
+   }
+  }
+ },
+ "bytes": 8552035
+}

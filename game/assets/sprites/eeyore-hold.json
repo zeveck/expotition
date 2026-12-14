@@ -1,0 +1,55 @@
+{
+  "name": "eeyore-hold",
+  "claygenVersion": "2026.12.14",
+  "angle": "side",
+  "frame": [
+    322,
+    288
+  ],
+  "anchor": [
+    133,
+    266
+  ],
+  "height": 0.3786,
+  "heightPx": 245,
+  "directions": [
+    "right"
+  ],
+  "mirror": "The strips face right; flip them for left (the light flips with them).",
+  "shadow": false,
+  "clips": {
+    "idle": {
+      "frames": 8,
+      "fps": 4,
+      "loop": true,
+      "files": {
+        "right": "eeyore-hold-idle.png"
+      }
+    },
+    "walk": {
+      "frames": 12,
+      "fps": 12,
+      "loop": true,
+      "files": {
+        "right": "eeyore-hold-walk.png"
+      }
+    },
+    "lift": {
+      "frames": 8,
+      "fps": 12,
+      "loop": false,
+      "files": {
+        "right": "eeyore-hold-lift.png"
+      }
+    },
+    "give": {
+      "frames": 8,
+      "fps": 12,
+      "loop": false,
+      "files": {
+        "right": "eeyore-hold-give.png"
+      }
+    }
+  },
+  "bytes": 2690627
+}

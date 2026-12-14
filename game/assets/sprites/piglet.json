@@ -1,0 +1,87 @@
+{
+  "name": "piglet",
+  "claygenVersion": "2026.12.14",
+  "angle": "side",
+  "frame": [
+    135,
+    200
+  ],
+  "anchor": [
+    66,
+    185
+  ],
+  "height": 0.22,
+  "heightPx": 161,
+  "directions": [
+    "right"
+  ],
+  "mirror": "The strips face right; flip them for left (the light flips with them).",
+  "shadow": false,
+  "clips": {
+    "idle": {
+      "frames": 8,
+      "fps": 4,
+      "loop": true,
+      "files": {
+        "right": "piglet-idle.png"
+      }
+    },
+    "run": {
+      "frames": 8,
+      "fps": 12,
+      "loop": true,
+      "files": {
+        "right": "piglet-run.png"
+      }
+    },
+    "walk": {
+      "frames": 12,
+      "fps": 12,
+      "loop": true,
+      "files": {
+        "right": "piglet-walk.png"
+      }
+    },
+    "jump": {
+      "frames": 4,
+      "fps": 12,
+      "loop": false,
+      "files": {
+        "right": "piglet-jump.png"
+      }
+    },
+    "fall": {
+      "frames": 4,
+      "fps": 6,
+      "loop": true,
+      "files": {
+        "right": "piglet-fall.png"
+      }
+    },
+    "flinch": {
+      "frames": 6,
+      "fps": 12,
+      "loop": false,
+      "files": {
+        "right": "piglet-flinch.png"
+      }
+    },
+    "cheer": {
+      "frames": 12,
+      "fps": 12,
+      "loop": true,
+      "files": {
+        "right": "piglet-cheer.png"
+      }
+    },
+    "hop2": {
+      "frames": 4,
+      "fps": 12,
+      "loop": false,
+      "files": {
+        "right": "piglet-hop2.png"
+      }
+    }
+  },
+  "bytes": 1206805
+}

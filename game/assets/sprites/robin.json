@@ -1,0 +1,63 @@
+{
+  "name": "robin",
+  "claygenVersion": "2026.12.14",
+  "angle": "side",
+  "frame": [
+    320,
+    458
+  ],
+  "anchor": [
+    109,
+    418
+  ],
+  "height": 0.62,
+  "heightPx": 392,
+  "directions": [
+    "right"
+  ],
+  "mirror": "The strips face right; flip them for left (the light flips with them).",
+  "shadow": false,
+  "clips": {
+    "idle": {
+      "frames": 8,
+      "fps": 4,
+      "loop": true,
+      "files": {
+        "right": "robin-idle.png"
+      }
+    },
+    "walk": {
+      "frames": 8,
+      "fps": 12,
+      "loop": true,
+      "files": {
+        "right": "robin-walk.png"
+      }
+    },
+    "open": {
+      "frames": 10,
+      "fps": 12,
+      "loop": false,
+      "files": {
+        "right": "robin-open.png"
+      }
+    },
+    "cheer": {
+      "frames": 8,
+      "fps": 12,
+      "loop": true,
+      "files": {
+        "right": "robin-cheer.png"
+      }
+    },
+    "wave": {
+      "frames": 8,
+      "fps": 12,
+      "loop": true,
+      "files": {
+        "right": "robin-wave.png"
+      }
+    }
+  },
+  "bytes": 3240648
+}

@@ -1,0 +1,55 @@
+{
+  "name": "heffalump",
+  "claygenVersion": "2026.12.14",
+  "angle": "side",
+  "frame": [
+    420,
+    372
+  ],
+  "anchor": [
+    177,
+    339
+  ],
+  "height": 0.75,
+  "heightPx": 308,
+  "directions": [
+    "right"
+  ],
+  "mirror": "The strips face right; flip them for left (the light flips with them).",
+  "shadow": false,
+  "clips": {
+    "walk": {
+      "frames": 8,
+      "fps": 8,
+      "loop": true,
+      "files": {
+        "right": "heffalump-walk.png"
+      }
+    },
+    "sleep": {
+      "frames": 6,
+      "fps": 3,
+      "loop": true,
+      "files": {
+        "right": "heffalump-sleep.png"
+      }
+    },
+    "oh": {
+      "frames": 6,
+      "fps": 12,
+      "loop": false,
+      "files": {
+        "right": "heffalump-oh.png"
+      }
+    },
+    "sit": {
+      "frames": 4,
+      "fps": 3,
+      "loop": true,
+      "files": {
+        "right": "heffalump-sit.png"
+      }
+    }
+  },
+  "bytes": 2278050
+}

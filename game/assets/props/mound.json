@@ -1,0 +1,31 @@
+{
+  "name": "mound",
+  "claygenVersion": "2026.12.14",
+  "angle": "side",
+  "frame": [
+    239,
+    64
+  ],
+  "anchor": [
+    119,
+    52
+  ],
+  "height": 0.077,
+  "heightPx": 48,
+  "directions": [
+    "right"
+  ],
+  "mirror": "The strips face right; flip them for left (the light flips with them).",
+  "shadow": false,
+  "clips": {
+    "still": {
+      "frames": 1,
+      "fps": 12,
+      "loop": false,
+      "files": {
+        "right": "mound-still.png"
+      }
+    }
+  },
+  "bytes": 20581
+}

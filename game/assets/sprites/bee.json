@@ -1,0 +1,31 @@
+{
+  "name": "bee",
+  "claygenVersion": "2026.12.14",
+  "angle": "side",
+  "frame": [
+    94,
+    96
+  ],
+  "anchor": [
+    53,
+    90
+  ],
+  "height": 0.12,
+  "heightPx": 79,
+  "directions": [
+    "right"
+  ],
+  "mirror": "The strips face right; flip them for left (the light flips with them).",
+  "shadow": false,
+  "clips": {
+    "fly": {
+      "frames": 4,
+      "fps": 12,
+      "loop": true,
+      "files": {
+        "right": "bee-fly.png"
+      }
+    }
+  },
+  "bytes": 48488
+}

@@ -1,0 +1,56 @@
+{
+ "name": "robin",
+ "claygenVersion": "2026.12.14",
+ "angle": "side",
+ "frame": [
+  293,
+  458
+ ],
+ "anchor": [
+  126,
+  418
+ ],
+ "height": 0.62,
+ "heightPx": 391,
+ "directions": [
+  "front-right"
+ ],
+ "mirror": null,
+ "shadow": false,
+ "clips": {
+  "idle": {
+   "frames": 8,
+   "fps": 4,
+   "loop": true,
+   "files": {
+    "front-right": "robin-idle-front-right.png"
+   }
+  },
+  "open": {
+   "frames": 10,
+   "fps": 12,
+   "loop": false,
+   "files": {
+    "front-right": "robin-open-front-right.png"
+   }
+  },
+  "cheer": {
+   "frames": 8,
+   "fps": 12,
+   "loop": true,
+   "files": {
+    "front-right": "robin-cheer-front-right.png"
+   }
+  },
+  "wave": {
+   "frames": 8,
+   "fps": 12,
+   "loop": true,
+   "files": {
+    "front-right": "robin-wave-front-right.png"
+   }
+  }
+ },
+ "bytes": 24462237,
+ "note": "Front-right strips cropped to their content (the 8-direction frame made open 4210 px wide); the uncropped 8-direction set is in all-dirs/."
+}

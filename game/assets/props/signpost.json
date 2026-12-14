@@ -1,0 +1,31 @@
+{
+  "name": "signpost",
+  "claygenVersion": "2026.12.14",
+  "angle": "side",
+  "frame": [
+    188,
+    280
+  ],
+  "anchor": [
+    79,
+    268
+  ],
+  "height": 0.45,
+  "heightPx": 259,
+  "directions": [
+    "right"
+  ],
+  "mirror": "The strips face right; flip them for left (the light flips with them).",
+  "shadow": false,
+  "clips": {
+    "still": {
+      "frames": 1,
+      "fps": 12,
+      "loop": false,
+      "files": {
+        "right": "signpost-still.png"
+      }
+    }
+  },
+  "bytes": 34119
+}

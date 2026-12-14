@@ -1,0 +1,55 @@
+{
+  "name": "owl-hold",
+  "claygenVersion": "2026.12.14",
+  "angle": "side",
+  "frame": [
+    209,
+    345
+  ],
+  "anchor": [
+    120,
+    330
+  ],
+  "height": 0.401,
+  "heightPx": 288,
+  "directions": [
+    "right"
+  ],
+  "mirror": "The strips face right; flip them for left (the light flips with them).",
+  "shadow": false,
+  "clips": {
+    "idle": {
+      "frames": 8,
+      "fps": 4,
+      "loop": true,
+      "files": {
+        "right": "owl-hold-idle.png"
+      }
+    },
+    "walk": {
+      "frames": 12,
+      "fps": 12,
+      "loop": true,
+      "files": {
+        "right": "owl-hold-walk.png"
+      }
+    },
+    "lift": {
+      "frames": 8,
+      "fps": 12,
+      "loop": false,
+      "files": {
+        "right": "owl-hold-lift.png"
+      }
+    },
+    "give": {
+      "frames": 8,
+      "fps": 12,
+      "loop": false,
+      "files": {
+        "right": "owl-hold-give.png"
+      }
+    }
+  },
+  "bytes": 2197754
+}

@@ -1,0 +1,31 @@
+{
+  "name": "drift",
+  "claygenVersion": "2026.12.14",
+  "angle": "side",
+  "frame": [
+    455,
+    160
+  ],
+  "anchor": [
+    232,
+    140
+  ],
+  "height": 0.1925,
+  "heightPx": 130,
+  "directions": [
+    "right"
+  ],
+  "mirror": "The strips face right; flip them for left (the light flips with them).",
+  "shadow": false,
+  "clips": {
+    "still": {
+      "frames": 1,
+      "fps": 12,
+      "loop": false,
+      "files": {
+        "right": "drift-still.png"
+      }
+    }
+  },
+  "bytes": 83082
+}

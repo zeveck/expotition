@@ -1,0 +1,79 @@
+{
+  "name": "rabbit",
+  "claygenVersion": "2026.12.14",
+  "angle": "side",
+  "frame": [
+    283,
+    272
+  ],
+  "anchor": [
+    122,
+    253
+  ],
+  "height": 0.37,
+  "heightPx": 246,
+  "directions": [
+    "right"
+  ],
+  "mirror": "The strips face right; flip them for left (the light flips with them).",
+  "shadow": false,
+  "clips": {
+    "idle": {
+      "frames": 8,
+      "fps": 4,
+      "loop": true,
+      "files": {
+        "right": "rabbit-idle.png"
+      }
+    },
+    "run": {
+      "frames": 8,
+      "fps": 12,
+      "loop": true,
+      "files": {
+        "right": "rabbit-run.png"
+      }
+    },
+    "jump": {
+      "frames": 4,
+      "fps": 12,
+      "loop": false,
+      "files": {
+        "right": "rabbit-jump.png"
+      }
+    },
+    "fall": {
+      "frames": 4,
+      "fps": 6,
+      "loop": true,
+      "files": {
+        "right": "rabbit-fall.png"
+      }
+    },
+    "flinch": {
+      "frames": 6,
+      "fps": 12,
+      "loop": false,
+      "files": {
+        "right": "rabbit-flinch.png"
+      }
+    },
+    "cheer": {
+      "frames": 10,
+      "fps": 12,
+      "loop": true,
+      "files": {
+        "right": "rabbit-cheer.png"
+      }
+    },
+    "dive": {
+      "frames": 6,
+      "fps": 12,
+      "loop": false,
+      "files": {
+        "right": "rabbit-dive.png"
+      }
+    }
+  },
+  "bytes": 1351501
+}

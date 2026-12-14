@@ -1,0 +1,38 @@
+{
+ "name": "heffalump",
+ "claygenVersion": "2026.12.14",
+ "angle": "side",
+ "frame": [
+  401,
+  372
+ ],
+ "anchor": [
+  201,
+  338
+ ],
+ "height": 0.75,
+ "heightPx": 344,
+ "directions": [
+  "front",
+  "front-right",
+  "right",
+  "back-right",
+  "back",
+  "back-left",
+  "left",
+  "front-left"
+ ],
+ "mirror": null,
+ "shadow": false,
+ "clips": {
+  "sit": {
+   "frames": 4,
+   "fps": 3,
+   "loop": true,
+   "files": {
+    "front-right": "heffalump-sit-front-right.png"
+   }
+  }
+ },
+ "bytes": 3606163
+}

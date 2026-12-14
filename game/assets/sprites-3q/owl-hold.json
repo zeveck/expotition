@@ -1,0 +1,46 @@
+{
+ "name": "owl-hold",
+ "claygenVersion": "2026.12.14",
+ "angle": "side",
+ "frame": [
+  314,
+  345
+ ],
+ "anchor": [
+  157,
+  329
+ ],
+ "height": 0.401,
+ "heightPx": 287,
+ "directions": [
+  "front",
+  "front-right",
+  "right",
+  "back-right",
+  "back",
+  "back-left",
+  "left",
+  "front-left"
+ ],
+ "mirror": null,
+ "shadow": false,
+ "clips": {
+  "idle": {
+   "frames": 8,
+   "fps": 4,
+   "loop": true,
+   "files": {
+    "front-right": "owl-hold-idle-front-right.png"
+   }
+  },
+  "give": {
+   "frames": 8,
+   "fps": 12,
+   "loop": false,
+   "files": {
+    "front-right": "owl-hold-give-front-right.png"
+   }
+  }
+ },
+ "bytes": 8630540
+}

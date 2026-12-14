@@ -1,0 +1,31 @@
+{
+  "name": "letter",
+  "claygenVersion": "2026.12.14",
+  "angle": "side",
+  "frame": [
+    196,
+    160
+  ],
+  "anchor": [
+    104,
+    148
+  ],
+  "height": 0.115,
+  "heightPx": 137,
+  "directions": [
+    "right"
+  ],
+  "mirror": "The strips face right; flip them for left (the light flips with them).",
+  "shadow": false,
+  "clips": {
+    "still": {
+      "frames": 1,
+      "fps": 12,
+      "loop": false,
+      "files": {
+        "right": "letter-still.png"
+      }
+    }
+  },
+  "bytes": 53871
+}

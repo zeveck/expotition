@@ -1,0 +1,87 @@
+{
+  "name": "tigger",
+  "claygenVersion": "2026.12.14",
+  "angle": "side",
+  "frame": [
+    234,
+    310
+  ],
+  "anchor": [
+    136,
+    289
+  ],
+  "height": 0.38,
+  "heightPx": 249,
+  "directions": [
+    "right"
+  ],
+  "mirror": "The strips face right; flip them for left (the light flips with them).",
+  "shadow": false,
+  "clips": {
+    "idle": {
+      "frames": 8,
+      "fps": 4,
+      "loop": true,
+      "files": {
+        "right": "tigger-idle.png"
+      }
+    },
+    "run": {
+      "frames": 8,
+      "fps": 12,
+      "loop": true,
+      "files": {
+        "right": "tigger-run.png"
+      }
+    },
+    "walk": {
+      "frames": 12,
+      "fps": 12,
+      "loop": true,
+      "files": {
+        "right": "tigger-walk.png"
+      }
+    },
+    "jump": {
+      "frames": 4,
+      "fps": 12,
+      "loop": false,
+      "files": {
+        "right": "tigger-jump.png"
+      }
+    },
+    "fall": {
+      "frames": 4,
+      "fps": 6,
+      "loop": true,
+      "files": {
+        "right": "tigger-fall.png"
+      }
+    },
+    "flinch": {
+      "frames": 6,
+      "fps": 12,
+      "loop": false,
+      "files": {
+        "right": "tigger-flinch.png"
+      }
+    },
+    "cheer": {
+      "frames": 12,
+      "fps": 12,
+      "loop": true,
+      "files": {
+        "right": "tigger-cheer.png"
+      }
+    },
+    "bounce": {
+      "frames": 5,
+      "fps": 12,
+      "loop": false,
+      "files": {
+        "right": "tigger-bounce.png"
+      }
+    }
+  },
+  "bytes": 2687748
+}

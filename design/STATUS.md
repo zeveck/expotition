@@ -1,0 +1,49 @@
+# An Expotition to the North Pole
+
+## Requests
+
+1. (new game) `A gentle 2D side-scrolling platformer in a stop-motion claymation style. You pick one of five friends from the public domain Winnie the Pooh books, which includes the 1926 book (Pooh, Piglet, Eeyore, Owl or Rabbit) and The House at Pooh Corner, which allows Tigger. You make your way through the Forest to the North Pole where you get a present for Christopher Robin. Once you play through as everybody there's an ending where they open presents together with Christopher Robin. Perhaps on the title/selection screen the character is holding a present once you've got it for them so you know who you've gotten it with. Each friend plays a little differently, in a way that suits them, and gathers things they'd love, like Pooh and his honey pots. Bees, other suitable enemies/obstacles, a Woozle and a Heffalump get in the way, but nobody ever gets hurt: a bump just makes you flinch. The book never describes the Woozle or the Heffalump, so make them our own. Lean into classic Milne and stay strictly in the public domain: the 1926 book and E. H. Shepard's 1926 drawings only, nothing from Disney. Each play through is a few minutes long, and worth playing as all the characters without being too hard. --budget 25 --share-design --art-sheet --walkthrough --trailer --gamepad --feedback --publish --no-confirm`
+
+- "Six Pine Trees isn't a very good name" / "Also not a great name" (of "The Heffalump Trap") / "Where the Heffalump Sleep sounds good maybe, unless that works better as a surprise, then could use what you had." → area 2 is now The Frosty Pines.
+
+## Settings
+
+- Platform: both (desktop and phone)
+- Target: web
+- Stop-motion: yes
+- 3D: no (2D side-scroller with clay sprites rendered from claygen models)
+- Gamepad: yes
+- Feedback: on
+- Budget: $25
+- Rounds: 2
+- Share design: page (with mockups, $5 of the budget)
+- Art sheet: yes · Walkthrough: yes · Trailer: yes
+- Trailer: media/trailer.mp4 (page: https://synapticnoise.com/plans/expotition/trailer/)
+- Walkthrough: https://synapticnoise.com/plans/expotition/walkthrough/
+- GitHub preview image: to upload (none set)
+- Publish: yes, at the end (GAMEGEN_DOMAIN synapticnoise.com, gallery zeveck/synapticnoise, plans page synapticnoise.com/plans, making-of on)
+- No-confirm: yes
+- Credit: Rich Conlan (from GAMEGEN_CREDIT)
+- ElevenLabs tier: creator
+- Available: imagegen2, nanogen, audiogen, anim8gen, claygen, playwright-cli, ffmpeg (installed this run), Pillow (installed this run)
+- Game folder: expotition/ (a new folder, next to another project)
+
+## Phases
+
+- [x] 1 Brief: design/BRIEF.md, with a checklist of everything asked for.
+- [x] 2 Design: medium scope; six friends with a knack each, four winter areas, the Pole, and the present-opening ending.
+- [x] 3 Design review: two rounds (60 findings, all dealt with; no must-fix left). Re-read against the request: everything is in.
+- [x] 3b Share design: Plans page: yes. Art sheet: https://synapticnoise.com/plans/expotition/art/ (on the plans page, anyone can see it). Design shared: https://synapticnoise.com/plans/expotition/, as a page on the plans page (anyone can see it); card status Planned. Pictures are real screenshots of the game in progress.
+- [x] 4 Art, animation and audio: all accepted and in game/assets (cast, holds, three-quarter pass, 37 props, painted set, 56 sounds). imagegen2 ran out of OpenAI credit; nanogen used for paintings. $12.78 so far. (Art sheet still to make.)
+- [x] 5 Build: all four areas built (three by helpers), solver-proven for all six friends; whole game plays New Game → six presents → ending → select with all presents. Area 2 renamed The Frosty Pines.
+  - Milestone 1-2 done: engine (friends.js, world.js, sim.js), area 1 with all six routes, solver (tools/solve.mjs) proves area 1 for all six (5/5, no bumps), replays pass in the browser. Art and sound in. Title, story, select, tally, present, pause, settings, how-to, credits, a first ending, gamepad (PS + wake fix), touch, icons, manifest, PWA settings.
+  - Doing: areas 2-4 (three helpers, progress in .gamegen/progress/area2-4.md). Next: sleeper/pit-wall/water/pole drawing checks per area, the full ending, art sheet, full play-test.
+- [x] 6 Play-test: whole game New Game → ending in one run; all 24 area/friend solutions replayed in the browser; first-load filmed (desktop, phone); no flashing screens; Xbox and PS glyphs; console clean. Offline/update/install re-checked after the last edit (Phase 9).
+- [x] 7 Final review: two rounds. Round 1 must-fixes (held direction moving the tally focus; present saved 0.9 s late) fixed with 14 should-fixes; round 2 confirmed and found 3 small ones, fixed.
+- [x] 8 Polish (+ walkthrough, trailer): polish review done, 13 should-fixes fixed (opaque panels, no lone words, ending prompt, area card on paper, knitted muffler, clay-style stream, tunnel, rosettes above heads, first load cream, touch buttons solid, ledge-end feet). Walkthrough (11 chapters, 61 pictures, one full run) and trailer (48.6 s) made. They found: How to Play text into Owl's picture, muffler at knee height, present screen could open after leaving the area, and the solver's rewind not clearing creature state (Stream routes for Pooh plain and Eeyore bumped or failed when played straight through). All fixed; tools/verify.mjs now replays every route straight through. Art sheet rebuilt with every asset (it had only a sample). Trailer recut without the Heffalump (kept a surprise).
+- [ ] 9 Wrap up (+ publish)
+
+## Notes
+
+- Done early, in parallel with the review: 10 concept pictures, the 10 clay characters (sprites in .gamegen/candidates/sprites/), and all audio (game/assets/audio/).
+- Next: prop sculpting (3 helpers), bg-1 + test frame, mocks, share design.

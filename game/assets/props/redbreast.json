@@ -1,0 +1,31 @@
+{
+  "name": "redbreast",
+  "claygenVersion": "2026.12.14",
+  "angle": "side",
+  "frame": [
+    60,
+    64
+  ],
+  "anchor": [
+    31,
+    62
+  ],
+  "height": 0.076,
+  "heightPx": 44,
+  "directions": [
+    "right"
+  ],
+  "mirror": "The strips face right; flip them for left (the light flips with them).",
+  "shadow": false,
+  "clips": {
+    "hop": {
+      "frames": 8,
+      "fps": 12,
+      "loop": true,
+      "files": {
+        "right": "redbreast-hop.png"
+      }
+    }
+  },
+  "bytes": 27184
+}

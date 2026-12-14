@@ -1,0 +1,46 @@
+{
+ "name": "piglet-hold",
+ "claygenVersion": "2026.12.14",
+ "angle": "side",
+ "frame": [
+  225,
+  200
+ ],
+ "anchor": [
+  113,
+  182
+ ],
+ "height": 0.22,
+ "heightPx": 170,
+ "directions": [
+  "front",
+  "front-right",
+  "right",
+  "back-right",
+  "back",
+  "back-left",
+  "left",
+  "front-left"
+ ],
+ "mirror": null,
+ "shadow": false,
+ "clips": {
+  "idle": {
+   "frames": 8,
+   "fps": 4,
+   "loop": true,
+   "files": {
+    "front-right": "piglet-hold-idle-front-right.png"
+   }
+  },
+  "give": {
+   "frames": 8,
+   "fps": 12,
+   "loop": false,
+   "files": {
+    "front-right": "piglet-hold-give-front-right.png"
+   }
+  }
+ },
+ "bytes": 4349931
+}

@@ -1,0 +1,46 @@
+{
+ "name": "pooh-hold",
+ "claygenVersion": "2026.12.14",
+ "angle": "side",
+ "frame": [
+  304,
+  300
+ ],
+ "anchor": [
+  152,
+  274
+ ],
+ "height": 0.35,
+ "heightPx": 258,
+ "directions": [
+  "front",
+  "front-right",
+  "right",
+  "back-right",
+  "back",
+  "back-left",
+  "left",
+  "front-left"
+ ],
+ "mirror": null,
+ "shadow": false,
+ "clips": {
+  "idle": {
+   "frames": 8,
+   "fps": 4,
+   "loop": true,
+   "files": {
+    "front-right": "pooh-hold-idle-front-right.png"
+   }
+  },
+  "give": {
+   "frames": 8,
+   "fps": 12,
+   "loop": false,
+   "files": {
+    "front-right": "pooh-hold-give-front-right.png"
+   }
+  }
+ },
+ "bytes": 8436474
+}

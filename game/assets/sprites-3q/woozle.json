@@ -1,0 +1,38 @@
+{
+ "name": "woozle",
+ "claygenVersion": "2026.12.14",
+ "angle": "side",
+ "frame": [
+  246,
+  200
+ ],
+ "anchor": [
+  123,
+  187
+ ],
+ "height": 0.22,
+ "heightPx": 167,
+ "directions": [
+  "front",
+  "front-right",
+  "right",
+  "back-right",
+  "back",
+  "back-left",
+  "left",
+  "front-left"
+ ],
+ "mirror": null,
+ "shadow": false,
+ "clips": {
+  "walk": {
+   "frames": 8,
+   "fps": 12,
+   "loop": true,
+   "files": {
+    "front-right": "woozle-walk-front-right.png"
+   }
+  }
+ },
+ "bytes": 2144071
+}

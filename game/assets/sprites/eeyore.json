@@ -1,0 +1,87 @@
+{
+  "name": "eeyore",
+  "claygenVersion": "2026.12.14",
+  "angle": "side",
+  "frame": [
+    330,
+    288
+  ],
+  "anchor": [
+    157,
+    264
+  ],
+  "height": 0.38,
+  "heightPx": 245,
+  "directions": [
+    "right"
+  ],
+  "mirror": "The strips face right; flip them for left (the light flips with them).",
+  "shadow": false,
+  "clips": {
+    "idle": {
+      "frames": 8,
+      "fps": 4,
+      "loop": true,
+      "files": {
+        "right": "eeyore-idle.png"
+      }
+    },
+    "walk": {
+      "frames": 12,
+      "fps": 12,
+      "loop": true,
+      "files": {
+        "right": "eeyore-walk.png"
+      }
+    },
+    "run": {
+      "frames": 8,
+      "fps": 12,
+      "loop": true,
+      "files": {
+        "right": "eeyore-run.png"
+      }
+    },
+    "jump": {
+      "frames": 4,
+      "fps": 12,
+      "loop": false,
+      "files": {
+        "right": "eeyore-jump.png"
+      }
+    },
+    "fall": {
+      "frames": 4,
+      "fps": 6,
+      "loop": true,
+      "files": {
+        "right": "eeyore-fall.png"
+      }
+    },
+    "flinch": {
+      "frames": 6,
+      "fps": 12,
+      "loop": false,
+      "files": {
+        "right": "eeyore-flinch.png"
+      }
+    },
+    "cheer": {
+      "frames": 10,
+      "fps": 12,
+      "loop": true,
+      "files": {
+        "right": "eeyore-cheer.png"
+      }
+    },
+    "plant": {
+      "frames": 4,
+      "fps": 12,
+      "loop": false,
+      "files": {
+        "right": "eeyore-plant.png"
+      }
+    }
+  },
+  "bytes": 3576516
+}

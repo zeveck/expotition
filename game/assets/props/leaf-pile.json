@@ -1,0 +1,1 @@
+{"name": "leaf-pile", "angle": "side", "frame": [455, 215], "anchor": [227, 201], "height": 0.2739, "heightPx": 185, "directions": ["right"], "mirror": "The strips face right; flip them for left (the light flips with them).", "shadow": false, "clips": {"still": {"frames": 1, "fps": 12, "loop": false, "files": {"right": "leaf-pile-still.png"}}}, "source": "imagegen2"}

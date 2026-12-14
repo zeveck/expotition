@@ -1,0 +1,31 @@
+{
+  "name": "stump-snowy",
+  "claygenVersion": "2026.12.14",
+  "angle": "side",
+  "frame": [
+    233,
+    180
+  ],
+  "anchor": [
+    114,
+    161
+  ],
+  "height": 0.2537,
+  "heightPx": 153,
+  "directions": [
+    "right"
+  ],
+  "mirror": "The strips face right; flip them for left (the light flips with them).",
+  "shadow": false,
+  "clips": {
+    "still": {
+      "frames": 1,
+      "fps": 12,
+      "loop": false,
+      "files": {
+        "right": "stump-snowy-still.png"
+      }
+    }
+  },
+  "bytes": 46844
+}

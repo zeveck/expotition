@@ -1,0 +1,87 @@
+{
+  "name": "pooh",
+  "claygenVersion": "2026.12.14",
+  "angle": "side",
+  "frame": [
+    200,
+    300
+  ],
+  "anchor": [
+    90,
+    272
+  ],
+  "height": 0.35,
+  "heightPx": 242,
+  "directions": [
+    "right"
+  ],
+  "mirror": "The strips face right; flip them for left (the light flips with them).",
+  "shadow": false,
+  "clips": {
+    "idle": {
+      "frames": 8,
+      "fps": 4,
+      "loop": true,
+      "files": {
+        "right": "pooh-idle.png"
+      }
+    },
+    "run": {
+      "frames": 8,
+      "fps": 12,
+      "loop": true,
+      "files": {
+        "right": "pooh-run.png"
+      }
+    },
+    "walk": {
+      "frames": 12,
+      "fps": 12,
+      "loop": true,
+      "files": {
+        "right": "pooh-walk.png"
+      }
+    },
+    "jump": {
+      "frames": 4,
+      "fps": 12,
+      "loop": false,
+      "files": {
+        "right": "pooh-jump.png"
+      }
+    },
+    "fall": {
+      "frames": 4,
+      "fps": 6,
+      "loop": true,
+      "files": {
+        "right": "pooh-fall.png"
+      }
+    },
+    "flinch": {
+      "frames": 6,
+      "fps": 12,
+      "loop": false,
+      "files": {
+        "right": "pooh-flinch.png"
+      }
+    },
+    "cheer": {
+      "frames": 12,
+      "fps": 12,
+      "loop": true,
+      "files": {
+        "right": "pooh-cheer.png"
+      }
+    },
+    "float": {
+      "frames": 4,
+      "fps": 4,
+      "loop": true,
+      "files": {
+        "right": "pooh-float.png"
+      }
+    }
+  },
+  "bytes": 2411874
+}

@@ -1,0 +1,31 @@
+{
+  "name": "branch-short-snowy",
+  "claygenVersion": "2026.12.14",
+  "angle": "side",
+  "frame": [
+    359,
+    64
+  ],
+  "anchor": [
+    181,
+    52
+  ],
+  "height": 0.0741,
+  "heightPx": 50,
+  "directions": [
+    "right"
+  ],
+  "mirror": "The strips face right; flip them for left (the light flips with them).",
+  "shadow": false,
+  "clips": {
+    "still": {
+      "frames": 1,
+      "fps": 12,
+      "loop": false,
+      "files": {
+        "right": "branch-short-snowy-still.png"
+      }
+    }
+  },
+  "bytes": 34750
+}

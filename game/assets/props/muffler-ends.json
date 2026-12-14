@@ -1,0 +1,31 @@
+{
+  "name": "muffler-ends",
+  "claygenVersion": "2026.12.14",
+  "angle": "side",
+  "frame": [
+    97,
+    120
+  ],
+  "anchor": [
+    48,
+    112
+  ],
+  "height": 0.16,
+  "heightPx": 106,
+  "directions": [
+    "right"
+  ],
+  "mirror": "The strips face right; flip them for left (the light flips with them).",
+  "shadow": false,
+  "clips": {
+    "still": {
+      "frames": 1,
+      "fps": 12,
+      "loop": false,
+      "files": {
+        "right": "muffler-ends-still.png"
+      }
+    }
+  },
+  "bytes": 24768
+}

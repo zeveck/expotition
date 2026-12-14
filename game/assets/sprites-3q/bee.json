@@ -1,0 +1,38 @@
+{
+ "name": "bee",
+ "claygenVersion": "2026.12.14",
+ "angle": "side",
+ "frame": [
+  104,
+  96
+ ],
+ "anchor": [
+  52,
+  90
+ ],
+ "height": 0.12,
+ "heightPx": 77,
+ "directions": [
+  "front",
+  "front-right",
+  "right",
+  "back-right",
+  "back",
+  "back-left",
+  "left",
+  "front-left"
+ ],
+ "mirror": null,
+ "shadow": false,
+ "clips": {
+  "fly": {
+   "frames": 4,
+   "fps": 12,
+   "loop": true,
+   "files": {
+    "front-right": "bee-fly-front-right.png"
+   }
+  }
+ },
+ "bytes": 379488
+}

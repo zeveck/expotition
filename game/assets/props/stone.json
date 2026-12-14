@@ -1,0 +1,31 @@
+{
+  "name": "stone",
+  "claygenVersion": "2026.12.14",
+  "angle": "side",
+  "frame": [
+    366,
+    100
+  ],
+  "anchor": [
+    185,
+    84
+  ],
+  "height": 0.098,
+  "heightPx": 72,
+  "directions": [
+    "right"
+  ],
+  "mirror": "The strips face right; flip them for left (the light flips with them).",
+  "shadow": false,
+  "clips": {
+    "still": {
+      "frames": 1,
+      "fps": 12,
+      "loop": false,
+      "files": {
+        "right": "stone-still.png"
+      }
+    }
+  },
+  "bytes": 45923
+}

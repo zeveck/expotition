@@ -1,0 +1,31 @@
+{
+  "name": "honey-pot",
+  "claygenVersion": "2026.12.14",
+  "angle": "side",
+  "frame": [
+    77,
+    80
+  ],
+  "anchor": [
+    38,
+    76
+  ],
+  "height": 0.115,
+  "heightPx": 73,
+  "directions": [
+    "right"
+  ],
+  "mirror": "The strips face right; flip them for left (the light flips with them).",
+  "shadow": false,
+  "clips": {
+    "still": {
+      "frames": 1,
+      "fps": 12,
+      "loop": false,
+      "files": {
+        "right": "honey-pot-still.png"
+      }
+    }
+  },
+  "bytes": 11711
+}

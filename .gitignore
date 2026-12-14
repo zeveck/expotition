@@ -1,0 +1,11 @@
+.env
+.env.*
+.gamegen/
+.anim8gen/
+assets/anim8gen/
+.playwright/
+.playwright-cli/
+.*-history.jsonl
+*-history.jsonl
+node_modules/
+.DS_Store

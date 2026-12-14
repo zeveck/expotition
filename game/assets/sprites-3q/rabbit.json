@@ -1,0 +1,46 @@
+{
+ "name": "rabbit",
+ "claygenVersion": "2026.12.14",
+ "angle": "side",
+ "frame": [
+  169,
+  272
+ ],
+ "anchor": [
+  85,
+  258
+ ],
+ "height": 0.37,
+ "heightPx": 246,
+ "directions": [
+  "front",
+  "front-right",
+  "right",
+  "back-right",
+  "back",
+  "back-left",
+  "left",
+  "front-left"
+ ],
+ "mirror": null,
+ "shadow": false,
+ "clips": {
+  "idle": {
+   "frames": 8,
+   "fps": 4,
+   "loop": true,
+   "files": {
+    "front-right": "rabbit-idle-front-right.png"
+   }
+  },
+  "cheer": {
+   "frames": 10,
+   "fps": 12,
+   "loop": true,
+   "files": {
+    "front-right": "rabbit-cheer-front-right.png"
+   }
+  }
+ },
+ "bytes": 4517010
+}

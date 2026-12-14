@@ -1,0 +1,31 @@
+{
+  "name": "thistle",
+  "claygenVersion": "2026.12.14",
+  "angle": "side",
+  "frame": [
+    62,
+    80
+  ],
+  "anchor": [
+    31,
+    77
+  ],
+  "height": 0.115,
+  "heightPx": 74,
+  "directions": [
+    "right"
+  ],
+  "mirror": "The strips face right; flip them for left (the light flips with them).",
+  "shadow": false,
+  "clips": {
+    "still": {
+      "frames": 1,
+      "fps": 12,
+      "loop": false,
+      "files": {
+        "right": "thistle-still.png"
+      }
+    }
+  },
+  "bytes": 6226
+}

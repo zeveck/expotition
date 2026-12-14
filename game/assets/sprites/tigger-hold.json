@@ -1,0 +1,55 @@
+{
+  "name": "tigger-hold",
+  "claygenVersion": "2026.12.14",
+  "angle": "side",
+  "frame": [
+    289,
+    310
+  ],
+  "anchor": [
+    143,
+    292
+  ],
+  "height": 0.38,
+  "heightPx": 274,
+  "directions": [
+    "right"
+  ],
+  "mirror": "The strips face right; flip them for left (the light flips with them).",
+  "shadow": false,
+  "clips": {
+    "idle": {
+      "frames": 8,
+      "fps": 4,
+      "loop": true,
+      "files": {
+        "right": "tigger-hold-idle.png"
+      }
+    },
+    "walk": {
+      "frames": 12,
+      "fps": 12,
+      "loop": true,
+      "files": {
+        "right": "tigger-hold-walk.png"
+      }
+    },
+    "lift": {
+      "frames": 8,
+      "fps": 12,
+      "loop": false,
+      "files": {
+        "right": "tigger-hold-lift.png"
+      }
+    },
+    "give": {
+      "frames": 8,
+      "fps": 12,
+      "loop": false,
+      "files": {
+        "right": "tigger-hold-give.png"
+      }
+    }
+  },
+  "bytes": 2551989
+}

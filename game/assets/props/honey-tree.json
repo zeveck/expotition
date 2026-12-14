@@ -1,0 +1,31 @@
+{
+  "name": "honey-tree",
+  "claygenVersion": "2026.12.14",
+  "angle": "side",
+  "frame": [
+    317,
+    640
+  ],
+  "anchor": [
+    124,
+    604
+  ],
+  "height": 1.3,
+  "heightPx": 583,
+  "directions": [
+    "right"
+  ],
+  "mirror": "The strips face right; flip them for left (the light flips with them).",
+  "shadow": false,
+  "clips": {
+    "still": {
+      "frames": 1,
+      "fps": 12,
+      "loop": false,
+      "files": {
+        "right": "honey-tree-still.png"
+      }
+    }
+  },
+  "bytes": 154338
+}

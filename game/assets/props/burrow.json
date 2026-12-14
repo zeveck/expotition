@@ -1,0 +1,31 @@
+{
+  "name": "burrow",
+  "claygenVersion": "2026.12.14",
+  "angle": "side",
+  "frame": [
+    473,
+    280
+  ],
+  "anchor": [
+    238,
+    257
+  ],
+  "height": 0.398,
+  "heightPx": 250,
+  "directions": [
+    "right"
+  ],
+  "mirror": "The strips face right; flip them for left (the light flips with them).",
+  "shadow": false,
+  "clips": {
+    "still": {
+      "frames": 1,
+      "fps": 12,
+      "loop": false,
+      "files": {
+        "right": "burrow-still.png"
+      }
+    }
+  },
+  "bytes": 150801
+}

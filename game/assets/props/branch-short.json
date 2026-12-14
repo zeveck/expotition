@@ -1,0 +1,31 @@
+{
+  "name": "branch-short",
+  "claygenVersion": "2026.12.14",
+  "angle": "side",
+  "frame": [
+    395,
+    64
+  ],
+  "anchor": [
+    199,
+    51
+  ],
+  "height": 0.06,
+  "heightPx": 47,
+  "directions": [
+    "right"
+  ],
+  "mirror": "The strips face right; flip them for left (the light flips with them).",
+  "shadow": false,
+  "clips": {
+    "still": {
+      "frames": 1,
+      "fps": 12,
+      "loop": false,
+      "files": {
+        "right": "branch-short-still.png"
+      }
+    }
+  },
+  "bytes": 34499
+}
