@@ -13,7 +13,7 @@
 - Stop-motion: yes
 - 3D: no (2D side-scroller with clay sprites rendered from claygen models)
 - Gamepad: yes
-- Feedback: on
+- Feedback: on (Report a bug files issues in zeveck/expotition)
 - Budget: $25
 - Rounds: 2
 - Share design: page (with mockups, $5 of the budget)
@@ -41,7 +41,7 @@
 - [x] 6 Play-test: whole game New Game → ending in one run; all 24 area/friend solutions replayed in the browser; first-load filmed (desktop, phone); no flashing screens; Xbox and PS glyphs; console clean. Offline/update/install re-checked after the last edit (Phase 9).
 - [x] 7 Final review: two rounds. Round 1 must-fixes (held direction moving the tally focus; present saved 0.9 s late) fixed with 14 should-fixes; round 2 confirmed and found 3 small ones, fixed.
 - [x] 8 Polish (+ walkthrough, trailer): polish review done, 13 should-fixes fixed (opaque panels, no lone words, ending prompt, area card on paper, knitted muffler, clay-style stream, tunnel, rosettes above heads, first load cream, touch buttons solid, ledge-end feet). Walkthrough (11 chapters, 61 pictures, one full run) and trailer (48.6 s) made. They found: How to Play text into Owl's picture, muffler at knee height, present screen could open after leaving the area, and the solver's rewind not clearing creature state (Stream routes for Pooh plain and Eeyore bumped or failed when played straight through). All fixed; tools/verify.mjs now replays every route straight through. Art sheet rebuilt with every asset (it had only a sample). Trailer recut without the Heffalump (kept a surprise).
-- [ ] 9 Wrap up (+ publish)
+- [x] 9 Wrap up (+ publish): preview pictures, README (making-of), Pages workflow. Offline, update and install checked on a stamped copy; full run of all six to the ending clean. Published 2026-12-14 at https://expotition.synapticnoise.com/ (repo zeveck/expotition, public; DNS added at GoDaddy; HTTPS on). Added to the top of synapticnoise.com; plans card Published with Walkthrough and Trailer; trailers page updated. Total cost $12.97 of $25.
 
 ## Notes
 
