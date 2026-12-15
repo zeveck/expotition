@@ -35,7 +35,9 @@ export function makeWorld(area, friendId, opts = {}) {
     // Piglet's burrow: Kanga lets Roo out just before its bank, and he fetches the sandwich under it.
     // (Kanga is too tall for the burrow, so no respawn for her under a burrow bank either.)
     if (area.kanga.burrow != null) {
-      const bank = W.solids.find((s) => s.burrow && s.x > area.kanga.burrow);
+      // The nearest burrow bank ahead of the spot (each area has one; fail loudly if a level loses it).
+      const bank = W.solids.filter((s) => s.burrow && s.x > area.kanga.burrow).sort((p, q) => p.x - q.x)[0];
+      if (!bank) throw new Error(`kanga.burrow ${area.kanga.burrow}: no burrow bank after it`);
       W.burrowSpot = { x: area.kanga.burrow, y: topAt(W, area.kanga.burrow, 0), bank };
       W.respawns = W.respawns.filter((m) => !W.solids.some((s) => s.burrow && m.x > s.x - 20 && m.x < s.x + s.w + 20 && (m.y ?? 0) >= s.y + s.h));
       W.respawns.push({ x: W.burrowSpot.x, y: W.burrowSpot.y });

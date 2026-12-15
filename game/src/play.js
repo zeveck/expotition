@@ -264,10 +264,13 @@ function kangaUpdate(S, dt) {
   if (S.leashPrompt > 0) S.leashPrompt -= dt;
   // By the basket for the first time, with Roo home: a nudge.
   const b = S.W.basket;
-  if (b && !K.rooOut && !S.basketSaid && Math.abs(K.x - b.x) < 120 && K.grounded) { S.basketSaid = true; K.bubble = { text: 'Roo could fit in those hollow logs, I expect.', t: 3.2 }; }
+  const nookLeft = b && S.W.items.some((i) => i.roo && !i.got && S.W.nooks.some((n) => i.x > n.x && i.x < n.x + n.w));
+  if (b && nookLeft && !(S.cardT > 0) && !K.rooOut && !S.basketSaid && Math.abs(K.x - b.x) < 120 && K.grounded) { S.basketSaid = true; K.bubble = { text: 'Roo could fit in those hollow logs, I expect.', t: 3.2 }; }
   // Just before Piglet's burrow, the first time: another nudge (the snowy areas' banks are under larch and pine roots).
   const bu = S.W.burrowSpot;
-  if (bu && !K.rooOut && !S.burrowSaid && Math.abs(K.x - bu.x) < 100 && K.grounded) { S.burrowSaid = true; K.bubble = { text: 'Roo could fit under those roots, I expect.', t: 3.2 }; }
+  const burrowLeft = bu && S.W.items.some((i) => i.roo && !i.got && i.x > bu.bank.x && i.x < bu.bank.x + bu.bank.w);
+  const busy = (K.bubble && K.bubble.t > 0) || S.cardT > 0;
+  if (bu && burrowLeft && !busy && !K.rooOut && !S.burrowSaid && Math.abs(K.x - bu.x) < 100 && K.grounded) { S.burrowSaid = true; K.bubble = { text: 'Roo could fit under those roots, I expect.', t: 3.2 }; }
 }
 function kangaEvent(S, e) {
   const K = S.k;
