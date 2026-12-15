@@ -104,3 +104,11 @@ Fresh reviewer; tests and browser replays confirmed; no crashes, stuck states or
 - How to Play spacing and wording differ from the spec: spec updated (as built).
 - Scene strip ignored the phone safe area: now lifted by the measured inset.
 - Also found while fixing: a negative squash (stretch) never eased back on the ground; now it does.
+
+## Change round, 2026-12-15 (Roo's burrows, credits, walkthrough fixes)
+
+**Roo through Piglet's root-burrows** (fresh reviewer): sound, every Kanga route still 5 of 5. Four small findings, all fixed: Kanga's burrow line fired under area 4's title card; it overlapped her basket line in area 3; it could come after Roo already had the sandwich (the basket line too); the burrow bank lookup could pick the wrong bank or none. Fix review: three closed; the fourth reopened (in area 4 a player walking straight to the bank never got the line, its window ending short of the bank). Fixed by letting the window run to the bank; checked in the reviewer's simulation.
+
+**Walkthrough run** (fresh helper, one full run): found a dark block at pits after a raised ledge (since launch), the leash prompt used up unseen under a teaching hint, a crowded seven-present ending, Owl appearing to stand on his present, "six friends" in the page description. All fixed. Fix review (fresh reviewer): no bugs; one polish point (the teaching hint popped back after the leash prompt), fixed with a fade. Left: Eeyore's flung lid across his legs at the ending, Woozles walking through each other, the flat inside of the snowy burrows.
+
+**Trailer** (fresh helper): end-of-area scenes (4.5 s) were too short to read their 19-26 word lines; they now last long enough (8-10.5 s), any key skips.
