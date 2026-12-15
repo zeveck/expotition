@@ -681,13 +681,18 @@ function drawDrift(ctx, S, d) {
 }
 function drawThistles(ctx, S, t, front = false) {
   if (prop('thistle-patch')) {
-    // A back row behind the friend and a front row over their legs, so friends are seen in the patch,
-    // not walking past it (Eeyore too, though he isn't slowed). Each row's clay base is hidden in the ground.
+    // Friends are seen in the patch, not walking past it (Eeyore too, though he isn't slowed). Each row's
+    // clay base is sunk below the clip at the ground line.
     const sh = prop('thistle-patch'), gy = S.W.groundTopAt((t[0] + t[1]) / 2, 0);
     ctx.save(); ctx.beginPath(); ctx.rect(t[0] - 60, gy - 200, t[1] - t[0] + 120, 202); ctx.clip();
-    // The front row is a low fringe at the feet: the walking legs above it stay in view.
-    if (front) for (let x = t[0] + 85; x < t[1] - 20; x += 90) drawSprite(ctx, sh, 'still', 0, x, gy + 24, { scale: 0.85 * sh.meta.height * PPM / sh.meta.heightPx });
-    else for (let x = t[0] + 40; x < t[1]; x += 90) drawSprite(ctx, sh, 'still', 0, x, gy + 12, {});
+    // Rows of different heights give the patch depth: a tall row at the back and a middle row behind
+    // the friend, and a sparse front row at the feet with gaps, so the walking legs stay in view.
+    const sc = sh.meta.height * PPM / sh.meta.heightPx;
+    if (front) for (let x = t[0] + 70; x < t[1] - 20; x += 130) drawSprite(ctx, sh, 'still', 0, x, gy + 20, { scale: sc * 1.05 });
+    else {
+      for (let x = t[0] + 20; x < t[1]; x += 80) drawSprite(ctx, sh, 'still', 0, x, gy + 21, { scale: sc * 1.7 });
+      for (let x = t[0] + 55; x < t[1] - 10; x += 95) drawSprite(ctx, sh, 'still', 0, x, gy + 17, { scale: sc * 1.35 });
+    }
     ctx.restore();
     return;
   }
