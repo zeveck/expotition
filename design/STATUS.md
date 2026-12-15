@@ -14,6 +14,7 @@
 7. (change) "Taller thistles seems a good idea anyways. Visually they were very flat."
 8. (change) "The Pause menu is getting slightly cut off when I view it in a browser."
 9. (change) "Tigger should probably go higher each successful \"bounce\"?"
+10. (change + trailer) "Do both of those." (of `/gamegen --trailer` and `/gamegen --change Roo can also squeeze through Piglet's little root-burrows`)
 
 ## Settings
 

@@ -265,6 +265,9 @@ function kangaUpdate(S, dt) {
   // By the basket for the first time, with Roo home: a nudge.
   const b = S.W.basket;
   if (b && !K.rooOut && !S.basketSaid && Math.abs(K.x - b.x) < 120 && K.grounded) { S.basketSaid = true; K.bubble = { text: 'Roo could fit in those hollow logs, I expect.', t: 3.2 }; }
+  // Just before Piglet's burrow, the first time: another nudge (the snowy areas' banks are under larch and pine roots).
+  const bu = S.W.burrowSpot;
+  if (bu && !K.rooOut && !S.burrowSaid && Math.abs(K.x - bu.x) < 100 && K.grounded) { S.burrowSaid = true; K.bubble = { text: 'Roo could fit under those roots, I expect.', t: 3.2 }; }
 }
 function kangaEvent(S, e) {
   const K = S.k;

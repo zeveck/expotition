@@ -32,6 +32,14 @@ export function makeWorld(area, friendId, opts = {}) {
     // No respawn inside a hollow log: markers under a nook give way to the basket (wide, still ground).
     W.respawns = W.respawns.filter((m) => !W.nooks.some((n) => m.x > n.x - 30 && m.x < n.x + n.w + 30));
     W.respawns.push({ x: W.basket.x, y: W.basket.y });
+    // Piglet's burrow: Kanga lets Roo out just before its bank, and he fetches the sandwich under it.
+    // (Kanga is too tall for the burrow, so no respawn for her under a burrow bank either.)
+    if (area.kanga.burrow != null) {
+      const bank = W.solids.find((s) => s.burrow && s.x > area.kanga.burrow);
+      W.burrowSpot = { x: area.kanga.burrow, y: topAt(W, area.kanga.burrow, 0), bank };
+      W.respawns = W.respawns.filter((m) => !W.solids.some((s) => s.burrow && m.x > s.x - 20 && m.x < s.x + s.w + 20 && (m.y ?? 0) >= s.y + s.h));
+      W.respawns.push({ x: W.burrowSpot.x, y: W.burrowSpot.y });
+    }
     W.respawns.sort((p, q) => p.x - q.x);
   }
   for (const p of area.plats || []) {

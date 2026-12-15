@@ -64,11 +64,11 @@ export default {
     eeyore: [[4850, -205, 1], [5000, -205, 1], [5150, -205, 1], [5650, -30], [5750, -30]],
     owl: [[5900, -305, 1], [6110, -385, 1], [6320, -345, 1], [1000, -40], [3000, -40]],
     rabbit: [[3320, -30, 1], [3600, -30, 1], [3835, -315, 1], [4600, -40], [6500, -40]],
-    kanga: [[5850, -25, 1, 1], [5930, -25, 1, 1], [6250, -25, 1, 1], [2550, -195], [4450, -210]],
+    kanga: [[5850, -25, 1, 1], [2430, -25, 1, 1], [6250, -25, 1, 1], [2550, -195], [4450, -210]],
     tigger: [[2530, -375, 1], [2780, -455, 1], [2950, -260, 1], [1500, -40], [6000, -40]],
   },
   // Kanga and Roo's run only: her basket (where she waits) and Roo's two hollow-log nooks.
-  kanga: { basket: 6050, nooks: [[5800, 6000, 1], [6100, 6300, -1]] },
+  kanga: { burrow: 2200, basket: 6050, nooks: [[5800, 6000, 1], [6100, 6300, -1]] },
   // The current friend's one teaching spot (area 1 only).
   teach: {
     pooh: { x: 1080, text: 'Press {J} again in the air to float on the balloon!' },

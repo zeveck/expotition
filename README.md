@@ -28,7 +28,7 @@ Watch the [trailer](https://synapticnoise.com/plans/expotition/trailer/), or fol
 - **Eeyore** plants his feet against the gusts. Thistles.
 - **Owl** flaps and glides. Letters.
 - **Rabbit** dives into leaf piles and snowdrifts and tunnels through. Carrots.
-- **Kanga and Roo** play as one: press Down (or S) and Roo hops out of the pouch to fetch sandwiches from hollow logs, then hops home.
+- **Kanga and Roo** play as one: press Down (or S) and Roo hops out of the pouch to fetch sandwiches from hollow logs and Piglet's root-burrows, then hops home.
 - **Tigger** bounces, higher and higher with each bounce in a row. Extract of Malt.
 
 Bees, Woozles, snow clumps and a Heffalump (our own: the book never says what Woozles or Heffalumps look like) get in the way.

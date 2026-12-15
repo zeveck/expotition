@@ -552,3 +552,12 @@ When a friend reaches an area's signpost in areas 1 to 3 (the Stream ends at the
 | Rabbit | Rabbit made a list of Things Done and a list of Things Still To Do, and was pleased to see that the second one was shorter. | Rabbit wrote PINES, QUIETLY, DONE at the bottom of his list and underlined it twice, because that is what Organizing is. | Rabbit counted the Woozles, wrote down a number, crossed it out, and decided it was the sort of thing for a Committee. |
 | Kanga and Roo | Kanga tidied Roo's ears, which had got untidy in the Wood, and Roo said he wasn't a bit tired, and yawned. | Roo wanted to know whether Heffalumps liked sandwiches, and Kanga said they would talk about it after his rest. | Roo said he had very nearly seen a Woozle, and Kanga said that was quite near enough for one day, dear. |
 | Tigger | Tigger bounced on the spot to show that Tiggers don't get tired, and then bounced a bit more in case anybody hadn't seen. | Tigger had been quiet for nearly all of the pines, which he said was the longest anybody had ever been quiet, ever. | Tigger said Woozles were the sort of thing Tiggers weren't afraid of, mostly, and bounced to show how much he wasn't. |
+
+### Change, 2026-12-15: Roo through Piglet's burrows
+
+Requested: "Roo can also squeeze through Piglet's little root-burrows" (from the suggestions after publishing; "Do both of those.").
+
+- Each area's burrow (the 75 px space under Piglet's bank; Roo is 50 tall, Kanga 110) now holds one of Roo's sandwiches, moved from a hollow log, so the logs hold two and the burrow one; Kanga still has two on her own path. Sandwiches: area 1 at x 2430 (bank 2300-2800), area 2 at 1410 (1280-1680), area 3 at 2610 (2480-2920), area 4 at 680 (550-950), all at y -25, Roo's only.
+- A pouch spot just before each bank (`kanga.burrow` in the level: x 2200, 1150, 2380, 420), checked legal for a hop-out (plain wide ground, clear of edges and creatures). The first time Kanga stands there with Roo home she says "Roo could fit under those roots, I expect." (cleared when he hops out, like the basket line). A respawn there replaces any marker under a burrow bank in her run.
+- The solver makes two Roo trips: from the basket for the logs' sandwiches, and from the burrow spot for the one under the bank (each trip takes only its own, so area 3's burrow, next to a log, never sends Roo the wrong way). tools/kanga-test.mjs checks each burrow: the hop-out is legal, Roo walks under and gets it, he's home within 0.6 s, and Kanga walking at it stops at the bank's edge.
+

@@ -20,9 +20,23 @@ for (let a = 1; a <= 4; a++) {
     check(f.rooOut && f.roo, `area ${a}: Roo hops out at the basket`);
     run(W, f, 150, { left: true }); const inL = f.roo.x; run(W, f, 300, { right: true }); const inR = f.roo.x;
     check(inL < W.nooks[0].x + 60 && inR > W.nooks[1].x + W.nooks[1].w - 60, `area ${a}: Roo reaches both nooks' ends (${Math.round(inL)}, ${Math.round(inR)})`);
-    check(W.items.filter((i) => i.roo && i.got).length === 3, `area ${a}: Roo gets all three of his sandwiches`);
+    const inNooks = W.items.filter((i) => i.roo && W.nooks.some((n) => i.x > n.x && i.x < n.x + n.w));
+    check(inNooks.length === 2 && inNooks.every((i) => i.got), `area ${a}: Roo gets both nook sandwiches`);
     run(W, f, 1, { pouchPressed: true }); let t = 0; while (f.rooOut && t < 60) { run(W, f, 1, {}); t++; }
     check(!f.rooOut && t <= 42, `area ${a}: home from inside a nook in ${(t / 60).toFixed(2)} s`); }
+  // 2b. Roo out just before Piglet's burrow, under the bank to its sandwich, and home.
+  { const { W, f } = startArea(area, 'kanga'); const B = W.burrowSpot; place(W, f, B.x);
+    check(canHopOut(W, f), `area ${a}: Roo may hop out before the burrow (x ${B.x})`);
+    run(W, f, 1, { pouchPressed: true }); run(W, f, 30, {});
+    const it = W.items.find((i) => i.roo && i.x > B.bank.x && i.x < B.bank.x + B.bank.w);
+    let t = 0; while (!it.got && t < 240) { run(W, f, 1, { right: true }); t++; }
+    check(it.got, `area ${a}: Roo walks under the bank and gets the burrow sandwich (x ${it.x})`);
+    check(f.y === B.y, `area ${a}: Kanga stays put while Roo goes in`);
+    run(W, f, 1, { pouchPressed: true }); let u = 0; while (f.rooOut && u < 60) { run(W, f, 1, {}); u++; }
+    check(!f.rooOut && u <= 42, `area ${a}: home from the burrow in ${(u / 60).toFixed(2)} s`);
+    // Kanga herself walking (not jumping) at the burrow is stopped at the bank's edge, never under it.
+    place(W, f, B.x); let under = false; for (let k = 0; k < 120; k++) { run(W, f, 1, { right: true }); if (f.x > B.bank.x + 5 && f.y > B.bank.y) under = true; }
+    check(!under && f.x < B.bank.x + 5, `area ${a}: Kanga can't walk into the burrow (stopped at ${Math.round(f.x)})`); }
   // 3. The leash, both ways.
   { const { W, f } = startArea(area, 'kanga'); let x0 = 500; for (; x0 < W.end.x; x0 += 20) { place(W, f, x0); if (canHopOut(W, f) && !W.solids.some((s) => !s.ground && s.x < x0 + 520 && s.x + s.w > x0 && s.y > -120) && W.groundTopAt(x0 + 500, 0) === f.y && !W.nearEdge(x0 + 250, 260)) break; }
     run(W, f, 1, { pouchPressed: true }); run(W, f, 30, {});

@@ -14,7 +14,7 @@ const plain = args.includes('--plain');
 const pos = args.filter((a) => !a.startsWith('--'));
 const areaIds = pos[0] && pos[0] !== 'all' ? [Number(pos[0])] : [1, 2, 3, 4];
 const friends = pos[1] && pos[1] !== 'all' ? [pos[1]] : ORDER;
-// The pouch (P) is never searched over: the plan inserts it at Kanga's basket.
+// The pouch (P) is never searched over: the plan inserts it at Kanga's basket and before Piglet's burrow.
 const NAMES = Object.keys(ACTIONS).filter((n) => n !== 'P');
 
 function snapF(f) {
@@ -108,7 +108,10 @@ for (const id of areaIds) {
     const its = plain ? [] : orderItems(W, f).map((i) => ({ item: i, x: W.items[i].x }));
     const goals = marks.concat(its);
     // Kanga and Roo: at the basket, Roo hops out, fetches his sandwiches from the nooks, and hops home.
-    if (W.basket && !plain) goals.push({ mark: { x: W.basket.x, y: W.basket.y }, x: W.basket.x, basket: true });
+    // Roo's trips: from the basket (the nooks' sandwiches) and from just before Piglet's burrow (the one under its bank).
+    const underBank = (it) => W.burrowSpot && it.x > W.burrowSpot.bank.x && it.x < W.burrowSpot.bank.x + W.burrowSpot.bank.w;
+    if (W.basket && !plain) goals.push({ mark: { x: W.basket.x, y: W.basket.y }, x: W.basket.x, trip: (it) => it.roo && !underBank(it), name: 'the basket' });
+    if (W.burrowSpot && !plain) goals.push({ mark: { x: W.burrowSpot.x, y: W.burrowSpot.y }, x: W.burrowSpot.x, trip: (it) => it.roo && underBank(it), name: 'the burrow' });
     goals.sort((a, b) => a.x - b.x);
     goals.push({ end: true });
     let path = [], bumps = 0, falls = 0, failed = null;
@@ -120,12 +123,12 @@ for (const id of areaIds) {
       for (const k in f) if (!(k in r.f)) delete f[k];
       Object.assign(f, snapF(r.f)); W.restore(r.w);
       path = path.concat(r.path); bumps += r.bumps; falls += r.falls;
-      if (g.basket) {
+      if (g.trip) {
         const acc = { path: [], bumps: 0, falls: 0 };
         force(W, f, 'P', acc);
         while (f.hop) force(W, f, 'N', acc);
-        if (!f.rooOut) { failed = `Roo can't hop out at the basket (${W.basket.x})`; break; }
-        const roo = W.items.map((it, i) => ({ it, i })).filter((o) => o.it.roo);
+        if (!f.rooOut) { failed = `Roo can't hop out at ${g.name} (${g.x})`; break; }
+        const roo = W.items.map((it, i) => ({ it, i })).filter((o) => g.trip(o.it));
         while (roo.some((o) => !o.it.got) && !failed) {
           const r0 = activeBody(f);
           const next = roo.filter((o) => !o.it.got).sort((a, b) => Math.abs(a.it.x - r0.x) - Math.abs(b.it.x - r0.x))[0];

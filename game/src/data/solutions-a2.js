@@ -109,18 +109,18 @@ export default {
  },
  "2:kanga:all": {
   "macro": 6,
-  "path": "R R RT R R R R R R R R R R R R R L R R R R R R R R R R R R R R RJ R R R R RJ RT R R R R R R R R R R R R R R R R R R R R R R R R R R R R R L N R R P N N N N R R R R R L L L L L L L L L L L L L L L L R P N N N N N N RJ R R R R R R R R R R R R R R RT R R R R RT R R R R RT R R L R RT R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R RT R R R R R R R R R R R R R R R R R R R R R R R R R R R RJ R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R RT R R R R RT R R R R R R R R R R R L R R R R R R R R R R R R R R",
+  "path": "R R RT R R R R R R R R R R R R R L R R R R R R R R R R R R R R R R R P N N N N R R R R R R R R R P N N N N N N RJ R R R L NJ RT R R R R R R R R R R R R R R R R R R R R R R R R R R R R R L N R R P N N N N R R R R R L L L L L L L L L L L L L L L L R P N N N N N N RJ R R R R R R R R R R R R R R RT R R R R RT R R R R RT R R L R RT R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R RT R R R R R R R R R R R R R R R R R R R R R R R R R R R RJ R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R RT R R R R RT R R R R R R R R R R R L R R R R R R R R R R R R R R",
   "got": 5,
-  "secs": 31.5,
+  "secs": 33.9,
   "bumps": 0,
   "falls": 0,
   "failed": null
  },
  "2:kanga:plain": {
   "macro": 6,
-  "path": "R R RT R R R R R R R R R R R R R L R R R R R R R R R R R R R R RJ R R R R L RT L R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R L L R RJ R R R R R R R R R R R R R R R RT R R R R R R R RT R R R R R RT R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R RT R R R R R R R R R R R R R R R R R R R R R R R R R R R RJ R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R RT R R R R R RT L R R R R R R R R R R L R R R R R R R R R R R R R R",
+  "path": "R R RT R R R R R R R R R R R R R L R R R R R R R R R R R R R R R R RJ R R R L L RT R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R L R R RJ R R R R R R R R R R R R R R R RT R R R R R R R RT R R R R R RT R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R RT R R R R R R R R R R R R R R R R R R R R R R R R R R R RJ R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R RT R R R R R RT L R R R R R R R R R R L R R R R R R R R R R R R R R",
   "got": 2,
-  "secs": 28.3,
+  "secs": 28.4,
   "bumps": 0,
   "falls": 0,
   "failed": null
