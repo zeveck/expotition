@@ -15,6 +15,9 @@
 8. (change) "The Pause menu is getting slightly cut off when I view it in a browser."
 9. (change) "Tigger should probably go higher each successful \"bounce\"?"
 10. (change + trailer) "Do both of those." (of `/gamegen --trailer` and `/gamegen --change Roo can also squeeze through Piglet's little root-burrows`)
+11. (walkthrough) "You'll probably then want to redo the walkthrough, again keeping an eye out for bugs to fix and gamegen/claygen feedback."
+12. (change) "In credits gamegen should be a link instead of its own button. I'm not sure if we should mention Disney at all. Do we have to? Is it useful? We may want to credit the repo library claygen is based on."
+13. (change) "Do not mention Disney anywhere in the README."
 
 ## Settings
 
