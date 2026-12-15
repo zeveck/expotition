@@ -19,7 +19,7 @@ It's nearly Christmas in the Forest, and the friends want to give Christopher Ro
 - Credit: Rich Conlan
 - Decisions made on the player's behalf:
   - All **six** friends are playable. The request says "five friends" but names six, with Tigger allowed.
-  - **Name:** *An Expotition to the North Pole*, from the 1926 chapter. "Winnie-the-Pooh" stays out of the title because it is a trademark. The credits say "after *Winnie-the-Pooh* by A. A. Milne (1926), with drawings by E. H. Shepard", and the README and credits say the game has no connection with Disney.
+  - **Name:** *An Expotition to the North Pole*, from the 1926 chapter. "Winnie-the-Pooh" stays out of the title because it is a trademark. The credits say "after *Winnie-the-Pooh* by A. A. Milne (1926), with drawings by E. H. Shepard". (As built: no "not connected with Disney" line anywhere; the person had it removed, 2026-12-15: the public-domain credits say enough.)
   - **No spoken voices.** The friends talk in speech bubbles (short Milne-flavoured lines), each with a soft woodwind "pip" of its own, which keeps it far from any known voice.
   - **The winter journey:** golden late autumn at Pooh's door, frost in the Frosty Pines, falling snow in the larch spinney, deep snow at the stream and the Pole.
   - **The present on the select screen** (offered loosely with "perhaps"): kept. A friend who has fetched their present stands holding it, wrapped in their own colour.
@@ -164,7 +164,7 @@ The title, Choose a Friend, the story pictures and the ending use **three-quarte
 - **The ending:** see below.
 - **Settings:** music, sound, vibration, Install as an app (where possible), Report a bug, and "Forget my progress" (asks twice).
 - **How to Play:** move, jump, each friend's knack in one line with a small sprite, and "Nobody ever gets hurt. A bump just makes you flinch." It shows the current device's controls, plus the controller line ("Plug in a controller and press any button; best in Chrome or Edge") and "Ctrl+Shift+F: report a bug".
-- **Credits:** "An idea by Rich Conlan". Made with gamegen and claygen (claymation-style models made in code). After *Winnie-the-Pooh* by A. A. Milne (1926) and *The House at Pooh Corner* (1928), with drawings by E. H. Shepard. Fonts: IM Fell English and Patrick Hand (SIL Open Font License). "Not connected with Disney." (No ElevenLabs line: the audio is made on a paid plan.)
+- **Credits:** "An idea by Rich Conlan". Made with gamegen and claygen (claymation-style models made in code). After *Winnie-the-Pooh* by A. A. Milne (1926) and *The House at Pooh Corner* (1928), with drawings by E. H. Shepard. Fonts: IM Fell English and Patrick Hand (SIL Open Font License). (As built, 2026-12-15: gamegen, claygen and claymation, which claygen is adapted from, are links inside their lines; no Disney line.) (No ElevenLabs line: the audio is made on a paid plan.)
 
 ### The ending
 

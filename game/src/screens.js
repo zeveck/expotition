@@ -606,7 +606,6 @@ export function credits(onBack) {
     [['and The House at Pooh Corner (1928),'], 24, UI.ink],
     [['with drawings by E. H. Shepard'], 24, UI.ink],
     [['Fonts: IM Fell English and Patrick Hand (SIL Open Font License)'], 22, UI.soft],
-    [['Not connected with Disney.'], 24, UI.red],
   ];
   const links = [];
   LINES.forEach(([segs, size]) => segs.forEach((g) => { if (typeof g === 'object') links.push({ label: g.link, link: true, size, x: -999, y: -999, w: 1, h: size + 8, act: open(g.url) }); }));
@@ -620,7 +619,7 @@ export function credits(onBack) {
       text(ctx, 'Credits', VW / 2, 62, { size: 40, font: 'IM Fell English' });
       let li = 0;
       LINES.forEach(([segs, size, colour], i) => {
-        const y = 108 + i * 37;
+        const y = 120 + i * 40;
         ctx.save(); ctx.font = `${size}px "Patrick Hand"`;
         const ws = segs.map((g) => ctx.measureText(typeof g === 'object' ? g.link : g).width);
         ctx.restore();
