@@ -270,7 +270,7 @@ function kangaUpdate(S, dt) {
   const bu = S.W.burrowSpot;
   const burrowLeft = bu && S.W.items.some((i) => i.roo && !i.got && i.x > bu.bank.x && i.x < bu.bank.x + bu.bank.w);
   const busy = (K.bubble && K.bubble.t > 0) || S.cardT > 0;
-  if (bu && burrowLeft && !busy && !K.rooOut && !S.burrowSaid && Math.abs(K.x - bu.x) < 100 && K.grounded) { S.burrowSaid = true; K.bubble = { text: 'Roo could fit under those roots, I expect.', t: 3.2 }; }
+  if (bu && burrowLeft && !busy && !K.rooOut && !S.burrowSaid && K.x > bu.x - 100 && K.x < bu.bank.x && K.grounded) { S.burrowSaid = true; K.bubble = { text: 'Roo could fit under those roots, I expect.', t: 3.2 }; }
 }
 function kangaEvent(S, e) {
   const K = S.k;
