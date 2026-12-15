@@ -228,7 +228,8 @@ function chooseClip(S) {
   if (sp > 20) {
     if (id === 'owl') return 'walk';
     if (id === 'rabbit') return 'run';
-    return sp > f.s.speed * 0.62 ? 'run' : 'walk';
+    // Never a clip that isn't loaded: a missing walk would leave the friend sliding in one frozen pose.
+    return sp > f.s.speed * 0.62 || !sprite(id)?.clips.walk ? 'run' : 'walk';
   }
   return 'idle';
 }
@@ -680,11 +681,12 @@ function drawDrift(ctx, S, d) {
 }
 function drawThistles(ctx, S, t, front = false) {
   if (prop('thistle-patch')) {
-    // A back row behind the friend and a front row over their legs, so friends are seen wading through,
-    // not walking past (Eeyore too, though he isn't slowed). Each row's clay base is hidden in the ground.
+    // A back row behind the friend and a front row over their legs, so friends are seen in the patch,
+    // not walking past it (Eeyore too, though he isn't slowed). Each row's clay base is hidden in the ground.
     const sh = prop('thistle-patch'), gy = S.W.groundTopAt((t[0] + t[1]) / 2, 0);
     ctx.save(); ctx.beginPath(); ctx.rect(t[0] - 60, gy - 200, t[1] - t[0] + 120, 202); ctx.clip();
-    if (front) for (let x = t[0] + 85; x < t[1] - 20; x += 90) drawSprite(ctx, sh, 'still', 0, x, gy + 12, {});
+    // The front row is a low fringe at the feet: the walking legs above it stay in view.
+    if (front) for (let x = t[0] + 85; x < t[1] - 20; x += 90) drawSprite(ctx, sh, 'still', 0, x, gy + 24, { scale: 0.85 * sh.meta.height * PPM / sh.meta.heightPx });
     else for (let x = t[0] + 40; x < t[1]; x += 90) drawSprite(ctx, sh, 'still', 0, x, gy + 12, {});
     ctx.restore();
     return;
