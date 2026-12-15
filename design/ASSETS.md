@@ -38,3 +38,15 @@ Running total: $12.97
 | C-kanga-roo | .gamegen/candidates/concepts/kanga-roo-v2.png | imagegen2 | bare rosy-fawn toy kangaroo, cream front, long tail, Roo peeping from the pouch (v1 too orange and grinning) | 2 | $0.10 |
 | pickup-sandwich | game/assets/audio/sfx/pickup-sandwich.mp3 | audiogen | paper crinkle and a soft chime; trimmed, peak -3 dBFS | 1 | $0.12 |
 | roo-squeak | game/assets/audio/sfx/roo-squeak.mp3 | audiogen | a small happy squeak (played higher hopping out, lower hopping home) | 1 | $0.12 |
+| C-props-e | .gamegen/candidates/concepts/props-e.png | nanogen | concept sheet: sandwich, mittens, hollow log, basket, Rabbit's list and pencil | 1 | $0.05 |
+| kanga | game/assets/sprites/kanga-*.png, sprites-3q/kanga-* | claygen | Roo in the pouch; idle, run (bounding hop), jump, fall, flinch, cheer; 3q idle, cheer; 5 rounds, re-made for tail and feet | 6 | $0 |
+| kanga-alone | game/assets/sprites/kanga-alone-*.png | claygen | empty pouch; wait (leaning back on her tail), idle | 2 | $0 |
+| roo | game/assets/sprites/roo-*.png | claygen | idle, run, jump, fall, flinch, cheer, hop-out, hop-in | 4 | $0 |
+| kanga-hold | game/assets/sprites/kanga-hold-*, sprites-3q/kanga-hold-* | claygen | Roo standing up in the pouch over the present; idle, walk, lift, give; 3q idle, give | 4 | $0 |
+| present-kanga | game/assets/props/present-kanga-* | claygen | ink blue (0x46608A) with the red ribbon | 1 | $0 |
+| mittens | game/assets/props/gift/mittens-* | claygen | a pair on a string, red and cream | 3 | $0 |
+| sandwich | game/assets/props/sandwich-* | claygen | paper-wrapped, tied with string | 1 | $0 |
+| nook, nook-snowy | game/assets/props/nook*-* | claygen | hollow log, open at one end; opening box x 23-353, y 74-194 of 424x205 | 8 | $0 |
+| basket, basket-snowy | game/assets/props/basket*-* | claygen | wicker, checked cloth | 5 | $0 |
+
+Change total so far: $0.39 (running total $13.36)

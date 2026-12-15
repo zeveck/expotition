@@ -31,6 +31,11 @@ function fit() {
   c.style.left = game.offX + 'px'; c.style.top = game.offY + 'px';
   c.width = Math.round(game.cssW * game.dpr); c.height = Math.round(game.cssH * game.dpr);
   game.scale = s;
+  // The bottom safe area (the home bar on phones), in logical px of the canvas: what reaches under it.
+  let probe = document.getElementById('safe-probe');
+  if (!probe) { probe = document.createElement('div'); probe.id = 'safe-probe'; probe.style.cssText = 'position:fixed;left:0;bottom:0;width:0;height:env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none'; document.body.appendChild(probe); }
+  const inset = probe.getBoundingClientRect().height || 0;
+  game.safeBottom = Math.max(0, inset - (vh - game.offY - game.cssH)) / s;
   document.documentElement.style.setProperty('--gs', s);
   const wasPortrait = game.portrait;
   game.portrait = game.touch && vh > vw;

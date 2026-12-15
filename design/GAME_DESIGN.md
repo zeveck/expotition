@@ -103,6 +103,7 @@ The game is played in landscape. Phones in portrait see a friendly "Please turn 
 |---|---|---|---|
 | Move left / right | ← → or A D | Two arrow buttons, bottom-left (each 72 CSS px, 16 px from the edge and the safe area, 70% opaque) | Left stick or d-pad |
 | Jump (hold for higher; every knack) | Space, ↑, W or Z | Round Jump button, bottom-right (96 CSS px) | ✕ (bottom) |
+| Pouch: Roo out / Roo home (Kanga and Roo only) | ↓ or S | Round pouch button with Roo's head, left of Jump (72 CSS px), only in Kanga and Roo's runs | Button 2: □ / X / Y |
 | Pause | Esc or P | Pause button, top-right (48 CSS px, inside the safe area) | Options |
 | Mute music / sound | M | In the pause menu | In the pause menu |
 | Menus | Arrows + Enter/Space, Esc back; mouse click | Tap | Stick/d-pad to move focus, ✕ choose, ○ back |
@@ -439,6 +440,7 @@ A new action, **`pouch`**, used only by Kanga and Roo (the person asked for "a k
 - **Pressed in the air** (Kanga jumping): ignored, with a small squeak. **Pressed during a hop out or home:** ignored.
 - **Teaching spot** (area 1, x 700): "Press {R} to let Roo hop out: he fits in small places! Press {R} again to call him home." The first time Kanga stands by the basket in each area with Roo home, she says "Roo could fit in those hollow logs, I expect."
 - The Controls table gains a row for the pouch; the pause menu, menus and everything else are unchanged.
+- **As built:** How to Play names the pouch control in words for the current device ("Down (or S)", "Square", "X", "Y", "The Roo button"), since its 20 px knack lines are plain text; its rows are 66 px apart (yy = 172 + row × 66, the last ending by about y 420) because two-line knacks at 60 px ran into the next name. A "not here" press gives a quick pouch wiggle (Kanga stretches a little and settles) with the squeak and the bubble, instead of a separate peek: Roo's head already shows over the pouch lip in Kanga's sprite, so a peek layer would draw him twice. "Look at me, I'm first!" rides with Roo on his hop home. The scene strip also rises by the phone's bottom safe-area inset where the canvas reaches under the home bar. In the seven-present ending the gifts are drawn at 0.85 of their size, so the gold-ribbon ones don't overlap their neighbours at 100 px spacing.
 
 ### Kanga and Roo: levels
 

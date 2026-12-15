@@ -93,3 +93,14 @@ Reviewers: player, builder, art and sound director (independent), then a refiner
 - Scenes: their own state, a fresh press after 0.5 s skips, held input ignored, touch buttons hidden, 21 lines that don't assume items.
 Two reviewer claims corrected by the refiner: Rabbit's clay is #9C8872; the tally already ignores input for 0.6 s.
 Converged: no must-fix or should-fix left.
+
+## Change review: Kanga and Roo build (play, screens, saves, scenes), 2026-12-15
+
+Fresh reviewer; tests and browser replays confirmed; no crashes, stuck states or save loss.
+- Roo's pickups silent (PICKUP_SFX keyed by the active body): fixed, keyed by the friend.
+- "Not here" peek missing: replaced by a pouch wiggle (Roo's head is already in Kanga's sprite); design updated.
+- "I'm first!" hidden during the hop home and shown over Kanga: now drawn with Roo on the hop.
+- Roo's fall pop relied on exact float timing: now a small tolerance, so he can never respawn.
+- How to Play spacing and wording differ from the spec: spec updated (as built).
+- Scene strip ignored the phone safe area: now lifted by the measured inset.
+- Also found while fixing: a negative squash (stretch) never eased back on the ground; now it does.

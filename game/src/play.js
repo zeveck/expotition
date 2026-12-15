@@ -172,6 +172,7 @@ export function makePlay(friendId, areaIndex, opts = {}) {
     // Stop-motion stepping: runs and walks step by distance; others by time.
     animate(S, dt, Math.abs(f.x - oldX), wasGrounded);
     if (S.squash > 0) S.squash -= dt;
+    else if (S.squash < 0 && f.grounded) S.squash = Math.min(0, S.squash + dt * 0.5); // a stretch eases back on the ground
     if (f.bubble) { f.bubble.t -= dt; if (f.bubble.t <= 0) f.bubble = null; }
     if (S.k !== f && S.k.bubble) { S.k.bubble.t -= dt; if (S.k.bubble.t <= 0) S.k.bubble = null; }
     // Anyone but Eeyore stuck in a gust says so, so it's clear the way on is lower down.
@@ -273,7 +274,7 @@ function kangaEvent(S, e) {
     case 'rooIn': sfx('roo-squeak', { rate: 0.95 }); if (e.why === 'first') K.bubble = { text: "Look at me, I'm first!", t: 2.2 }; break;
     case 'rooHome': S.squash = 0.06; break;
     case 'rooSqueak': sfx('roo-squeak', { rate: 1.3, vol: 0.6 }); break;
-    case 'notHere': sfx('roo-squeak', { rate: 1.25, vol: 0.7 }); S.peekT = 0.5; say('Not here, Roo dear.', 'notHereAt', 4, 1.8); break;
+    case 'notHere': sfx('roo-squeak', { rate: 1.25, vol: 0.7 }); S.squash = -0.07; say('Not here, Roo dear.', 'notHereAt', 4, 1.8); break;
     case 'leash':
       if (!S.leashed) { S.leashed = true; S.leashPrompt = 3; }
       say('Not too far, Roo dear!', 'leashAt', 6); break;
@@ -346,7 +347,7 @@ function handleEvents(S, evs, vyBefore) {
       case 'bump': stars(S, e.x, e.y); break;
       case 'pickup': {
         S.streak = S.streakT > 0 ? S.streak + 1 : 0; S.streakT = 3;
-        sfx(PICKUP_SFX[f.id], { rate: 1 + Math.min(S.streak, 6) * 0.06 });
+        sfx(PICKUP_SFX[S.friendId], { rate: 1 + Math.min(S.streak, 6) * 0.06 });
         sparkle(S, e.x, e.y - 18, '#F0D27A', 12); S.hudPop = 0.4;
         break;
       }
@@ -909,6 +910,8 @@ function drawKangaExtras(ctx, S) {
     if (alone) drawSprite(ctx, alone, 'idle', frameAt(alone, 'idle', S.W.t), K.x, K.y, { flip: K.face < 0 });
     const p = hopPos(K.hop), clip = K.hop.kind === 'out' ? 'hop-out' : 'hop-in';
     if (roo) drawSprite(ctx, roo, clip, Math.min((roo.clips[clip]?.frames || 1) - 1, Math.floor(p.u * (roo.clips[clip]?.frames || 1))), p.x, p.y, { flip: K.hop.face < 0 });
+    // Roo's own words ("I'm first!") ride with him on the hop home.
+    if (K.bubble) drawBubble(ctx, p.x, p.y - 84, K.bubble.text, Math.min(1, K.bubble.t * 4));
     return;
   }
   if (K.rooOut && S.f !== K) {
@@ -1080,7 +1083,7 @@ function drawSceneStrip(ctx, S) {
   if (u <= 0) return;
   const e = 1 - (1 - u) * (1 - u);
   const w = 800, h = 92, x = (VW - w) / 2;
-  const y = VH - 24 - h + (1 - e) * (h + 30);
+  const y = VH - 24 - (game.safeBottom || 0) - h + (1 - e) * (h + 30);
   ctx.save();
   ctx.globalAlpha = e;
   screens.paper(ctx, x, y, w, h, 14);

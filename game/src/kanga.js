@@ -100,7 +100,8 @@ export function stepKanga(W, f, inp, DT) {
   const r = f.roo;
   W.update(DT, r);
   // A fall pops him straight home: never a respawn, nothing lost.
-  if (r.fallState && r.fallState.t - DT <= 0) {
+  // (A small tolerance, so float drift can never let the timer run out in updateFriend and respawn him.)
+  if (r.fallState && r.fallState.t <= DT + 1e-6) {
     r.fallState = null;
     startHopIn(W, f, 'fell');
     return;
