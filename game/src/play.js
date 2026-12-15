@@ -261,7 +261,8 @@ function kangaUpdate(S, dt) {
   // The touch pouch button: dimmed where Roo can't come out.
   const btn = document.querySelector('#touch [data-act=pouch]');
   if (btn) btn.classList.toggle('dim', !K.rooOut && !K.hop && !canHopOut(S.W, K));
-  if (S.leashPrompt > 0) S.leashPrompt -= dt;
+  if (S.leashPrompt > 0) { S.leashPrompt -= dt; if (S.leashPrompt <= 0) S.leashShownT = 1; }
+  if (S.leashShownT > 0) S.leashShownT -= dt * 2;
   // By the basket for the first time, with Roo home: a nudge.
   const b = S.W.basket;
   const nookLeft = b && S.W.items.some((i) => i.roo && !i.got && S.W.nooks.some((n) => i.x > n.x && i.x < n.x + n.w));
@@ -1027,7 +1028,7 @@ function drawHUD(ctx, S) {
   const teach = S.area.teach?.[S.friendId];
   // Roo at the leash comes first (the one-time prompt was used up unseen under the area 1 teaching hint).
   if (S.leashPrompt > 0 && !S.paused && !game.overlay) screens.drawHint(ctx, 'Press {R} to call Roo home', Math.min(1, S.leashPrompt * 2));
-  else if (teach && S.teachT > 0 && !S.paused && !game.overlay && !(S.cardT > 0)) screens.drawHint(ctx, teach.text, S.teachT);
+  else if (teach && S.teachT > 0 && !S.paused && !game.overlay && !(S.cardT > 0)) screens.drawHint(ctx, teach.text, S.teachT * (S.leashShownT > 0 ? Math.max(0, 1 - S.leashShownT) : 1));
 }
 
 function drawAreaCard(ctx, S) {
