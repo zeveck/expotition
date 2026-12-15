@@ -171,7 +171,9 @@ function logo(ctx, y, size = 64) {
 // Menu overlays: a paper card with a column of buttons.
 export function menuOverlay(title, sub, items, onBack, { w = 420, head = 0, compact = false, foot = 0 } = {}) {
   // compact: smaller buttons and title, for a long menu with lines under it (Settings), so it fits the screen.
-  const bh = compact ? 40 : 50, gap = compact ? 6 : 10, above = compact ? 66 : 96;
+  // A menu that wouldn't fit at full size (the pause menu with "Report a bug") goes compact by itself.
+  if (!compact && Math.max(120, (VH - (items.length * 60 - 10 + head)) / 2 + 40) + items.length * 60 - 10 + head + 24 + foot > VH - 12) compact = true;
+  const bh = compact ? 40 : 50, gap = compact ? 6 : 10, above = compact ? (sub ? 86 : 66) : 96;
   const total = items.length * (bh + gap) - gap + head;
   const top = compact ? Math.round((VH - (above + total + 24 + foot)) / 2) + above : Math.max(120, (VH - total) / 2 + 40);
   const m = {
@@ -184,8 +186,8 @@ export function menuOverlay(title, sub, items, onBack, { w = 420, head = 0, comp
     draw(ctx) {
       ctx.fillStyle = 'rgba(30,22,15,0.5)'; ctx.fillRect(0, 0, VW, VH);
       paper(ctx, VW / 2 - w / 2, top - above, w, total + above + 24 + foot, 22);
-      text(ctx, title, VW / 2, top - (compact ? 38 : 62), { size: compact ? 34 : 40, font: 'IM Fell English' });
-      if (sub) text(ctx, sub, VW / 2, top - 24, { size: 24, color: UI.soft, max: w - 30 });
+      text(ctx, title, VW / 2, top - (compact ? (sub ? 58 : 38) : 62), { size: compact ? 34 : 40, font: 'IM Fell English' });
+      if (sub) text(ctx, sub, VW / 2, top - (compact ? 20 : 24), { size: 24, color: UI.soft, max: w - 30 });
       drawButtons(ctx, m);
     },
   };
