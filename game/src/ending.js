@@ -96,7 +96,8 @@ export function endingScreen() {
         if (pr && !holding) {
           const clip = Object.keys(pr.clips)[0];
           const f = opened[id] != null ? Math.min(pr.clips[clip].frames - 1, Math.floor((S.t - opened[id]) * 12)) : 0;
-          drawSprite(ctx, pr, clip, f, ox, oy, { scale: cast.length >= 7 ? 0.44 : 0.52 });
+          // Eeyore is long: his lid flies the other way, into the gap ahead of him, not back across his legs.
+          drawSprite(ctx, pr, clip, f, ox, oy, { scale: cast.length >= 7 ? 0.44 : 0.52, flip: id === 'eeyore' });
         }
         if (opened[id] != null) {
           const gs = sprite(GIFT[id], 'props/gift') || sprite(GIFT[id], 'props');

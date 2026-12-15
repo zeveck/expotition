@@ -744,10 +744,11 @@ function drawSolid(ctx, S, s) {
     // The burrow's dark inside first, then the earth around it.
     const snowBank = S.area.id >= 2;
     const g = ctx.createLinearGradient(0, s.y + s.h, 0, s.y + s.h + 75);
-    g.addColorStop(0, snowBank ? '#2a3440' : '#1e140d'); g.addColorStop(0.6, snowBank ? '#46525e' : '#33231a'); g.addColorStop(1, snowBank ? '#8f9aa3' : '#4a3424');
+    // Earth under the roots everywhere (a pale blue-grey here read as a hole in the picture); a cooler earth in the snow.
+    g.addColorStop(0, snowBank ? '#1a1613' : '#1e140d'); g.addColorStop(0.6, snowBank ? '#2e2823' : '#33231a'); g.addColorStop(1, snowBank ? '#4a4038' : '#4a3424');
     ctx.fillStyle = g; ctx.beginPath(); rrPath(ctx, s.x + 34, s.y + s.h - 10, s.w - 68, 85, 26); ctx.fill();
     // A soft lit floor at the tunnel's foot.
-    ctx.fillStyle = snowBank ? 'rgba(235,240,244,0.35)' : 'rgba(150,110,70,0.3)';
+    ctx.fillStyle = snowBank ? 'rgba(200,196,190,0.22)' : 'rgba(150,110,70,0.3)';
     ctx.beginPath(); ctx.ellipse(s.x + s.w / 2, s.y + s.h + 73, s.w / 2 - 50, 6, 0, 0, Math.PI * 2); ctx.fill();
     ctx.save(); shape(); ctx.clip();
     ctx.fillStyle = '#6A4A31'; ctx.fillRect(s.x - 20, s.y - 10, s.w + 40, s.h + 100);
@@ -902,11 +903,16 @@ function drawCreature(ctx, S, c) {
   let y = c.y;
   let x = c.x;
   if (c.type === 'sleeper') { y = c.plat.baseY + 142; x = c.x - 51; } // its back is 135-165 px above its feet: the flat platform sits near the lower part
-  if (c.type !== 'bee') shadow(ctx, c.x, c.type === 'sleeper' ? y : y, c.type === 'bee' ? 10 : 60, 0.2);
+  // A pair of Woozles shares one patrol: the one that started first walks a step further back (higher, smaller,
+  // drawn first), so when they meet one passes behind the other instead of through it. Looks only: bumps are unchanged.
+  const back = c.type === 'woozle' && S.W.creatures.some((o) => o !== c && o.type === 'woozle' && o.x1 === c.x1 && o.x2 === c.x2 && (o.start || 0) > (c.start || 0));
+  if (back) y -= 13;
+  if (c.type !== 'bee') shadow(ctx, c.x, c.type === 'sleeper' ? y : y, c.type === 'bee' ? 10 : back ? 54 : 60, 0.2);
   else shadow(ctx, c.x, groundBelow(S, c.x, c.y), 9, 0.12);
   const clip = c.clip in sh.clips ? c.clip : Object.keys(sh.clips)[0];
   const fr = frameAt(sh, clip, c.clipT);
-  drawSprite(ctx, sh, clip, fr, x, y, { flip: c.face < 0, heightM: CREATURE_H[c.type] || null });
+  const scale = back ? (sh.meta.height * PPM / sh.meta.heightPx) * 0.9 : undefined;
+  drawSprite(ctx, sh, clip, fr, x, y, { flip: c.face < 0, heightM: CREATURE_H[c.type] || null, ...(scale ? { scale } : {}) });
 }
 
 function drawKangaExtras(ctx, S) {
