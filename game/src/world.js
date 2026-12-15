@@ -149,7 +149,7 @@ export function makeWorld(area, friendId, opts = {}) {
     for (const r of W.respawns) if (r.x <= from + 1) m = r;
     f.x = m.x; f.y = m.y ?? topAt(W, m.x, -200);
     f.vx = 0; f.vy = 0; f.grounded = true; f.fallState = null;
-    f.floating = false; f.gliding = false; f.plonking = false; f.planted = false;
+    f.floating = false; f.gliding = false; f.plonking = false; f.planted = false; f.bounceChain = 0;
     checkSupport(W, f);
     f.grace = RESPAWN_GRACE; f.flinch = 0; f.footing = f.y;
     W.events.push({ type: 'respawn', x: f.x, y: f.y });

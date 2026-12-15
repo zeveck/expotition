@@ -219,7 +219,10 @@ function land(f, inp, world, vyBefore) {
     const sup = f.support;
     if (!sup || !(sup.stone || sup.bridge || sup.heff || world.isBank(f.x))) {
       // Each bounce in a row goes higher: 1.2, 1.35, then 1.5 times his jump (252, 283, 315 px).
-      f.bounceChain = Math.min(f.bounceChain + 1, 3);
+      // Near a bank (the ground before water or a pit) the top step is held back, so a bounce never
+      // carries him clear across the bank into the water.
+      const cap = world.isBank(f.x + 70) || world.isBank(f.x - 70) ? 2 : 3;
+      f.bounceChain = Math.min(f.bounceChain + 1, cap);
       doJump(f, s.jump * (1.05 + 0.15 * f.bounceChain), world, false);
       emit(f, 'bounce', { n: f.bounceChain }); f.lastAction = 'bounce'; f.actionT = f.t;
       f.buffer = 0;
@@ -280,7 +283,7 @@ export function bump(f, fromX, world) {
     if (sup.narrow || sup.stone || sup.heff || world.nearEdge(f.x + dx, 60)) dx = 0;
   } else if (world.nearEdge(f.x + dx, 60)) dx = 0;
   world.moveX(f, dx);
-  f.flinch = 0.8; f.grace = BUMP_GRACE; f.vx = 0;
+  f.flinch = 0.8; f.grace = BUMP_GRACE; f.vx = 0; f.bounceChain = 0;
   if (f.grounded && dx !== 0) { f.vy = -250; f.grounded = false; f.support = null; }
   f.bubble = { text: f.s.line, t: 1.6 };
   f.bumpsHere++;
