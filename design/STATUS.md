@@ -80,5 +80,5 @@
 - Credits: gamegen, claygen, claymation as links; no Disney line in the game or README.
 - Walkthrough redone from a fresh full run (12 chapters, 99 pictures), then retaken after its bug fixes: the pit dark block, the seven-present ending, Owl's present screen, the leash prompt, "six friends" in the page description. Fixes reviewed.
 - Trailer remade (56.2 s, 28.3 MB): media/trailer.mp4, page in .gamegen/trailer/. From it: end-of-area scenes now last long enough to read.
-- Committed locally; not yet published.
+- Published 2026-12-15: game at https://expotition.synapticnoise.com/ (deploy green, live run of Kanga area 1 5/5 with the burrow, credits checked); plans page, walkthrough (99 pictures), trailer page and trailers page updated.
 
