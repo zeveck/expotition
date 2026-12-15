@@ -8,7 +8,7 @@ const KEYMAP = {
   Enter: 'ok', NumpadEnter: 'ok',
   Escape: 'back', KeyP: 'pause', KeyM: 'mute', Backspace: 'back',
 };
-const ACTIONS = ['left', 'right', 'up', 'down', 'jump', 'ok', 'back', 'pause', 'mute'];
+const ACTIONS = ['left', 'right', 'up', 'down', 'jump', 'ok', 'back', 'pause', 'mute', 'pouch'];
 
 export const input = {
   held: Object.fromEntries(ACTIONS.map((a) => [a, false])),
@@ -48,6 +48,7 @@ export function setupInput(canvas) {
     let a = KEYMAP[e.code];
     if (e.code === 'ArrowUp' || e.code === 'KeyW') { a = 'up'; if (!e.repeat) setAction('key', 'jump', true); }
     if ((e.code === 'Space' || e.code === 'KeyZ') && !e.repeat) setAction('key', 'ok', true);
+    if ((e.code === 'ArrowDown' || e.code === 'KeyS') && !e.repeat) setAction('key', 'pouch', true); // Kanga and Roo's pouch (play reads it only for them)
     if (a) { e.preventDefault(); if (!e.repeat) setAction('key', a, true); }
     if (!e.repeat) input.anyPressed = true;
     input.last = 'keyboard';
@@ -57,6 +58,7 @@ export function setupInput(canvas) {
     const a = KEYMAP[e.code];
     if (e.code === 'ArrowUp' || e.code === 'KeyW') setAction('key', 'jump', false);
     if (e.code === 'Space' || e.code === 'KeyZ') setAction('key', 'ok', false);
+    if (e.code === 'ArrowDown' || e.code === 'KeyS') setAction('key', 'pouch', false);
     if (a) { setAction('key', a, false); e.preventDefault(); }
   });
   addEventListener('blur', releaseAll);
@@ -131,6 +133,7 @@ export function pollGamepad() {
     left: btn(14) || sx < -0.4, right: btn(15) || sx > 0.4,
     up: btn(12) || sy < -0.5, down: btn(13) || sy > 0.5,
     jump: btn(0), ok: btn(0), back: btn(1), pause: btn(9),
+    pouch: btn(2), // the left face button only: never the stick or d-pad, which would fire it while running
   };
   const anyNew = pad.buttons.some((b, i) => b.pressed && !padPrev[i]);
   padPrev = pad.buttons.map((b) => b.pressed);

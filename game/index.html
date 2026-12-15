@@ -37,8 +37,12 @@
   #touch .btn { position: absolute; pointer-events: auto; border-radius: 50%; background: rgba(245,236,216,0.88); box-shadow: 0 3px 8px rgba(43,33,24,0.35); border: 3px solid rgba(58,46,37,0.55); box-sizing: border-box; display: flex; align-items: center; justify-content: center; }
   #touch .btn.down { background: rgba(232,214,180,0.95); transform: scale(0.95); }
   #touch .btn svg { width: 50%; height: 50%; }
+  #touch [data-act=pouch] svg { width: 70%; height: 70%; }
   #touch [data-act=left] { left: calc(env(safe-area-inset-left, 0px) + 14px); bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); width: 84px; height: 84px; }
   #touch [data-act=right] { left: calc(env(safe-area-inset-left, 0px) + 108px); bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); width: 84px; height: 84px; }
+  #touch [data-act=pouch] { display: none; right: calc(env(safe-area-inset-right, 0px) + 134px); bottom: calc(env(safe-area-inset-bottom, 0px) + 30px); width: 72px; height: 72px; }
+  body.kanga-run #touch [data-act=pouch] { display: flex; }
+  body.kanga-run #touch [data-act=pouch].dim { opacity: 0.4; }
   #touch [data-act=jump] { right: calc(env(safe-area-inset-right, 0px) + 18px); bottom: calc(env(safe-area-inset-bottom, 0px) + 22px); width: 104px; height: 104px; }
   .corner-link { position: fixed; bottom: calc(env(safe-area-inset-bottom, 0px) + 8px); z-index: 3; display: none; font: 18px 'Patrick Hand', sans-serif; color: rgba(58,46,37,0.7); text-decoration: none; padding: 4px 8px; border-radius: 8px; background: rgba(245,236,216,0.55); }
   .corner-link:hover, .corner-link:focus-visible { color: #3A2E25; background: rgba(245,236,216,0.9); }
@@ -56,6 +60,7 @@
 <div id="touch" aria-hidden="true">
   <div class="btn" data-act="left"><svg viewBox="0 0 10 10"><path d="M7 1 L2 5 L7 9 Z" fill="#3A2E25"/></svg></div>
   <div class="btn" data-act="right"><svg viewBox="0 0 10 10"><path d="M3 1 L8 5 L3 9 Z" fill="#3A2E25"/></svg></div>
+  <div class="btn" data-act="pouch"><svg viewBox="0 0 20 20"><g stroke="#3A2E25" stroke-width="0.8" fill="#C9AA92"><ellipse cx="6.6" cy="5.2" rx="1.8" ry="3.6" transform="rotate(-20 6.6 5.2)"/><ellipse cx="13.4" cy="5.2" rx="1.8" ry="3.6" transform="rotate(20 13.4 5.2)"/><circle cx="10" cy="11.5" r="5.2"/></g><circle cx="8" cy="10.8" r="0.8" fill="#3A2E25"/><circle cx="12" cy="10.8" r="0.8" fill="#3A2E25"/><circle cx="10" cy="13.4" r="0.9" fill="#3A2E25"/></svg></div>
   <div class="btn" data-act="jump"><svg viewBox="0 0 10 10"><path d="M5 2 L9 7 L1 7 Z" fill="#3A2E25"/></svg></div>
 </div>
 <a id="lnk-gallery" class="corner-link" href="https://synapticnoise.com/" target="_blank" rel="noopener">synapticnoise.com</a>

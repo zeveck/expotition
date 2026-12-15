@@ -1,4 +1,4 @@
-// The ending: Christopher Robin's door at dusk, the six presents opened,
+// The ending: Christopher Robin's door at dusk, the presents opened (six, or seven with Kanga and Roo),
 // and one long red muffler for everybody. Any button advances a line.
 import { game, go, persist, UI, W as VW, H as VH } from './main.js';
 import { input } from './input.js';
@@ -9,21 +9,30 @@ import { totalBest } from './save.js';
 import { drawLens, gradeFor } from './lens.js';
 import { paper, wrap, richLine } from './screens.js';
 
-const GIFT = { pooh: 'honey-pot', piglet: 'haycorn', eeyore: 'thistle', owl: 'letter', rabbit: 'carrot', tigger: 'malt-jar' };
+const GIFT = { pooh: 'honey-pot', piglet: 'haycorn', eeyore: 'thistle', owl: 'letter', rabbit: 'carrot', kanga: 'mittens', tigger: 'malt-jar' };
 const LINES = {
   pooh: ['"It\'s a pot of honey," said Pooh, "which is the best sort of present, because you can share it."', '"Twenty pots," said Pooh, "and hardly any of them licked."'],
   piglet: ['"A haycorn," said Piglet. "I planted one once. It d-didn\'t come up, but I\'m sure this one will."', '"I found all of them," said Piglet, "even the ones near the Woozles."'],
   eeyore: ['"A thistle," said Eeyore. "Nobody ever gives anybody thistles. Which is why I did."', '"Every single thistle," said Eeyore. "Not that anybody counted."'],
   owl: ['It was a letter. It said A HAPY CRISMUS, and Christopher Robin said it was the best spelling he had ever seen.', '"Twenty letters," said Owl, "which is very nearly the whole alphabet."'],
   rabbit: ['"A carrot," said Rabbit, "chosen and Organized."', '"All twenty," said Rabbit, "in order of size."'],
+  kanga: ['"Mittens, dear," said Kanga, "to keep your hands warm." "Look at me opening!" said Roo.', '"Twenty sandwiches," said Roo, "and I only ate the crusts."'],
   tigger: ['"Extract of Malt!" said Tigger. "That\'s what Tiggers like best, so it\'s what everybody likes best."', '"Twenty jars," said Tigger, "and I only bounced on three of them."'],
 };
 
+// Where each friend stands: six in a row, or seven staggered two deep (odd places a step behind).
+function rowPos(k, n) {
+  if (n >= 7) return { x: 56 + k * 100, y: k % 2 ? 482 : 505, sc: k % 2 ? 0.92 : 1 };
+  return { x: 70 + k * 116, y: 500 - (k % 2) * 10, sc: 1 };
+}
+
 export function endingScreen() {
+  // Everybody who has brought a present (six, for a player from before Kanga and Roo, or all seven).
+  const cast = ORDER.filter((id) => game.save.friends[id].present);
   const steps = [];
   steps.push({ say: 'Christopher Robin came out into the snow, and there were all his friends, each holding something behind them. Or in front of them. Or on their back.', hold: true });
   steps.push({ say: '"We went to the North Pole," said Pooh. "It was an Expotition."', who: 'pooh', give: true });
-  for (const id of ORDER) {
+  for (const id of cast) {
     steps.push({ open: id, say: LINES[id][0], who: id });
     if (totalBest(game.save.friends[id]) >= 20) steps.push({ say: LINES[id][1], who: id, gold: id });
   }
@@ -40,7 +49,7 @@ export function endingScreen() {
       loadSprite('robin'); loadSprite('robin', 'sprites-3q'); loadSprite('robin-hold', 'sprites-3q').catch(() => null); loadSprite('muffler-ends', 'props'); loadSprite('big-parcel', 'props');
       for (const id of ORDER) { loadSprite(id); loadSprite(id, 'sprites-3q'); loadSprite(id + '-hold', 'sprites-3q'); loadSprite('present-' + id, 'props'); loadSprite(GIFT[id], 'props/gift').catch(() => loadSprite(GIFT[id], 'props')); }
       loadSounds(['door-creak', 'lid-pop', 'gift-rise', 'muffler-harp', 'paper-tear']).then(() => sfx('door-creak'));
-      game.save.endingSeen = true; persist();
+      game.save.endingSeenCount = Math.max(game.save.endingSeenCount || 0, cast.length >= 7 ? 7 : 6); persist();
     },
     update(dt) {
       S.t += dt; S.lineT += dt;
@@ -71,17 +80,19 @@ export function endingScreen() {
       const rc = kneel ? 'open' : st.end || st.muffler ? 'cheer' : 'idle';
       if (robin) { ctx.fillStyle = 'rgba(20,20,40,0.25)'; ctx.beginPath(); ctx.ellipse(820, 492, 54, 11, 0, 0, Math.PI * 2); ctx.fill(); drawSprite(ctx, robin, rc in robin.clips ? rc : 'idle', frameAt(robin, rc in robin.clips ? rc : 'idle', kneel ? Math.min(S.lineT, 0.8) : S.t), 820, 490, { flip: true, scale: (robin.meta.height * PPM / robin.meta.heightPx) * 0.95 }); }
       // The friends in a row, presents in front.
-      ORDER.forEach((id, k) => {
-        const x = 70 + k * 116, y = 500 - (k % 2) * 10;
+      // The back row first, so the front row stands in front of it.
+      const order = cast.map((id, k) => [id, k]).sort((a, b) => (b[1] % 2) - (a[1] % 2));
+      order.forEach(([id, k]) => {
+        const { x, y, sc } = rowPos(k, cast.length);
         const holding = S.i === 0 || (st.give && S.lineT < 0.67);
         const sh = holding ? (sprite(id + '-hold', 'sprites-3q') || sprite(id, 'sprites-3q')) : (sprite(id, 'sprites-3q') || sprite(id));
         const cheer = !holding && st.who === id && S.lineT < 1.2;
         let clip = holding ? (st.give ? 'give' : 'idle') : cheer ? 'cheer' : 'idle';
         if (sh && !sh.clips[clip]) clip = 'idle';
         ctx.fillStyle = 'rgba(20,20,40,0.25)'; ctx.beginPath(); ctx.ellipse(x, y, 34, 8, 0, 0, Math.PI * 2); ctx.fill();
-        if (sh) drawSprite(ctx, sh, clip, frameAt(sh, clip, clip === 'idle' ? S.t + k : S.lineT), x, y, { scale: (sh.meta.height * PPM / sh.meta.heightPx) * 1.0 });
+        if (sh) drawSprite(ctx, sh, clip, frameAt(sh, clip, clip === 'idle' ? S.t + k : S.lineT), x, y, { scale: (sh.meta.height * PPM / sh.meta.heightPx) * sc });
         const pr = sprite('present-' + id, 'props');
-        const ox = x + 40, oy = y + 16;
+        const ox = x + (cast.length >= 7 ? 36 : 40), oy = y + 16;
         if (pr && !holding) {
           const clip = Object.keys(pr.clips)[0];
           const f = opened[id] != null ? Math.min(pr.clips[clip].frames - 1, Math.floor((S.t - opened[id]) * 12)) : 0;
@@ -126,8 +137,8 @@ export function endingScreen() {
   // The long muffler: a knitted red band through everybody's chests.
   function drawMuffler(ctx) {
     // Chest heights above the feet, by friend, so it goes round each one, not across faces.
-    const CHEST = { pooh: 72, piglet: 30, eeyore: 80, owl: 58, rabbit: 70, tigger: 78 };
-    const pts = ORDER.map((id, k) => [70 + k * 116, 500 - (k % 2) * 10 - (CHEST[id] || 55)]);
+    const CHEST = { pooh: 72, piglet: 30, eeyore: 80, owl: 58, rabbit: 70, kanga: 92, tigger: 78 };
+    const pts = cast.map((id, k) => { const p = rowPos(k, cast.length); return [p.x, p.y - (CHEST[id] || 55) * p.sc]; });
     pts.push([812, 360]);
     ctx.save();
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';

@@ -6,6 +6,8 @@ import { sfx, sfxAt, loopVol, playMusic, playAmb, loadSounds, stopLoops, duckMus
 import { loadSprite, sprite, drawSprite, frameAt, loadImg, img, PPM } from './sprites.js';
 import { startArea, step, finished, DT } from './sim.js';
 import { FRIENDS, ORDER } from './friends.js';
+import { activeBody, canHopOut, hopPos, LEASH } from './kanga.js';
+import { inputFor } from './macros.js';
 import * as screens from './screens.js';
 import { drawLens, gradeFor } from './lens.js';
 import META from './data/sprite-meta.js';
@@ -17,9 +19,31 @@ export async function loadArea(i) {
   return areaCache[i];
 }
 
-const ITEM_PROP = { pooh: 'honey-pot', piglet: 'haycorn', eeyore: 'thistle', owl: 'letter', rabbit: 'carrot', tigger: 'malt-jar' };
+const ITEM_PROP = { pooh: 'honey-pot', piglet: 'haycorn', eeyore: 'thistle', owl: 'letter', rabbit: 'carrot', kanga: 'sandwich', tigger: 'malt-jar' };
 export const itemProp = (id) => ITEM_PROP[id];
-const PICKUP_SFX = { pooh: 'pickup-honey', piglet: 'pickup-haycorn', eeyore: 'pickup-thistle', owl: 'pickup-letter', rabbit: 'pickup-carrot', tigger: 'pickup-malt' };
+
+// ---------- End-of-area scenes (areas 1 to 3) ----------
+// Each friend's three-quarter scene clip, its sound at 1.4 s, and a line for each area.
+const SCENE = {
+  pooh: { clip: 'eat', sfx: ['pickup-honey', 0.5] },
+  piglet: { clip: 'count', sfx: ['pickup-haycorn', 0.5] },
+  eeyore: { clip: 'munch', sfx: ['thistle-rustle', 0.8] },
+  owl: { clip: 'read', sfx: ['pickup-letter', 0.8] },
+  rabbit: { clip: 'list', sfx: ['page-swish', 0.5] },
+  kanga: { clip: 'tidy', sfx: ['pickup-sandwich', 0.5] },
+  tigger: { clip: 'bounce', sfx: ['tigger-bounce', 0.8] },
+};
+export const SCENE_LINES = {
+  pooh: ['So Pooh sat down by the signpost and had a little something, to keep him going, because it was still nearly a long way.', 'Pooh had a very small smackerel under the pines, which is the quietest kind, so as not to wake anything that was Sleeping.', 'Pooh counted the Woozles twice and got a different number each time, so he had a little something to help him think.'],
+  piglet: ['Piglet counted everything twice, to be sure, and found that he had been a Very Brave Animal all morning, or nearly.', 'Piglet had tiptoed past a whole Heffalump, and he told himself it hadn\'t been so very big, really, for a Heffalump.', 'Piglet looked back at the Woozle tracks and decided that, now he came to think of it, he had hardly been frightened at all.'],
+  eeyore: ['Eeyore ate a thistle slowly, because somebody had to, and said that as Woods went it hadn\'t been the worst.', 'Eeyore said the pines had been cold and the snow had been wet, which was just what he\'d expected, so he wasn\'t disappointed.', 'Eeyore looked at all the Woozle footprints and said that some people had a great many friends, and went on munching.'],
+  owl: ['Owl read a letter to himself, upside down, and said it was clearly about Expotitions, which was what he\'d thought all along.', 'Owl told nobody in particular that a pine is a kind of tree, and then read the next bit of his letter, which was longer.', 'Owl said that Woozle, properly spelt, has a great many letters in it, and that he would write them all down presently.'],
+  rabbit: ['Rabbit made a list of Things Done and a list of Things Still To Do, and was pleased to see that the second one was shorter.', 'Rabbit wrote PINES, QUIETLY, DONE at the bottom of his list and underlined it twice, because that is what Organizing is.', 'Rabbit counted the Woozles, wrote down a number, crossed it out, and decided it was the sort of thing for a Committee.'],
+  kanga: ['Kanga tidied Roo\'s ears, which had got untidy in the Wood, and Roo said he wasn\'t a bit tired, and yawned.', 'Roo wanted to know whether Heffalumps liked sandwiches, and Kanga said they would talk about it after his rest.', 'Roo said he had very nearly seen a Woozle, and Kanga said that was quite near enough for one day, dear.'],
+  tigger: ['Tigger bounced on the spot to show that Tiggers don\'t get tired, and then bounced a bit more in case anybody hadn\'t seen.', 'Tigger had been quiet for nearly all of the pines, which he said was the longest anybody had ever been quiet, ever.', 'Tigger said Woozles were the sort of thing Tiggers weren\'t afraid of, mostly, and bounced to show how much he wasn\'t.'],
+};
+const SCENE_LEN = 4.5;
+const PICKUP_SFX = { pooh: 'pickup-honey', piglet: 'pickup-haycorn', eeyore: 'pickup-thistle', owl: 'pickup-letter', rabbit: 'pickup-carrot', kanga: 'pickup-sandwich', tigger: 'pickup-malt' };
 const PROP_DIR = 'props';
 const SCENERY_DIR = 'props';
 
@@ -27,7 +51,7 @@ const SCENERY_DIR = 'props';
 const PLAY_SOUNDS = ['jump-light', 'jump-medium', 'jump-heavy', 'land-snow', 'land-leaf', 'footstep-snow', 'balloon-up', 'balloon-away', 'owl-flap',
   'rabbit-dig', 'piglet-hop', 'eeyore-plant', 'ice-slip', 'flinch-bonk', 'pip-bassoon', 'pip-clarinet', 'pip-recorder', 'woozle-hoot', 'woozle-oh',
   'heffalump-mumble', 'heffalump-oh', 'splash', 'pit-poof', 'stone-bob', 'snow-clump-fall', 'tigger-bounce', 'tally-flourish', 'thistle-rustle',
-  'bee-buzz', 'heffalump-snore', 'owl-glide', 'present-found', 'gold-ribbon', 'pickup-honey', 'pickup-haycorn', 'pickup-thistle', 'pickup-letter', 'pickup-carrot', 'pickup-malt'];
+  'bee-buzz', 'heffalump-snore', 'owl-glide', 'present-found', 'gold-ribbon', 'pickup-honey', 'pickup-haycorn', 'pickup-thistle', 'pickup-letter', 'pickup-carrot', 'pickup-malt', 'pickup-sandwich', 'roo-squeak', 'page-swish'];
 
 export function areaAssets(area, friendId) {
   const L = area.look;
@@ -39,7 +63,12 @@ export function areaAssets(area, friendId) {
     loadSounds([`music-${L.music}`, L.amb, ...PLAY_SOUNDS]),
   ];
   if (friendId === 'pooh') list.push(loadSprite('balloon', PROP_DIR));
+  if (friendId === 'kanga') {
+    const sn = area.look.snow ? '-snowy' : '';
+    list.push(loadSprite('roo'), loadSprite('kanga-alone'), loadSprite('nook' + sn, PROP_DIR).catch(() => null), loadSprite('basket' + sn, PROP_DIR).catch(() => null));
+  }
   list.push(loadImg('bg/pit-wall.png'));
+  if (area.id <= 3) list.push(loadSprite(friendId + '-scene', 'sprites-3q').catch(() => null), loadSprite(friendId, 'sprites-3q').catch(() => null));
   const kinds = new Set((area.creatures || []).map((c) => (c.type === 'sleeper' ? 'heffalump' : c.type)));
   for (const k of kinds) if (k !== 'clump') list.push(loadSprite(k));
   for (const s of area.scenery || []) if (s.kind === 'house') list.push(loadImg('bg/house.png'));
@@ -62,11 +91,12 @@ function sceneryKinds(area) {
   return [...s];
 }
 const prop = (name) => sprite(name, SCENERY_DIR);
+const NOOK_OPENS_LEFT = false; // which way the nook sprite's open end faces as rendered (set once the sprite is in)
 
 // ---------- The play screen ----------
 export function makePlay(friendId, areaIndex, opts = {}) {
   const S = {
-    name: 'play', friendId, areaIndex, single: !!opts.single, paused: false,
+    name: 'play', friendId, areaIndex, single: !!opts.single, lookAgain: !!opts.lookAgain, paused: false, scene: null,
     ready: false, area: null, W: null, f: null, cam: { x: 0, y: -378, foot: 0, yFrac: 0.7 },
     parts: [], streak: 0, streakT: 0, bumps: 0, clipT: 0, clip: 'idle', stepAcc: 0, frame: 0,
     squash: 0, cardT: 1.8, teachShown: false, teachT: 0, endT: -1, done: false, replaying: null,
@@ -79,7 +109,8 @@ export function makePlay(friendId, areaIndex, opts = {}) {
     S.area = area;
     await areaAssets(area, friendId);
     const { W, f } = startArea(area, friendId);
-    S.W = W; S.f = f;
+    S.W = W; S.f = f; S.k = f; // S.k: the friend (Kanga, for Kanga and Roo); S.f: the body being moved
+    document.body.classList.toggle('kanga-run', friendId === 'kanga');
     S.cam.x = clampCamX(f.x - VW * 0.4); S.cam.foot = f.y; S.cam.y = f.y - VH * camFrac();
     S.ready = true;
     playMusic(`music-${area.look.music}`); playAmb(area.look.amb);
@@ -90,7 +121,8 @@ export function makePlay(friendId, areaIndex, opts = {}) {
     // Pause button, top right (always on screen).
     S.hudButtons = [{ label: 'Pause', x: VW - 66, y: 10, w: 56, h: 56, act: () => S.pause() }];
   };
-  S.exit = () => { stopLoops(); duckMusic(false); };
+  S.skipScene = () => endScene(S);
+  S.exit = () => { stopLoops(); duckMusic(false); document.body.classList.remove('kanga-run'); };
 
   const camFrac = () => (input.last === 'touch' || game.touch && input.last !== 'gamepad' && input.last !== 'keyboard' ? 0.58 : 0.7);
   const clampCamX = (x) => Math.max(0, Math.min((S.area?.length ?? 7000) - VW, x));
@@ -107,7 +139,7 @@ export function makePlay(friendId, areaIndex, opts = {}) {
   S.update = (dt) => {
     if (!S.ready) return;
     if (S.cardT > 0) S.cardT -= dt;
-    if (input.pressed.pause || input.pressed.back) { input.pressed.pause = input.pressed.back = false; if (!S.done) { S.pause(); return; } }
+    if (!S.scene && (input.pressed.pause || input.pressed.back)) { input.pressed.pause = input.pressed.back = false; if (!S.done) { S.pause(); return; } }
     // The pause button on the canvas.
     if (game.pointer.clicked && !S.done) {
       const b = S.hudButtons[0], p = game.pointer;
@@ -115,21 +147,33 @@ export function makePlay(friendId, areaIndex, opts = {}) {
     }
     if (S.done) {
       S.endT += dt; S.f.vx = 0; animate(S, dt, 0, true); updateParts(S, dt);
+      if (S.scene) { updateScene(S, dt); return; }
       if (S.presentIn != null && (S.presentIn -= dt) <= 0) { S.presentIn = null; go(screens.presentFound(S.friendId, S.presentGot)); }
       return;
     }
     let inp;
     if (S.replaying) inp = replayInput(S);
-    else inp = { left: input.held.left, right: input.held.right, jump: input.held.jump, jumpPressed: input.pressed.jump };
+    else inp = { left: input.held.left, right: input.held.right, jump: input.held.jump, jumpPressed: input.pressed.jump, pouchPressed: friendId === 'kanga' && input.pressed.pouch };
     if (S.cardT > 1.2 && !S.replaying) inp = { left: false, right: false, jump: false, jumpPressed: false };
-    const f = S.f, W = S.W;
+    const W = S.W, K = S.k;
+    let f = S.f;
     const wasGrounded = f.grounded, oldX = f.x, vyBefore = f.vy;
-    step(W, f, inp);
-    handleEvents(S, [...W.events, ...f.events], vyBefore);
+    step(W, K, inp);
+    const evs = [...W.events, ...K.events];
+    if (K.roo && K.roo !== f) evs.push(...K.roo.events);
+    if (f !== K && f.events) evs.push(...f.events);
+    handleEvents(S, evs, vyBefore);
+    if (friendId === 'kanga') {
+      // The body being moved: Roo while he's out, otherwise Kanga.
+      const A = activeBody(K);
+      if (A !== S.f) { S.f = A; f = A; S.clip = ''; S.cam.foot = A.y; }
+      kangaUpdate(S, dt);
+    }
     // Stop-motion stepping: runs and walks step by distance; others by time.
     animate(S, dt, Math.abs(f.x - oldX), wasGrounded);
     if (S.squash > 0) S.squash -= dt;
     if (f.bubble) { f.bubble.t -= dt; if (f.bubble.t <= 0) f.bubble = null; }
+    if (S.k !== f && S.k.bubble) { S.k.bubble.t -= dt; if (S.k.bubble.t <= 0) S.k.bubble = null; }
     // Anyone but Eeyore stuck in a gust says so, so it's clear the way on is lower down.
     S.windyT = Math.max(0, (S.windyT || 0) - dt);
     if (f.id !== 'eeyore' && !S.replaying && f.grounded && W.gustAt(f)) {
@@ -165,13 +209,15 @@ export function makePlay(friendId, areaIndex, opts = {}) {
       const near = f.x > teach.x - 160 && f.x < teach.x + 420 && f.y - f.h - S.cam.y > 190;
       S.teachT = Math.max(0, Math.min(1, S.teachT + (near ? dt * 3 : -dt * 3)));
     }
-    if (finished(W, f) && !S.done) finishArea(S);
+    if (finished(W, S.k) && !S.done) finishArea(S);
   };
 
   S.draw = (ctx) => {
     if (!S.ready) { screens.drawLoadingCard(ctx, 'Off we go...'); return; }
     drawWorld(ctx, S);
-    drawHUD(ctx, S);
+    const hudA = S.scene ? Math.max(0, 1 - S.scene.t / 0.3) : 1;
+    if (hudA > 0) { ctx.save(); ctx.globalAlpha = hudA; drawHUD(ctx, S); ctx.restore(); }
+    if (S.scene) drawSceneStrip(ctx, S);
     if (S.cardT > 0) drawAreaCard(ctx, S);
   };
 
@@ -182,11 +228,13 @@ export function makePlay(friendId, areaIndex, opts = {}) {
     flinch: S.f.flinch > 0, clip: S.clip, frame: S.frame, end: S.W.end.x, camX: Math.round(S.cam.x), camY: Math.round(S.cam.y),
     creatures: S.W.creatures.map((c) => [c.type, Math.round(c.x), Math.round(c.y)]), fall: S.f.fallState?.kind || null, diving: !!S.f.diving,
     replaying: !!S.replaying, replayLeft: S.replaying ? S.replaying.steps.length - S.replaying.i : 0,
+    scene: S.scene ? { t: Math.round(S.scene.t * 100) / 100, friend: S.scene.friend, area: S.scene.area } : null,
+    rooOut: !!S.k.rooOut, hop: S.k.hop?.kind || null, active: S.f === S.k ? S.k.id : 'roo', kangaX: Math.round(S.k.x), kangaY: Math.round(S.k.y),
   } : { area: areaIndex + 1, loading: true };
 
   // Replay a solver solution: { path: 'R RJ ...', macro: 6 }
   S.replay = (sol) => {
-    const { W, f } = startArea(S.area, friendId); S.W = W; S.f = f; S.bumps = 0; S.done = false; S.presentIn = null; S.parts = [];
+    const { W, f } = startArea(S.area, friendId); S.W = W; S.f = f; S.k = f; S.bumps = 0; S.done = false; S.presentIn = null; S.parts = []; S.scene = null;
     S.cam.x = clampCamX(f.x - VW * 0.4); S.cam.foot = f.y; S.cam.y = f.y - VH * 0.7;
     S.replaying = { steps: sol.path.split(' ').filter(Boolean), macro: sol.macro || 6, i: 0, k: 0 }; S.cardT = 0; return true; };
 
@@ -196,17 +244,40 @@ export function makePlay(friendId, areaIndex, opts = {}) {
 }
 
 // ---------- Replay ----------
-const RP = {
-  R: { right: 1 }, RJ: { right: 1, jump: 1, press: 1 }, RT: { right: 1, jump: 1, press: 1, tap: 1 }, RH: { right: 1, jump: 1 },
-  L: { left: 1 }, LJ: { left: 1, jump: 1, press: 1 }, LH: { left: 1, jump: 1 }, N: {}, NJ: { jump: 1, press: 1 }, NH: { jump: 1 },
-};
 function replayInput(S) {
   const r = S.replaying;
   if (r.i >= r.steps.length) { S.replaying = null; return { left: false, right: false, jump: false, jumpPressed: false }; }
-  const a = RP[r.steps[r.i]] || {};
-  const inp = { left: !!a.left, right: !!a.right, jump: !!a.jump && !(a.tap && r.k > 0), jumpPressed: !!a.press && r.k === 0 };
+  const inp = inputFor(r.steps[r.i], r.k);
   r.k++; if (r.k >= r.macro) { r.k = 0; r.i++; }
   return inp;
+}
+
+// ---------- Kanga and Roo ----------
+function kangaUpdate(S, dt) {
+  const K = S.k;
+  S.kangaT = (S.kangaT || 0) + dt;
+  // The touch pouch button: dimmed where Roo can't come out.
+  const btn = document.querySelector('#touch [data-act=pouch]');
+  if (btn) btn.classList.toggle('dim', !K.rooOut && !K.hop && !canHopOut(S.W, K));
+  if (S.leashPrompt > 0) S.leashPrompt -= dt;
+  // By the basket for the first time, with Roo home: a nudge.
+  const b = S.W.basket;
+  if (b && !K.rooOut && !S.basketSaid && Math.abs(K.x - b.x) < 120 && K.grounded) { S.basketSaid = true; K.bubble = { text: 'Roo could fit in those hollow logs, I expect.', t: 3.2 }; }
+}
+function kangaEvent(S, e) {
+  const K = S.k;
+  const say = (text, key, gap, t = 2.4) => { if ((S[key] ?? -99) + gap <= (S.kangaT || 0)) { S[key] = S.kangaT || 0; K.bubble = { text, t }; } };
+  switch (e.type) {
+    case 'rooOut': sfx('roo-squeak', { rate: 1.15 }); break;
+    case 'rooLanded': puff(S, K.roo.x, K.roo.y, S.area.id >= 2 ? '#F2EEE6' : '#B98C55', 4); break;
+    case 'rooIn': sfx('roo-squeak', { rate: 0.95 }); if (e.why === 'first') K.bubble = { text: "Look at me, I'm first!", t: 2.2 }; break;
+    case 'rooHome': S.squash = 0.06; break;
+    case 'rooSqueak': sfx('roo-squeak', { rate: 1.3, vol: 0.6 }); break;
+    case 'notHere': sfx('roo-squeak', { rate: 1.25, vol: 0.7 }); S.peekT = 0.5; say('Not here, Roo dear.', 'notHereAt', 4, 1.8); break;
+    case 'leash':
+      if (!S.leashed) { S.leashed = true; S.leashPrompt = 3; }
+      say('Not too far, Roo dear!', 'leashAt', 6); break;
+  }
 }
 
 // ---------- Animation ----------
@@ -227,7 +298,7 @@ function chooseClip(S) {
   const sp = Math.abs(f.vx);
   if (sp > 20) {
     if (id === 'owl') return 'walk';
-    if (id === 'rabbit') return 'run';
+    if (id === 'rabbit' || id === 'kanga') return 'run';
     // Never a clip that isn't loaded: a missing walk would leave the friend sliding in one frozen pose.
     return sp > f.s.speed * 0.62 || !sprite(id)?.clips.walk ? 'run' : 'walk';
   }
@@ -285,6 +356,7 @@ function handleEvents(S, evs, vyBefore) {
       case 'creatureOh': sfxAt(e.who === 'woozle' ? 'woozle-oh' : 'heffalump-oh', e.x, cx); break;
       case 'mumble': sfxAt('heffalump-mumble', e.x, cx); break;
       case 'clumpWarn': sfxAt('thistle-rustle', e.x, cx, { vol: 0.6 }); break;
+      case 'rooOut': case 'rooLanded': case 'rooIn': case 'rooHome': case 'rooSqueak': case 'notHere': case 'leash': kangaEvent(S, e); break;
       case 'clumpLand': sfxAt('snow-clump-fall', e.x, cx); puff(S, e.x, e.y, '#F2EEE6', 10); break;
     }
   }
@@ -363,12 +435,15 @@ function updateCamera(S, dt) {
   const f = S.f, c = S.cam;
   // Horizontal: the friend at about 40% across, leading where they face.
   const lead = f.face > 0 ? 0.4 : 0.6;
-  const tx = Math.max(0, Math.min(S.area.length - VW, f.x - VW * lead));
+  let tx = Math.max(0, Math.min(S.area.length - VW, f.x - VW * lead));
+  // Roo far out of the pouch: frame the middle of Roo and Kanga, so both stay in view.
+  if (S.k && S.k.rooOut && f !== S.k && Math.abs(f.x - S.k.x) > 250) tx = Math.max(0, Math.min(S.area.length - VW, (f.x + S.k.x) / 2 - VW / 2));
   const ox = c.x;
   c.x += (tx - c.x) * Math.min(1, dt * 3.2);
   c.dx = c.x - ox;
   // Vertical: follow the last footing; dead zone above it; follow falls below.
   if (f.grounded && !f.fallState) c.foot = f.y;
+  if (S.k && S.k.rooOut && f !== S.k) c.foot = Math.max(c.foot, S.k.y); // the lower footing: Kanga's
   const frac = (input.last === 'touch' ? 0.58 : 0.7);
   c.yFrac += (frac - c.yFrac) * Math.min(1, dt);
   let ty = c.foot - VH * c.yFrac;
@@ -421,6 +496,12 @@ function drawWorld(ctx, S) {
   }
   ctx.save();
   ctx.translate(-Math.round(cam.x * 10) / 10, -Math.round(cam.y * 10) / 10);
+  if (S.scene) {
+    // The scene: zoom gently (1 to 1.12, easing out) about the friend's chest.
+    const u = Math.min(1, S.scene.t / 1.2), z = 1 + 0.12 * (1 - (1 - u) ** 3);
+    const px = S.f.x, py = S.f.y - S.f.h * 0.55;
+    ctx.translate(px, py); ctx.scale(z, z); ctx.translate(-px, -py);
+  }
   const vis = { l: cam.x - 300, r: cam.x + VW + 300 };
   // Background scenery.
   for (const s of area.scenery || []) if (s.x > vis.l - 600 && s.x < vis.r + 600) drawScenery(ctx, S, s, true);
@@ -480,6 +561,8 @@ function drawWorld(ctx, S) {
   }
   // Creatures.
   for (const c of S.W.creatures) if (c.x > vis.l - 200 && c.x < vis.r + 200) drawCreature(ctx, S, c);
+  // Kanga and Roo: the basket, Kanga waiting, Roo mid-hop.
+  if (S.k?.id === 'kanga') drawKangaExtras(ctx, S);
   // The friend.
   drawFriend(ctx, S);
   for (const t of S.W.thistle) if (t[1] > vis.l && t[0] < vis.r) drawThistles(ctx, S, t, true);
@@ -623,6 +706,19 @@ function drawPropOver(ctx, S, name, x, y, w) {
   return true;
 }
 function drawSolid(ctx, S, s) {
+  if (s.kind === 'nook-wall') return; // drawn with its log
+  if (s.kind === 'nook') {
+    const sh = prop(S.area.look.snow ? 'nook-snowy' : 'nook') || prop('nook');
+    if (sh) {
+      // The log's opening faces the basket: flipped when it opens to the left. Bottom on the ground, 200 long.
+      drawSprite(ctx, sh, 'still', 0, s.x + s.w / 2, s.gy, { flip: (s.open < 0) !== !!NOOK_OPENS_LEFT });
+    } else {
+      // Stand-in: a hollow log in code.
+      ctx.fillStyle = '#6B4A30'; ctx.beginPath(); rrPath(ctx, s.x, s.y, s.w, s.gy - s.y, 30); ctx.fill();
+      ctx.fillStyle = '#2E2219'; ctx.beginPath(); rrPath(ctx, s.x + (s.open > 0 ? 20 : 0), s.y + 30, s.w - 20, s.gy - s.y - 30, 18); ctx.fill();
+    }
+    return;
+  }
   if (s.kind === 'bank') {
     // An earthy bank in the area's own ground texture, with a burrow underneath.
     const im = img(`bg/${S.area.look.ground}.png`);
@@ -801,8 +897,31 @@ function drawCreature(ctx, S, c) {
   drawSprite(ctx, sh, clip, fr, x, y, { flip: c.face < 0, heightM: CREATURE_H[c.type] || null });
 }
 
+function drawKangaExtras(ctx, S) {
+  const K = S.k, W = S.W;
+  if (W.basket) {
+    const bs = prop(S.area.look.snow ? 'basket-snowy' : 'basket') || prop('basket');
+    if (bs) drawSprite(ctx, bs, 'still', 0, W.basket.x - 70, W.basket.y + 2, {});
+  }
+  const alone = sprite('kanga-alone'), roo = sprite('roo');
+  if (K.hop) {
+    // Kanga stands (empty pouch) while Roo hops out or home along his arc.
+    if (alone) drawSprite(ctx, alone, 'idle', frameAt(alone, 'idle', S.W.t), K.x, K.y, { flip: K.face < 0 });
+    const p = hopPos(K.hop), clip = K.hop.kind === 'out' ? 'hop-out' : 'hop-in';
+    if (roo) drawSprite(ctx, roo, clip, Math.min((roo.clips[clip]?.frames || 1) - 1, Math.floor(p.u * (roo.clips[clip]?.frames || 1))), p.x, p.y, { flip: K.hop.face < 0 });
+    return;
+  }
+  if (K.rooOut && S.f !== K) {
+    shadow(ctx, K.x, K.y, K.w * 0.7, 0.25);
+    if (alone) drawSprite(ctx, alone, 'wait', frameAt(alone, 'wait', S.W.t), K.x, K.y, { flip: K.face < 0 });
+    else { ctx.fillStyle = K.s.colour; ctx.fillRect(K.x - K.w / 2, K.y - K.h, K.w, K.h); }
+    if (K.bubble) drawBubble(ctx, K.x, K.y - K.h - 34, K.bubble.text, Math.min(1, K.bubble.t * 4));
+  }
+}
+
 function drawFriend(ctx, S) {
   const f = S.f;
+  if (f.hop) return; // drawn by drawKangaExtras while Roo hops
   if (f.fallState) {
     if (f.fallState.kind === 'poof') return;
   }
@@ -836,6 +955,17 @@ function drawFriend(ctx, S) {
     for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.ellipse(f.x - 18 + i * 12, gy - 6 - ((i + wob) % 2) * 4, 5, 3, i, 0, Math.PI * 2); ctx.fill(); }
     if (Math.random() < 0.25) puff(S, f.x - f.face * 20, gy - 4, sn ? '#F2EEE6' : '#B98C55', 1);
     return;
+  }
+  if (S.scene && S.scene.t >= 0.5) {
+    // A stop-motion cut to the friend's three-quarter scene clip (or their three-quarter idle).
+    const ss = sprite(S.friendId + '-scene', 'sprites-3q'), q = sprite(S.friendId, 'sprites-3q');
+    const c = SCENE[S.friendId].clip;
+    const use = ss && ss.clips[c] ? [ss, c] : q ? [q, q.clips.cheer ? 'cheer' : 'idle'] : null;
+    if (use) {
+      const [spr, clip] = use;
+      drawSprite(ctx, spr, clip, frameAt(spr, clip, S.scene.t - 0.5), x, f.y, { scale: spr.meta.height * PPM / spr.meta.heightPx });
+      return;
+    }
   }
   drawSprite(ctx, sh, S.clip, S.frame, x, f.y, { flip: f.face < 0, sx, sy, alpha });
   if (f.bubble) drawBubble(ctx, x, f.y - f.h - 34, f.bubble.text, Math.min(1, f.bubble.t * 4));
@@ -882,6 +1012,7 @@ function drawHUD(ctx, S) {
   // Teaching hint.
   const teach = S.area.teach?.[S.friendId];
   if (teach && S.teachT > 0 && !S.paused && !game.overlay && !(S.cardT > 0)) screens.drawHint(ctx, teach.text, S.teachT);
+  else if (S.leashPrompt > 0 && !S.paused && !game.overlay) screens.drawHint(ctx, 'Press {R} to call Roo home', Math.min(1, S.leashPrompt * 2));
 }
 
 function drawAreaCard(ctx, S) {
@@ -892,7 +1023,7 @@ function drawAreaCard(ctx, S) {
   screens.paper(ctx, VW / 2 - 330, cy - 64, 660, 128, 18);
   ctx.fillStyle = UI.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.font = '54px "IM Fell English"'; ctx.fillText(S.area.name, VW / 2, cy - 14);
-  ctx.font = 'italic 26px "IM Fell English"'; ctx.fillStyle = UI.soft; ctx.fillText(`in which ${FRIENDS[S.friendId].name} ${S.area.sub || 'sets out'}`, VW / 2, cy + 34);
+  ctx.font = 'italic 26px "IM Fell English"'; ctx.fillStyle = UI.soft; ctx.fillText(`in which ${FRIENDS[S.friendId].name} ${FRIENDS[S.friendId].plural ? (S.area.subPlural || 'set out') : (S.area.sub || 'sets out')}`, VW / 2, cy + 34);
   ctx.restore();
 }
 
@@ -914,7 +1045,50 @@ function finishArea(S) {
     S.presentIn = 0.9; S.presentGot = got; // counted in update, so leaving or pausing in the gap cancels it
     return;
   }
-  openOverlay(screens.tallyCard(S, got, S.W.items.length, noBump, last));
+  S.tally = () => openOverlay(screens.tallyCard(S, got, S.W.items.length, noBump, last));
+  // Areas 1 to 3 end with a little scene: the first time this friend finishes the area, and after that
+  // only on a full run (never after "Look again", nor in a "Go to" run).
+  const seen = sv.scenesSeen?.[S.areaIndex];
+  if (S.areaIndex < 3 && (!seen || (!S.single && !S.lookAgain))) {
+    if (sv.scenesSeen) { sv.scenesSeen[S.areaIndex] = true; persist(); }
+    S.scene = { t: 0, friend: S.friendId, area: S.areaIndex + 1, held: true, said: 0 };
+    return;
+  }
+  S.tally();
+}
+function updateScene(S, dt) {
+  const sc = S.scene;
+  sc.t += dt;
+  if (sc.t >= 0.8 && sc.said < 1) { sc.said = 1; sfx('page-swish', { vol: 0.4 }); }
+  if (sc.t >= 1.4 && sc.said < 2) { sc.said = 2; const [n, v] = SCENE[S.friendId].sfx; sfx(n, { vol: v }); }
+  // Anything held when the scene began is ignored until it's let go; then a fresh press skips (after 0.5 s).
+  const anyHeld = Object.values(input.held).some(Boolean) || game.pointer.down;
+  if (sc.held && !anyHeld) sc.held = false;
+  const press = input.anyPressed || game.pointer.clicked || Object.values(input.pressed).some(Boolean);
+  const skip = sc.t > 0.5 && !sc.held && press;
+  if (skip) { for (const k in input.pressed) input.pressed[k] = false; input.anyPressed = false; game.pointer.clicked = false; }
+  if (skip || sc.t >= SCENE_LEN) endScene(S);
+}
+export function endScene(S) {
+  if (!S.scene) return;
+  S.scene = null;
+  S.tally();
+}
+function drawSceneStrip(ctx, S) {
+  const sc = S.scene;
+  const u = Math.min(1, Math.max(0, (sc.t - 0.8) / 0.25));
+  if (u <= 0) return;
+  const e = 1 - (1 - u) * (1 - u);
+  const w = 800, h = 92, x = (VW - w) / 2;
+  const y = VH - 24 - h + (1 - e) * (h + 30);
+  ctx.save();
+  ctx.globalAlpha = e;
+  screens.paper(ctx, x, y, w, h, 14);
+  const line = SCENE_LINES[S.friendId][S.areaIndex];
+  const lines = screens.wrap(ctx, line, w - 60, 25).slice(0, 2);
+  ctx.fillStyle = UI.ink; ctx.font = '25px "Patrick Hand"'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  lines.forEach((l, k) => ctx.fillText(l, VW / 2, y + h / 2 + (k - (lines.length - 1) / 2) * 30));
+  ctx.restore();
 }
 export const nextArea = (S) => {
   if (S.single) go(screens.selectScreen());
@@ -932,5 +1106,5 @@ function pauseMenu(S, why) {
     ['How to Play', () => openOverlay(screens.howToPlay(() => openOverlay(pauseMenu(S)), true))],
   ];
   if (window.gameReport?.shown?.()) items.push(['Report a bug', () => window.gameReport.open()]);
-  return screens.menuOverlay('Paused', why || `${FRIENDS[S.friendId].name} is having a little rest.`, items, () => S.resume());
+  return screens.menuOverlay('Paused', why || `${FRIENDS[S.friendId].name} ${FRIENDS[S.friendId].plural ? 'are' : 'is'} having a little rest.`, items, () => S.resume());
 }

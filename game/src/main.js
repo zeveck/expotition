@@ -249,7 +249,7 @@ function draw() {
   if (game.fade > 0) { ctx.globalAlpha = game.fade; ctx.fillStyle = game.fadeColor; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
   const name = (game.fade >= 1 && game.fadeDir === 1 ? 'fade' : (game.screen?.name || 'none')) + (game.overlay ? '>' + game.overlay.name : '');
   logFrame(name);
-  document.body.classList.toggle('playing', game.screen?.name === 'play' && !game.overlay && !game.screen.paused);
+  document.body.classList.toggle('playing', game.screen?.name === 'play' && !game.overlay && !game.screen.paused && !game.screen.scene);
 }
 
 function logFrame(name) {
@@ -278,6 +278,7 @@ window.__game = {
   setSave: (obj) => { game.save = { ...freshSave(), ...obj, friends: { ...freshSave().friends, ...(obj.friends || {}) } }; persist(); },
   save: () => game.save,
   replay: (sol) => game.screen?.replay?.(sol),
+  skipScene: () => game.screen?.skipScene?.(),
   step: (n = 1) => { for (let i = 0; i < n; i++) tick(STEP); draw(); },
   freeze: (on = true) => { game.debug.frozen = on; },
   set quiet(v) { game.debug.quiet = !!v; },

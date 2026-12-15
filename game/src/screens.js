@@ -6,7 +6,7 @@ import { sfx, playMusic, playAmb, loadSounds, audio, setMutes } from './audio.js
 import { loadSprite, sprite, drawSprite, frameAt, loadImg, img, PPM } from './sprites.js';
 import { FRIENDS, ORDER } from './friends.js';
 import { makePlay, loadArea, itemProp, roundRect, drawStar, nextArea, drawBubble } from './play.js';
-import { allPresents, totalBest, freshSave } from './save.js';
+import { allPresents, totalBest, freshSave, canOpenPresents, kangaWaiting } from './save.js';
 import { drawLens, gradeFor } from './lens.js';
 import { endingScreen } from './ending.js';
 
@@ -24,7 +24,7 @@ export function wrap(ctx, s, maxW, size = 26, font = 'Patrick Hand') {
   const out = []; let line = '';
   for (const w of s.split(' ')) {
     const t = line ? line + ' ' + w : w;
-    if (ctx.measureText(t.replace(/\{J\}/g, 'Space')).width > maxW && line) { out.push(line); line = w; } else line = t;
+    if (ctx.measureText(t.replace(/\{[JR]\}/g, 'Space')).width > maxW && line) { out.push(line); line = w; } else line = t;
   }
   if (line) out.push(line);
   // Never leave one lone word on the last line: narrow the width until it has company.
@@ -64,6 +64,12 @@ export function jumpGlyph() {
   if (input.last === 'touch' || (game.touch && input.last !== 'keyboard')) return 'touch';
   return 'Space';
 }
+// The pouch button (Kanga and Roo): ↓ on keys, the left face button on a controller, the pouch button on touch.
+export function pouchGlyph() {
+  if (input.last === 'gamepad') return input.padKind === 'ps' ? 'square' : input.padKind === 'nintendo' ? 'Y' : 'X';
+  if (input.last === 'touch' || (game.touch && input.last !== 'keyboard')) return 'pouch';
+  return 'down';
+}
 export function drawGlyph(ctx, g, x, y, size = 26) {
   // Returns the width used. x is the left edge, y the middle.
   ctx.save();
@@ -79,6 +85,19 @@ export function drawGlyph(ctx, g, x, y, size = 26) {
     const r = size * 0.62;
     ctx.fillStyle = '#2b2b33'; ctx.beginPath(); ctx.arc(x + r, y, r, 0, Math.PI * 2); ctx.fill();
     ctx.strokeStyle = '#e69f9f'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x + r, y, r * 0.45, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore(); return r * 2;
+  }
+  if (g === 'square') {
+    const r = size * 0.62;
+    ctx.fillStyle = '#2b2b33'; ctx.beginPath(); ctx.arc(x + r, y, r, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#e6a0d0'; ctx.lineWidth = 3; const k = r * 0.42; ctx.strokeRect(x + r - k, y - k, k * 2, k * 2);
+    ctx.restore(); return r * 2;
+  }
+  if (g === 'pouch') { // the touch pouch button: Roo's head
+    const r = size * 0.66;
+    ctx.fillStyle = 'rgba(245,236,216,0.95)'; ctx.strokeStyle = UI.ink; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(x + r, y, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    drawRooHead(ctx, x + r, y + r * 0.1, r * 0.55);
     ctx.restore(); return r * 2;
   }
   if (g === 'touch') {
@@ -107,19 +126,29 @@ export function drawGlyph(ctx, g, x, y, size = 26) {
   ctx.fillText(g, x + w / 2, y + 1);
   ctx.restore(); return w;
 }
-// Text with {J} tokens drawn as the jump glyph. Centred at x.
+// A little clay-coloured Roo head, for the pouch button and its glyph.
+export function drawRooHead(ctx, x, y, r) {
+  ctx.save();
+  ctx.fillStyle = '#C9AA92'; ctx.strokeStyle = '#3A2E25'; ctx.lineWidth = Math.max(1, r * 0.12);
+  for (const s of [-1, 1]) { ctx.beginPath(); ctx.ellipse(x + s * r * 0.55, y - r * 0.95, r * 0.28, r * 0.6, s * 0.35, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
+  ctx.beginPath(); ctx.arc(x, y, r * 0.78, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#3A2E25';
+  for (const s of [-1, 1]) { ctx.beginPath(); ctx.arc(x + s * r * 0.3, y - r * 0.12, r * 0.11, 0, Math.PI * 2); ctx.fill(); }
+  ctx.beginPath(); ctx.arc(x, y + r * 0.3, r * 0.13, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+// Text with {J} (jump) and {R} (the pouch) tokens drawn as the current input's glyphs. Centred at x.
 export function richLine(ctx, s, x, y, size = 26, color = UI.ink) {
-  const parts = s.split('{J}');
-  const g = jumpGlyph();
+  const parts = s.split(/(\{[JR]\})/);
+  const glyphs = { '{J}': jumpGlyph(), '{R}': pouchGlyph() };
   ctx.font = `${size}px "Patrick Hand"`;
-  const gw = (() => { const c = document.createElement('canvas').getContext('2d'); c.font = `${size * 0.8}px "Patrick Hand"`; return g === 'cross' || g === 'touch' ? size * 1.3 : g.length === 1 ? size * 1.24 : c.measureText(g).width + 18; })();
-  const widths = parts.map((p) => ctx.measureText(p).width);
-  const total = widths.reduce((a, b) => a + b, 0) + gw * (parts.length - 1) + 8 * (parts.length - 1);
-  let cx = x - total / 2;
+  const gwOf = (g) => { const c = document.createElement('canvas').getContext('2d'); c.font = `${size * 0.8}px "Patrick Hand"`; return g === 'cross' || g === 'touch' || g === 'square' || g === 'pouch' ? size * 1.3 : ['left', 'right', 'up', 'down'].includes(g) ? size * 1.2 : g.length === 1 ? size * 1.24 : c.measureText(g).width + 18; };
+  const widths = parts.map((p) => glyphs[p] ? gwOf(glyphs[p]) + 8 : ctx.measureText(p).width);
+  let cx = x - widths.reduce((a, b) => a + b, 0) / 2;
   parts.forEach((p, i) => {
-    text(ctx, p, cx, y, { size, color, align: 'left' });
+    if (glyphs[p]) drawGlyph(ctx, glyphs[p], cx + 4, y, size);
+    else text(ctx, p, cx, y, { size, color, align: 'left' });
     cx += widths[i];
-    if (i < parts.length - 1) { cx += 4; drawGlyph(ctx, g, cx, y, size); cx += gw + 4; }
   });
 }
 export function drawHint(ctx, s, a) {
@@ -230,13 +259,16 @@ export function title() {
     update(dt) { S.t += dt; if (updateNoteClicked()) return; menuUpdate(S, dt); },
     draw(ctx) {
       cover(ctx, img('bg/title-bg.jpg'));
-      // The six friends in the snow, three-quarter on.
-      const xs = [140, 255, 375, 590, 710, 830], ys = [500, 515, 505, 505, 515, 500];
-      ORDER.forEach((id, i) => {
+      // The seven friends in the snow, three-quarter on. Kanga stands a step back and is drawn first on the
+      // right, so her long tail tucks behind Tigger instead of across him.
+      const xs = [100, 205, 310, 415, 590, 710, 830], ys = [500, 515, 505, 512, 505, 490, 500];
+      const drawOrder = [0, 1, 2, 3, 5, 4, 6];
+      for (const i of drawOrder) {
+        const id = ORDER[i];
         const has = game.save.friends[id].present;
         shadowAt(ctx, xs[i], ys[i], 40);
-        drawPuppet(ctx, id, xs[i], ys[i], S.t + i * 0.37, { hold: has, flip: i >= 3, scale: 1.0 });
-      });
+        drawPuppet(ctx, id, xs[i], ys[i], S.t + i * 0.37, { hold: has, flip: i >= 4, scale: id === 'kanga' ? 0.97 : 1.0 });
+      }
       logo(ctx, 110, 72);
       drawButtons(ctx, S);
       drawUpdateNote(ctx, true);
@@ -272,7 +304,7 @@ export function updateNoteClicked() {
 // ---------- Story ----------
 const STORY = [
   { h: 'Chapter One', t: 'It was nearly Christmas in the Forest, and the snow had come down in the night, very quietly, so as not to wake anybody.', who: ['pooh', 'piglet'] },
-  { h: 'In which Pooh has an Idea', t: '"We ought to give Christopher Robin a present," said Pooh. "Something Large and Important, with a ribbon."', who: ['pooh', 'piglet', 'rabbit'] },
+  { h: 'In which Pooh has an Idea', t: '"We ought to give Christopher Robin a present," said Pooh. "Something Large and Important, with a ribbon." And Kanga said Roo could come too, if he was good.', who: ['pooh', 'piglet', 'rabbit', 'kanga'], xs: [290, 430, 570, 710] },
   { h: 'In which Owl Knows', t: 'Owl said that the best presents were kept at the North Pole, which Pooh had Discovered once already, so it oughtn\'t to be hard to find again.', who: ['owl', 'eeyore', 'tigger'] },
 ];
 export function story(then) {
@@ -300,7 +332,7 @@ export function story(then) {
       const PH = 220;
       ctx.save(); roundRect(ctx, 110, 60, VW - 220, PH, 8); ctx.clip();
       if (im) { const sx = [200, 700, 1200][Math.min(S.page, 2)]; ctx.drawImage(im, sx, 709, 700, 700 * PH / (VW - 220), 110, 60, VW - 220, PH); }
-      p.who.forEach((id, i) => { shadowAt(ctx, 330 + i * 150, 262, 30); drawPuppet(ctx, id, 330 + i * 150, 262, game.t + i, { flip: i === p.who.length - 1 && i > 0, scale: 0.8 }); });
+      p.who.forEach((id, i) => { const x = p.xs ? p.xs[i] : 330 + i * 150; shadowAt(ctx, x, 262, 30); drawPuppet(ctx, id, x, 262, game.t + i, { flip: i === p.who.length - 1 && i > 0, scale: 0.8 }); });
       ctx.restore();
       ctx.strokeStyle = 'rgba(58,46,37,0.5)'; ctx.lineWidth = 2; roundRect(ctx, 110, 60, VW - 220, PH, 8); ctx.stroke();
       text(ctx, p.h, VW / 2, 318, { size: 38, font: 'IM Fell English' });
@@ -314,7 +346,8 @@ export function story(then) {
 
 // ---------- Choose a Friend ----------
 export function selectScreen() {
-  const xs = ORDER.map((_, i) => 115 + i * 146);
+  const xs = ORDER.map((_, i) => 100 + i * 126);
+  const PS = 0.85; // seven friends: puppets and mounds a little smaller
   const footY = 368;
   const S = {
     name: 'select', t: 0, focus: ORDER.indexOf(game.save.lastFriend), stepT: ORDER.map(() => 0),
@@ -334,15 +367,16 @@ export function selectScreen() {
     draw(ctx) {
       cover(ctx, img('bg/bg-select.jpg'));
       text(ctx, 'Choose a Friend', VW / 2, 52, { size: 48, font: 'IM Fell English' });
+      if (kangaWaiting(game.save)) { paper(ctx, VW / 2 - 190, 82, 380, 40, 12); text(ctx, 'Kanga and Roo would like to come too', VW / 2, 102, { size: 24 }); }
       ORDER.forEach((id, i) => {
         const st = S.stepT[i], x = xs[i], y = footY + st * 14;
         const mound = sprite('mound', 'props');
-        if (mound) drawSprite(ctx, mound, 'still', 0, x, y + 16, { scale: 0.56 });
+        if (mound) drawSprite(ctx, mound, 'still', 0, x, y + 16, { scale: 0.56 * PS });
         shadowAt(ctx, x, y, 36);
         const has = game.save.friends[id].present;
-        drawPuppet(ctx, id, x, y, S.t + i * 0.41, { hold: has, scale: 0.92 + st * 0.08, flip: i >= 3 });
+        drawPuppet(ctx, id, x, y, S.t + i * 0.41, { hold: has, scale: (0.92 + st * 0.08) * PS, flip: i >= 4 });
         if (has && totalBest(game.save.friends[id]) >= 20) {
-          const r = sprite('rosette', 'props'); if (r) drawSprite(ctx, r, 'still', 0, x, y - (present3q(id, true)?.meta ? present3q(id, true).meta.height * PPM * 0.92 : 110) - 14, { scale: 0.62 });
+          const r = sprite('rosette', 'props'); if (r) drawSprite(ctx, r, 'still', 0, x, y - (present3q(id, true)?.meta ? present3q(id, true).meta.height * PPM * 0.92 * PS : 94) - 12, { scale: 0.62 * PS });
         }
         if (!has && game.save.friends[id].reached > 0) { ctx.fillStyle = UI.red; drawStar(ctx, x + 44, y - 20, 0); }
       });
@@ -364,14 +398,14 @@ export function selectScreen() {
       }
       drawButtons(ctx, { ...S, buttons: S.buttons.filter((b) => !b.friend) , focus: S.focus - ORDER.length });
       // Focus ring under the chosen friend (not for touch).
-      if (showFocus() && S.focus < ORDER.length) { ctx.strokeStyle = UI.red; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(xs[S.focus], footY + 18, 52, 12, 0, 0, Math.PI * 2); ctx.stroke(); }
+      if (showFocus() && S.focus < ORDER.length) { ctx.strokeStyle = UI.red; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(xs[S.focus], footY + 18, 46, 11, 0, 0, Math.PI * 2); ctx.stroke(); }
       drawLens(ctx, gradeFor('none'), game.t);
     },
   };
   function build() {
-    S.buttons = ORDER.map((id, i) => ({ label: FRIENDS[id].name, friend: true, x: xs[i] - 60, y: 160, w: 120, h: 230, act: () => choose(id) }));
+    S.buttons = ORDER.map((id, i) => ({ label: FRIENDS[id].name, friend: true, x: xs[i] - 58, y: 160, w: 116, h: 230, act: () => choose(id) }));
     S.buttons.push({ label: 'Back', x: 20, y: 20, w: 110, h: 46, size: 24, act: () => go(title()) });
-    if (allPresents(game.save)) S.buttons.push({ label: 'Open the Presents', x: VW - 270, y: 20, w: 250, h: 46, size: 24, act: () => go(endingScreen()) });
+    if (canOpenPresents(game.save)) S.buttons.push({ label: 'Open the Presents', x: VW - 270, y: 20, w: 250, h: 46, size: 24, act: () => go(endingScreen()) });
   }
   function choose(id) {
     const sv = game.save.friends[id], F = FRIENDS[id];
@@ -380,7 +414,7 @@ export function selectScreen() {
       const items = [[`Start from the beginning`, () => { closeOverlay(); go(makePlay(id, 0)); }]];
       AREA_NAMES.forEach((n, a) => items.push([`Go to ${SHORT[a]} (${sv.best[a]} of 5)`, () => { closeOverlay(); go(makePlay(id, a, { single: true })); }]));
       items.push(['Back', () => closeOverlay()]);
-      openOverlay(menuOverlay(F.name, `${F.name} has found a present. Off again?`, items, () => closeOverlay(), { w: 560 }));
+      openOverlay(menuOverlay(F.name, `${F.name} ${F.plural ? 'have' : 'has'} found a present. Off again?`, items, () => closeOverlay(), { w: 560 }));
     } else if (sv.reached > 0) {
       openOverlay(menuOverlay(F.name, null, [
         [`Carry on from ${SHORT[sv.reached]}`, () => { closeOverlay(); go(makePlay(id, sv.reached)); }],
@@ -398,7 +432,7 @@ export function tallyCard(P, got, of, noBump, last) {
   const items = [];
   if (P.single) items.push(['Back to the friends', () => { closeOverlay(); go(selectScreen()); }]);
   else items.push(['On we go', () => { closeOverlay(); nextArea(P); }]);
-  items.push(['Look again', () => { closeOverlay(); go(makePlay(P.friendId, P.areaIndex, { single: P.single })); }]);
+  items.push(['Look again', () => { closeOverlay(); go(makePlay(P.friendId, P.areaIndex, { single: P.single, lookAgain: true })); }]);
   const lines = 1 + (got === of ? 1 : 0) + (noBump ? 1 : 0);
   const m = menuOverlay(AREA_NAMES[P.areaIndex], null, items, null, { w: 480, head: lines * 36 + 10 });
   const base = m.draw;
@@ -428,7 +462,8 @@ export function presentFound(id, gotHere) {
       S.t += dt;
       if (S.t > 1.5 && (input.pressed.ok || input.pressed.jump || game.pointer.clicked)) {
         game.pointer.clicked = false;
-        if (allPresents(game.save) && !game.save.endingSeen) go(endingScreen());
+        // All seven home and the seven-present ending not yet seen: it plays now.
+        if (allPresents(game.save) && (game.save.endingSeenCount || 0) < 7) go(endingScreen());
         else go(selectScreen());
       }
     },
@@ -441,10 +476,10 @@ export function presentFound(id, gotHere) {
       for (let i = 0; i < 14; i++) { const a = i * 2.4 + S.t * 0.6, r = 90 + (i * 23) % 70; ctx.globalAlpha = 0.5 + 0.5 * Math.sin(S.t * 3 + i); ctx.fillStyle = UI.gold; drawStar(ctx, 300 + Math.cos(a) * r, 330 + Math.sin(a) * r * 0.7, 6); }
       ctx.globalAlpha = 1;
       paper(ctx, 470, 120, 440, 300, 18);
-      const lines = wrap(ctx, `${F.name} has found a present for Christopher Robin!`, 380, 34, 'IM Fell English');
+      const lines = wrap(ctx, `${F.name} ${F.plural ? 'have' : 'has'} found a present for Christopher Robin!`, 380, 34, 'IM Fell English');
       lines.forEach((l, i) => text(ctx, l, 690, 170 + i * 42, { size: 34, font: 'IM Fell English' }));
-      const extra = { pooh: 'which he will try not to eat', piglet: 'which he is keeping very safe', eeyore: 'which nobody had noticed', owl: 'which he will read aloud', rabbit: 'all properly Organized', tigger: 'which Tiggers like best' }[id];
-      wrap(ctx, total > 0 ? `and ${total} of 20 ${F.items}, ${extra}.` : `and a great deal of walking.`, 400, 26).forEach((l, i) => text(ctx, l, 690, 180 + lines.length * 42 + 16 + i * 32, { size: 26 }));
+      const extra = { pooh: 'which he will try not to eat', piglet: 'which he is keeping very safe', eeyore: 'which nobody had noticed', owl: 'which he will read aloud', rabbit: 'all properly Organized', kanga: 'which Roo has been told are for later', tigger: 'which Tiggers like best' }[id];
+      wrap(ctx, total > 0 ? `and ${total} of 20 ${F.items}, ${extra}.` : `and a great deal of ${id === 'kanga' ? 'hopping' : 'walking'}.`, 400, 26).forEach((l, i) => text(ctx, l, 690, 180 + lines.length * 42 + 16 + i * 32, { size: 26 }));
       if (total >= 20) text(ctx, 'A gold ribbon!', 690, 380, { size: 28, color: UI.red });
       if (S.t > 1.5) richLine(ctx, input.last === 'touch' ? 'Tap to go on' : 'Press {J} to go on', 690, 470, 24, UI.ink);
     },
@@ -484,13 +519,18 @@ export function howToPlay(onBack, inPause = false) {
         eeyore: 'Press again to plonk down; keep holding to stay planted.', owl: 'Press in the air to flap (four times); hold to glide.',
         rabbit: 'Run at a leaf pile or snowdrift and press jump to dive through.', tigger: 'Press just before landing to bounce: higher and higher!',
       };
+      // The pouch control, in words (the fonts have no arrows or pad shapes).
+      const pg = pouchGlyph();
+      const pouchName = { down: 'Down (or S)', square: 'Square', X: 'X', Y: 'Y', pouch: 'The Roo button' }[pg] || 'Down';
+      knacks.kanga = `${pouchName}: Roo hops out and fits in small places. Again: home.`;
+      // Seven friends: two columns, four rows.
       ORDER.forEach((id, i) => {
         const col = i % 2, row = Math.floor(i / 2);
-        const x = 90 + col * 400, yy = 196 + row * 82;
+        const x = 90 + col * 400, yy = 180 + row * 60;
         const sh = sprite(id);
-        if (sh) drawSprite(ctx, sh, 'idle', frameAt(sh, 'idle', game.t), x + 22, yy + 34, { scale: 0.24 });
-        text(ctx, FRIENDS[id].name, x + 74, yy, { size: 26, align: 'left' });
-        wrap(ctx, knacks[id], 316, 22).slice(0, 2).forEach((l, k) => text(ctx, l, x + 74, yy + 26 + k * 22, { size: 22, align: 'left', color: UI.soft }));
+        if (sh) drawSprite(ctx, sh, 'idle', frameAt(sh, 'idle', game.t), x + 22, yy + 30, { scale: 0.2 });
+        text(ctx, FRIENDS[id].name, x + 70, yy, { size: 24, align: 'left' });
+        wrap(ctx, knacks[id], 320, 20).slice(0, 2).forEach((l, k) => text(ctx, l, x + 70, yy + 22 + k * 19, { size: 20, align: 'left', color: UI.soft }));
       });
       text(ctx, 'Nobody ever gets hurt. A bump just makes you flinch.', VW / 2, 436, { size: 26, color: UI.red });
       if (dev !== 'pad') text(ctx, game.touch ? 'Plug in a controller and press any button to play with it.' : 'Plug in a controller and press any button (best in Chrome or Edge).' + (window.gameReport?.shown?.() ? ' Ctrl+Shift+F: report a bug.' : ''), VW / 2, 463, { size: 22, color: UI.soft, max: VW - 140 });
