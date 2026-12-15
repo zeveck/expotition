@@ -50,3 +50,5 @@ Running total: $12.97
 | basket, basket-snowy | game/assets/props/basket*-* | claygen | wicker, checked cloth | 5 | $0 |
 
 Change total so far: $0.39 (running total $13.36)
+| kanga-scene | game/assets/sprites-3q/kanga-scene-* | claygen | tidy: Kanga on her tail smoothing Roo's ears, Roo holding a sandwich | 5 | $0 |
+| six scene models | game/assets/sprites-3q/{pooh,piglet,eeyore,owl,rabbit,tigger}-scene-* | claygen | eat, count, munch, read, list, bounce (three-quarter, front-right) | 19 | $0 |
