@@ -52,6 +52,19 @@
 - [x] 8 Polish (+ walkthrough, trailer): polish review done, 13 should-fixes fixed (opaque panels, no lone words, ending prompt, area card on paper, knitted muffler, clay-style stream, tunnel, rosettes above heads, first load cream, touch buttons solid, ledge-end feet). Walkthrough (11 chapters, 61 pictures, one full run) and trailer (48.6 s) made. They found: How to Play text into Owl's picture, muffler at knee height, present screen could open after leaving the area, and the solver's rewind not clearing creature state (Stream routes for Pooh plain and Eeyore bumped or failed when played straight through). All fixed; tools/verify.mjs now replays every route straight through. Art sheet rebuilt with every asset (it had only a sample). Trailer recut without the Heffalump (kept a surprise).
 - [x] 9 Wrap up (+ publish): preview pictures, README (making-of), Pages workflow. Offline, update and install checked on a stamped copy; full run of all six to the ending clean. Published 2026-12-14 at https://expotition.synapticnoise.com/ (repo zeveck/expotition, public; DNS added at GoDaddy; HTTPS on). Added to the top of synapticnoise.com; plans card Published with Walkthrough and Trailer; trailers page updated. Total cost $12.97 of $25.
 
+## Change round, 2026-12-15 (requests 2 to 9)
+
+- [x] Bugs: Pooh's walk restored (partial sprite loads now merge), ground line, far ground under the trees, thistles taller and layered. Issue #1 fixed (commit says "Fixes #1"). Reviewed.
+- [x] Pause menu fits (auto-compact). Tigger's bounce chain (higher each bounce, capped near banks). Reviewed, with fixes.
+- [x] Kanga and Roo: physics, nooks and basket in all four areas, solver routes (all 5/5, 0 bumps), tests (tools/kanga-test.mjs), play integration, pouch control on keys, pad and touch, seven-friend screens, saves v2 (version 1 migrated, never wiped), seven-present ending. Clay: kanga, kanga-alone, roo, kanga-hold, present-kanga, sandwich, mittens, nook(s), basket(s). Reviewed twice, with fixes.
+- [x] End-of-area scenes: 21 lines, seven scene clips, skip rules, scenesSeen. Reviewed.
+- [x] Walkthrough-found fixes: hint paper fades with its text, Kanga's present card, basket line, teaching-hint fade. Reviewed.
+- [x] Checks: verify.mjs (only the known area 4 Eeyore plain bumps), kanga-test all pass, full run of all seven to the ending in the browser clean, phone touch check, offline and update on a stamped copy.
+- [x] Re-made: art sheet, walkthrough (12 chapters), README, social card, GitHub preview (media/github-social.jpg, to upload by the person).
+- Costs this round: concepts $0.15, sounds $0.24 = $0.39 (total $13.36 of $25). Clay models free.
+- Not re-made: the trailer (it shows the old frozen-pose Pooh walk); `/gamegen --trailer` makes a new one.
+- Tool feedback kept in .gamegen/tool-feedback.md (12 gamegen items, 2 claygen).
+
 ## Notes
 
 - Done early, in parallel with the review: 10 concept pictures, the 10 clay characters (sprites in .gamegen/candidates/sprites/), and all audio (game/assets/audio/).
