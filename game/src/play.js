@@ -910,8 +910,11 @@ function drawKangaExtras(ctx, S) {
     if (alone) drawSprite(ctx, alone, 'idle', frameAt(alone, 'idle', S.W.t), K.x, K.y, { flip: K.face < 0 });
     const p = hopPos(K.hop), clip = K.hop.kind === 'out' ? 'hop-out' : 'hop-in';
     if (roo) drawSprite(ctx, roo, clip, Math.min((roo.clips[clip]?.frames || 1) - 1, Math.floor(p.u * (roo.clips[clip]?.frames || 1))), p.x, p.y, { flip: K.hop.face < 0 });
-    // Roo's own words ("I'm first!") ride with him on the hop home.
-    if (K.bubble) drawBubble(ctx, p.x, p.y - 84, K.bubble.text, Math.min(1, K.bubble.t * 4));
+    // Roo's own words ("I'm first!") ride with him on the hop home; anything else stays over Kanga.
+    if (K.bubble) {
+      const roos = K.hop.kind === 'in' && K.hop.why === 'first';
+      drawBubble(ctx, roos ? p.x : K.x, roos ? p.y - 84 : K.y - K.h - 34, K.bubble.text, Math.min(1, K.bubble.t * 4));
+    }
     return;
   }
   if (K.rooOut && S.f !== K) {
