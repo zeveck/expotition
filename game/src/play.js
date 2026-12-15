@@ -91,7 +91,7 @@ function sceneryKinds(area) {
   return [...s];
 }
 const prop = (name) => sprite(name, SCENERY_DIR);
-const NOOK_OPENS_LEFT = false; // which way the nook sprite's open end faces as rendered (set once the sprite is in)
+const NOOK_OPENS_LEFT = true; // the nook sprite is rendered open at its left end, closed at its right
 
 // ---------- The play screen ----------
 export function makePlay(friendId, areaIndex, opts = {}) {
@@ -708,7 +708,7 @@ function drawPropOver(ctx, S, name, x, y, w) {
 function drawSolid(ctx, S, s) {
   if (s.kind === 'nook-wall') return; // drawn with its log
   if (s.kind === 'nook') {
-    const sh = prop(S.area.look.snow ? 'nook-snowy' : 'nook') || prop('nook');
+    const sh = sprite(S.area.look.snow ? 'nook-snowy' : 'nook', PROP_DIR) || sprite('nook', PROP_DIR);
     if (sh) {
       // The log's opening faces the basket: flipped when it opens to the left. Bottom on the ground, 200 long.
       drawSprite(ctx, sh, 'still', 0, s.x + s.w / 2, s.gy, { flip: (s.open < 0) !== !!NOOK_OPENS_LEFT });
@@ -900,7 +900,7 @@ function drawCreature(ctx, S, c) {
 function drawKangaExtras(ctx, S) {
   const K = S.k, W = S.W;
   if (W.basket) {
-    const bs = prop(S.area.look.snow ? 'basket-snowy' : 'basket') || prop('basket');
+    const bs = sprite(S.area.look.snow ? 'basket-snowy' : 'basket', PROP_DIR) || sprite('basket', PROP_DIR);
     if (bs) drawSprite(ctx, bs, 'still', 0, W.basket.x - 70, W.basket.y + 2, {});
   }
   const alone = sprite('kanga-alone'), roo = sprite('roo');

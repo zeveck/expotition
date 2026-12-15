@@ -526,11 +526,11 @@ export function howToPlay(onBack, inPause = false) {
       // Seven friends: two columns, four rows.
       ORDER.forEach((id, i) => {
         const col = i % 2, row = Math.floor(i / 2);
-        const x = 90 + col * 400, yy = 180 + row * 60;
+        const x = 90 + col * 400, yy = 172 + row * 66;
         const sh = sprite(id);
-        if (sh) drawSprite(ctx, sh, 'idle', frameAt(sh, 'idle', game.t), x + 22, yy + 30, { scale: 0.2 });
+        if (sh) drawSprite(ctx, sh, 'idle', frameAt(sh, 'idle', game.t), x + 22, yy + 40, { scale: 0.22 });
         text(ctx, FRIENDS[id].name, x + 70, yy, { size: 24, align: 'left' });
-        wrap(ctx, knacks[id], 320, 20).slice(0, 2).forEach((l, k) => text(ctx, l, x + 70, yy + 22 + k * 19, { size: 20, align: 'left', color: UI.soft }));
+        wrap(ctx, knacks[id], 320, 20).slice(0, 2).forEach((l, k) => text(ctx, l, x + 70, yy + 21 + k * 19, { size: 20, align: 'left', color: UI.soft }));
       });
       text(ctx, 'Nobody ever gets hurt. A bump just makes you flinch.', VW / 2, 436, { size: 26, color: UI.red });
       if (dev !== 'pad') text(ctx, game.touch ? 'Plug in a controller and press any button to play with it.' : 'Plug in a controller and press any button (best in Chrome or Edge).' + (window.gameReport?.shown?.() ? ' Ctrl+Shift+F: report a bug.' : ''), VW / 2, 463, { size: 22, color: UI.soft, max: VW - 140 });

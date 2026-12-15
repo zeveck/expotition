@@ -1,0 +1,31 @@
+{
+  "name": "nook",
+  "claygenVersion": "2026.12.14",
+  "angle": "side",
+  "frame": [
+    424,
+    205
+  ],
+  "anchor": [
+    211,
+    194
+  ],
+  "height": 0.287,
+  "heightPx": 180,
+  "directions": [
+    "right"
+  ],
+  "mirror": "The strips face right; flip them for left (the light flips with them).",
+  "shadow": false,
+  "clips": {
+    "still": {
+      "frames": 1,
+      "fps": 12,
+      "loop": false,
+      "files": {
+        "right": "nook-still.png"
+      }
+    }
+  },
+  "bytes": 141769
+}

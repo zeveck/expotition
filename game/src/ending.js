@@ -101,7 +101,7 @@ export function endingScreen() {
         if (opened[id] != null) {
           const gs = sprite(GIFT[id], 'props/gift') || sprite(GIFT[id], 'props');
           const rise = Math.min(1, (S.t - opened[id]) / 0.8);
-          if (gs) drawSprite(ctx, gs, 'still', 0, ox, oy - 30 - rise * 26, { scale: (gs.meta.height * PPM / gs.meta.heightPx) * (totalBest(game.save.friends[id]) >= 20 ? 1.5 : 1.2) });
+          if (gs) drawSprite(ctx, gs, 'still', 0, ox, oy - 30 - rise * 26, { scale: (gs.meta.height * PPM / gs.meta.heightPx) * (totalBest(game.save.friends[id]) >= 20 ? 1.5 : 1.2) * (cast.length >= 7 ? 0.85 : 1) });
         }
       });
       // Christopher Robin's own parcel at his feet: shut while he brings it, opening for the muffler.

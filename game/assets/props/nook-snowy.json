@@ -1,0 +1,31 @@
+{
+  "name": "nook-snowy",
+  "claygenVersion": "2026.12.14",
+  "angle": "side",
+  "frame": [
+    413,
+    205
+  ],
+  "anchor": [
+    205,
+    194
+  ],
+  "height": 0.2997,
+  "heightPx": 182,
+  "directions": [
+    "right"
+  ],
+  "mirror": "The strips face right; flip them for left (the light flips with them).",
+  "shadow": false,
+  "clips": {
+    "still": {
+      "frames": 1,
+      "fps": 12,
+      "loop": false,
+      "files": {
+        "right": "nook-snowy-still.png"
+      }
+    }
+  },
+  "bytes": 136667
+}
