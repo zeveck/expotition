@@ -42,7 +42,9 @@ export const SCENE_LINES = {
   kanga: ['Kanga tidied Roo\'s ears, which had got untidy in the Wood, and Roo said he wasn\'t a bit tired, and yawned.', 'Roo wanted to know whether Heffalumps liked sandwiches, and Kanga said they would talk about it after his rest.', 'Roo said he had very nearly seen a Woozle, and Kanga said that was quite near enough for one day, dear.'],
   tigger: ['Tigger bounced on the spot to show that Tiggers don\'t get tired, and then bounced a bit more in case anybody hadn\'t seen.', 'Tigger had been quiet for nearly all of the pines, which he said was the longest anybody had ever been quiet, ever.', 'Tigger said Woozles were the sort of thing Tiggers weren\'t afraid of, mostly, and bounced to show how much he wasn\'t.'],
 };
+// A scene lasts long enough to read its line: it shows at 0.8 s, then about a second for every three words (at least 4.5 s in all).
 const SCENE_LEN = 4.5;
+const sceneLen = (line) => Math.max(SCENE_LEN, 1.8 + line.split(/\s+/).length / 3);
 const PICKUP_SFX = { pooh: 'pickup-honey', piglet: 'pickup-haycorn', eeyore: 'pickup-thistle', owl: 'pickup-letter', rabbit: 'pickup-carrot', kanga: 'pickup-sandwich', tigger: 'pickup-malt' };
 const PROP_DIR = 'props';
 const SCENERY_DIR = 'props';
@@ -1083,7 +1085,7 @@ function updateScene(S, dt) {
   const press = input.anyPressed || game.pointer.clicked || Object.values(input.pressed).some(Boolean);
   const skip = sc.t > 0.5 && !sc.held && press;
   if (skip) { for (const k in input.pressed) input.pressed[k] = false; input.anyPressed = false; game.pointer.clicked = false; }
-  if (skip || sc.t >= SCENE_LEN) endScene(S);
+  if (skip || sc.t >= sceneLen(SCENE_LINES[S.friendId][S.areaIndex])) endScene(S);
 }
 export function endScene(S) {
   if (!S.scene) return;

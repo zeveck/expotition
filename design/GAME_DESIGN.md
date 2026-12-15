@@ -561,3 +561,9 @@ Requested: "Roo can also squeeze through Piglet's little root-burrows" (from the
 - A pouch spot just before each bank (`kanga.burrow` in the level: x 2200, 1150, 2380, 420), checked legal for a hop-out (plain wide ground, clear of edges and creatures). The first time Kanga stands there with Roo home she says "Roo could fit under those roots, I expect." (cleared when he hops out, like the basket line). A respawn there replaces any marker under a burrow bank in her run.
 - The solver makes two Roo trips: from the basket for the logs' sandwiches, and from the burrow spot for the one under the bank (each trip takes only its own, so area 3's burrow, next to a log, never sends Roo the wrong way). tools/kanga-test.mjs checks each burrow: the hop-out is legal, Roo walks under and gets it, he's home within 0.6 s, and Kanga walking at it stops at the bank's edge.
 
+### Change, 2026-12-15: credits, walkthrough fixes, scene length
+
+- Credits: gamegen, claygen and claymation (which claygen's sculpting is adapted from, by Narinthon Yangngam, MIT) are underlined links inside their lines, reachable by keys and controller; no gamegen button; no Disney line anywhere (the person's call).
+- From the walkthrough run: the pit fill starts at the lower side's top (a dark block sat on the lower ground where a pit met a raised ledge); the seven-present ending is spread 104 apart with smaller boxes and gifts, the parcel at x 792; Owl hovers on his present screen, carrying it by the bow; Roo's leash prompt shows over the teaching hint, which fades back after; the page description says seven friends.
+- End-of-area scenes last long enough to read their line: at least 4.5 s, otherwise 1.8 s plus a second for every three words (8 to 10.5 s for the current lines). Any key skips, as before.
+
