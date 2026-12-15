@@ -207,8 +207,9 @@ export function makePlay(friendId, areaIndex, opts = {}) {
     const teach = S.area.teach?.[friendId];
     if (teach && areaIndex === 0) {
       // Hidden while the friend is up where the hint would cover them.
-      const near = f.x > teach.x - 160 && f.x < teach.x + 420 && f.y - f.h - S.cam.y > 190;
-      S.teachT = Math.max(0, Math.min(1, S.teachT + (near ? dt * 3 : -dt * 3)));
+      // (The box ends by about y 170; it fades out slowly, so a quick hop or bounce only dims it.)
+      const near = f.x > teach.x - 160 && f.x < teach.x + 420 && f.y - f.h - S.cam.y > 176;
+      S.teachT = Math.max(0, Math.min(1, S.teachT + (near ? dt * 3 : -dt * 1.2)));
     }
     if (finished(W, S.k) && !S.done) finishArea(S);
   };
@@ -269,7 +270,7 @@ function kangaEvent(S, e) {
   const K = S.k;
   const say = (text, key, gap, t = 2.4) => { if ((S[key] ?? -99) + gap <= (S.kangaT || 0)) { S[key] = S.kangaT || 0; K.bubble = { text, t }; } };
   switch (e.type) {
-    case 'rooOut': sfx('roo-squeak', { rate: 1.15 }); break;
+    case 'rooOut': sfx('roo-squeak', { rate: 1.15 }); if (K.bubble?.text.startsWith('Roo could fit')) K.bubble = null; break;
     case 'rooLanded': puff(S, K.roo.x, K.roo.y, S.area.id >= 2 ? '#F2EEE6' : '#B98C55', 4); break;
     case 'rooIn': sfx('roo-squeak', { rate: 0.95 }); if (e.why === 'first') K.bubble = { text: "Look at me, I'm first!", t: 2.2 }; break;
     case 'rooHome': S.squash = 0.06; break;

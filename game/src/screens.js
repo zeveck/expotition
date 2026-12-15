@@ -37,9 +37,10 @@ export function wrap(ctx, s, maxW, size = 26, font = 'Patrick Hand') {
 }
 export function paper(ctx, x, y, w, h, r = 18, a = 1) {
   ctx.save();
+  const base = ctx.globalAlpha; // a fading caller (a hint, the area card) fades the paper too
   ctx.fillStyle = 'rgba(43,33,24,0.22)'; roundRect(ctx, x + 4, y + 6, w, h, r); ctx.fill();
-  ctx.globalAlpha = a; ctx.fillStyle = UI.paper; roundRect(ctx, x, y, w, h, r); ctx.fill();
-  ctx.globalAlpha = 1; ctx.strokeStyle = 'rgba(58,46,37,0.28)'; ctx.lineWidth = 2; roundRect(ctx, x, y, w, h, r); ctx.stroke();
+  ctx.globalAlpha = base * a; ctx.fillStyle = UI.paper; roundRect(ctx, x, y, w, h, r); ctx.fill();
+  ctx.globalAlpha = base; ctx.strokeStyle = 'rgba(58,46,37,0.28)'; ctx.lineWidth = 2; roundRect(ctx, x, y, w, h, r); ctx.stroke();
   ctx.restore();
 }
 export function drawButton(ctx, b, focused) {
@@ -476,11 +477,17 @@ export function presentFound(id, gotHere) {
       for (let i = 0; i < 14; i++) { const a = i * 2.4 + S.t * 0.6, r = 90 + (i * 23) % 70; ctx.globalAlpha = 0.5 + 0.5 * Math.sin(S.t * 3 + i); ctx.fillStyle = UI.gold; drawStar(ctx, 300 + Math.cos(a) * r, 330 + Math.sin(a) * r * 0.7, 6); }
       ctx.globalAlpha = 1;
       paper(ctx, 470, 120, 440, 300, 18);
-      const lines = wrap(ctx, `${F.name} ${F.plural ? 'have' : 'has'} found a present for Christopher Robin!`, 380, 34, 'IM Fell English');
-      lines.forEach((l, i) => text(ctx, l, 690, 170 + i * 42, { size: 34, font: 'IM Fell English' }));
+      // A long name (Kanga and Roo) sets the heading a little smaller, so it stays on two lines.
+      const head = `${F.name} ${F.plural ? 'have' : 'has'} found a present for Christopher Robin!`;
+      let hs = 34, lines = wrap(ctx, head, 380, hs, 'IM Fell English');
+      if (lines.length > 2) { hs = 30; lines = wrap(ctx, head, 400, hs, 'IM Fell English'); }
+      const lh = hs + 8;
+      lines.forEach((l, i) => text(ctx, l, 690, 170 + i * lh, { size: hs, font: 'IM Fell English' }));
       const extra = { pooh: 'which he will try not to eat', piglet: 'which he is keeping very safe', eeyore: 'which nobody had noticed', owl: 'which he will read aloud', rabbit: 'all properly Organized', kanga: 'which Roo has been told are for later', tigger: 'which Tiggers like best' }[id];
-      wrap(ctx, total > 0 ? `and ${total} of 20 ${F.items}, ${extra}.` : `and a great deal of ${id === 'kanga' ? 'hopping' : 'walking'}.`, 400, 26).forEach((l, i) => text(ctx, l, 690, 180 + lines.length * 42 + 16 + i * 32, { size: 26 }));
-      if (total >= 20) text(ctx, 'A gold ribbon!', 690, 380, { size: 28, color: UI.red });
+      const body = wrap(ctx, total > 0 ? `and ${total} of 20 ${F.items}, ${extra}.` : `and a great deal of ${id === 'kanga' ? 'hopping' : 'walking'}.`, 400, 26);
+      const by = 180 + lines.length * lh + 16;
+      body.forEach((l, i) => text(ctx, l, 690, by + i * 32, { size: 26 }));
+      if (total >= 20) text(ctx, 'A gold ribbon!', 690, Math.max(380, by + body.length * 32 + 12), { size: 28, color: UI.red });
       if (S.t > 1.5) richLine(ctx, input.last === 'touch' ? 'Tap to go on' : 'Press {J} to go on', 690, 470, 24, UI.ink);
     },
   };
