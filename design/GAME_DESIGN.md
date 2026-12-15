@@ -48,7 +48,7 @@ Every friend has the same two buttons: **move** and **jump**. Each friend's knac
 | **Eeyore** | Slow, steady, unbothered | 190 | 125 (128 px) | **Plants his feet:** press Jump a second time in the air and he **plonks**: he stops rising, drops straight down at 900 px/s and lands braced. He stays **planted while Jump is held**: he plods on at 120 px/s, nothing can push or bump him ("Thought so."), and creatures pass through him. Let go to walk normally. To plant from standing: hop, then press again (a little hop and a plonk). He also never slips on ice and walks through thistle patches at full speed. | Thistles | A bunch of thistles ("in case") |
 | **Owl** | Waddles, then flies | 160 on the ground; 220 in the air, from take-off | 130 (151 px) | **Flap:** press Jump in the air to flap up (up to 4 flaps before landing, each about 70 px of lift); keep Jump held after a flap to glide down at 140 px/s. | Letters | A letter reading "A HAPY CRISMUS" |
 | **Rabbit** | Fast and busy | 300 | 140 (214 px), with strong air control | **Digger:** press Jump while running into a snowdrift (grounded, touching it, and holding towards it) and he dives in, tunnels through at full speed with a spray of snow, and pops out on the far side. Standing still or moving away, Jump is an ordinary jump (so he can hop onto a drift). Some drifts hide tunnels to his own route, with carrots buried in them. | Carrots | A basket of carrots |
-| **Tigger** (1928) | Bouncy | 250 | 210 (218 px) | **Bounce:** a fresh press of Jump in the **0.12 s before landing** (the same window as everyone's jump buffer) bounces him up again at 1.2× height (252 px; 239 px reach), on ordinary ground only. On a stepping stone, the log bridge or a **bank** (the last 240 px of ground before water or the pit), stones wobble and snow is soft: that press is an ordinary buffered jump. With the same press, landing on a Woozle or either Heffalump springs him to 280 px (they only say "Oh!"); without it, touching a creature is an ordinary bump. Holding Jump through a landing does nothing special. | Jars of Extract of Malt | A jar of Extract of Malt |
+| **Tigger** (1928) | Bouncy | 250 | 210 (218 px) | **Bounce:** a fresh press of Jump in the **0.12 s before landing** (the same window as everyone's jump buffer) bounces him up again at 1.2× height (252 px; 239 px reach), on ordinary ground only; **each bounce in a row goes higher** (1.2×, then 1.35×, then 1.5×: 252, 283, 315 px, the bounce sound a little higher each time), and a landing without a bounce starts the run again (added at the person's request: "Tigger should probably go higher each successful bounce"). On a stepping stone, the log bridge or a **bank** (the last 240 px of ground before water or the pit), stones wobble and snow is soft: that press is an ordinary buffered jump. With the same press, landing on a Woozle or either Heffalump springs him to 280 px (they only say "Oh!"); without it, touching a creature is an ordinary bump. Holding Jump through a landing does nothing special. | Jars of Extract of Malt | A jar of Extract of Malt |
 
 **Speech bubbles on a flinch** (one per bump, never stacked): Pooh "Oh, bother!", Piglet "Oh d-d-dear!", Eeyore "Thought so.", Owl "Most Unpleasant!", Rabbit "Well, really!", Tigger "Worraworraworra!"
 
@@ -380,3 +380,172 @@ A forecast, not a promise.
 - [ ] "Report a bug" opens from the pause menu and Ctrl+Shift+F once a repo is set, and is hidden before publishing.
 - [ ] Installs as an app and works offline.
 - [ ] Nothing from Disney: the friends match the 1926 descriptions above, with no shirts, bows, Disney colours or Disney-like lettering (Pooh muted tawny with a long snout; Tigger with a ginger muzzle and no pale patch); the credits read "An idea by Rich Conlan" and carry no ElevenLabs line.
+
+## Change, 2026-12-15: Kanga and Roo, and the end-of-area scenes
+
+Requested: "It feels weird to leave out Kanga and Roo if they were in the covered books. There could play as one friend and there could be a key to hop Roo out of Kanga's pouch to get into small places or something." Then "include Kanga and Roo". And "I def like the short end-of-area scene for each friend you proposed." Everything not named here stays as it is.
+
+Kanga and Roo come into the Forest in chapter 7 of *Winnie-the-Pooh* (1926), drawn by Shepard, and they're on the Expotition in chapter 8: Roo falls into the stream and Pooh fishes him out with a long pole, which is how the North Pole is found. They play as **one friend**: Kanga, with Roo in her pouch.
+
+**Order everywhere** (title, select, How to Play, ending row, saves): Pooh, Piglet, Eeyore, Owl, Rabbit, **Kanga and Roo**, Tigger (the 1926 friends, then Tigger from 1928).
+
+### Kanga and Roo: play
+
+| | Kanga (Roo in her pouch) | Roo (out of the pouch) |
+|---|---|---|
+| Feel | Big, steady, motherly bounds | Small, eager, squeaky |
+| Run speed | 220; in the air 270 (her run is a bounding hop cycle) | 240 |
+| Jump height | 150 (about 200 px across, at 270 in the air) | 100 (about 140 px across) |
+| Hitbox | 48 × 110 | 30 × 50 |
+| Air control (`air`) | 1600 | 1800 |
+| Bump line | "Gracious!" | "Oo!" |
+| Pip | bassoon, rate 0.9 (low) | recorder, rate 1.4 (high) |
+
+Kanga's hitbox is the new tallest (110), so the bee rule becomes **lowest point at least 155 px above the ground** (110 + 45). The two area 1 bees over the raised ground at x 3460 and 3580 move from y −250 to y −256 (their lowest point was 154 px above that ground); nothing else in the levels changes for the six friends.
+
+**One body at a time.** Kanga is the friend `f`. While Roo is out he is a sub-body, `f.roo`, and he is the **active body**: he gets the input, the camera, the item pickups and the creatures. Kanga is frozen where she sat: no update, no bumps, nothing can push her.
+- **Roo hops out:** a 0.4 s scripted arc (Roo's `hop-out` clip, Kanga's `idle` from `kanga-alone`). He lands at Kanga.x + facing × 40 if that spot is the same ground with nothing solid there, otherwise at her feet. Then Kanga plays `wait` and you move Roo.
+- **Roo hops home:** a 0.6 s scripted arc into the pouch (`hop-in`), passing through anything in the way; input is ignored during it. Then control returns to Kanga and her sprite is `kanga` again.
+- **Where Roo may hop out:** only where a respawn marker could stand. Kanga must be grounded on plain ground (a ground run, not a log, stump, nook roof, branch, stone, bridge or the Heffalump's back), not on ice or thistles, not in a gust, at least **150 px from any edge** of a pit or the stream, **at least 300 px across from any creature** (bees, Woozles, Heffalumps and snow clumps, measured along x only, so high bees and clumps count), at least **200 px before the signpost or the Pole**, and not flinching or diving. Because she only ever waits on still ground, nothing moves under her, so the platform carry never has to move a sitting Kanga.
+- **Not here:** pressing the pouch button where Roo can't come out makes him peek over the pouch, squeak and duck back, and Kanga says "Not here, Roo dear." (at most once every 4 s).
+- **The leash: 450 px.** Roo stops when he is 450 px across from Kanga, or when his feet are 200 px above hers. The first time he reaches it in each area, Kanga says "Not too far, Roo dear!" (a bubble over Kanga, who is on screen, see the camera rule) and a prompt under the HUD reads "Press {R} to call Roo home" for 3 s. After that the bubble comes at most once every 6 s.
+- **The camera with Roo out:** while Roo is within 250 px of Kanga it follows Roo as usual (40% across, leading where he faces), which keeps Kanga on screen too. Past 250 px it frames the midpoint of the two, so each is at most 225 px from the middle of the 960 px view (both at least 255 px in from the edges). The horizontal ease (3.2 per second) blends the two modes. Vertically, the footing it follows is the lower of the two (Kanga's feet), and the usual head margin keeps Roo's head in view; the 200 px height leash keeps both inside the view. With both always on screen, no edge marker for Kanga is needed. The touch "ground ahead" check (play.js, the touch footing rule) uses the active body.
+- **Falls:** if Roo drops into a pit or the stream, he splashes or poofs as usual (0.6 s), then pops straight back into the pouch with a squeak: never a respawn and never a lost item.
+- **Creatures** update against the active body: a snow clump drops for Roo, a Heffalump sits for Roo, the sleeping Heffalump mumbles for Roo. Roo can be bumped (a flinch and "Oo!", like anyone); Kanga can't while she waits.
+- **The signpost and the Pole:** only Kanga finishes. If Roo comes within 60 px of the signpost (or the Pole), he says "Look at me, I'm first!" and hops home on his own; then you walk Kanga the rest of the way. An area is finished only with Roo home.
+- **No soft-locks:** the pouch button brings Roo home from anywhere, at any time he's out (on the ground or in the air, inside a nook or not), so he can never be stuck; Kanga only ever waits on wide, still ground, and her own moves are an ordinary friend's.
+
+**Small places.** Each area has **Kanga's basket** (her waiting spot) with **two hollow logs, Roo's nooks**, one on each side of it, their open ends facing the basket. Only Kanga and Roo's run has the basket and the nooks (like each friend's own items), so the six friends' levels, routes and solutions don't change.
+- **Nook format:** a solid of kind `nook`, 200 px long and 90 px tall: a roof 30 px thick (from 90 to 60 px above the ground) with a 20 px closed end wall below it, so the inside is **60 px high**, open at one end only. Roo (50) walks in; Kanga (110) can't, and hops onto the roof or over it (her jump is 150). Each sandwich inside sits 25 px above the ground and at least 50 px in from the opening, so Kanga can't reach it from outside (her pickup reach is 18 px beyond her box). Roo comes out the way he went in.
+- **Placement rules:** flat ground, at least 150 px from an edge, no creature within 300 px across, no ice, thistle or gust under the basket, nothing Kanga has to land on above a nook, and no platform less than 70 px above a nook's roof. Roo's way from the basket to his sandwiches is flat in all four areas; in general Roo's line may have steps of at most 60 px and gaps of at most 70 px, never a step and a gap together. The builder may move a nook or the basket up to 100 px to clear the art, keeping these rules; the solver proves the result.
+- **Burrows:** each area's 75 px burrow is passable by Roo but holds none of his sandwiches, so Roo isn't a lesser Piglet.
+
+**Gathers: sandwiches**, wrapped in paper and tied with string (the Expotition's Provisions). 5 per area, 20 in all: **3 in the nooks** (two in the left nook, one in the right) and **2 on Kanga's main path** at small detours. Item data gains a fourth field, `roo: 1`, on Roo's three.
+
+**The present for Christopher Robin:** a pair of **mittens Kanga knitted**, red and cream to go with his muffler. Present card: "Kanga and Roo have found a present for Christopher Robin!" then "and 17 of 20 sandwiches, which Roo has been told are for later." (with none: "and a great deal of hopping."). In the ending, when the mittens come out Roo says "Look at me opening!"; with a gold ribbon, "Twenty sandwiches," said Roo, "and I only ate the crusts."
+
+### Kanga and Roo: controls
+
+A new action, **`pouch`**, used only by Kanga and Roo (the person asked for "a key", and Roo needs his own control because he and Kanga are two bodies):
+
+| | Keyboard | Controller | Touch |
+|---|---|---|---|
+| Pouch (Roo out / Roo home) | ↓ or S | Button 2 in the standard mapping, the left face button: X on Xbox, □ on PlayStation, Y on Nintendo | A round pouch button, 72 CSS px |
+
+- ↓ and S also still feed `down` for the menus; in play nothing else reads `down`, and Jump is Space, ↑, W or Z, so nothing collides. On a controller the d-pad and stick down are **not** the pouch (they feed `down` and would fire by accident while running).
+- **Touch:** the pouch button sits up and to the left of Jump along the thumb's arc: its right edge 134 CSS px in from the right edge and its bottom 30 CSS px up (both plus the safe-area inset), so it never overlaps Jump (whose left edge is 122 px in). At 667x375 it covers logical x ≥ 664 and y ≥ 393, which is below anything the friend lands on (at most 50 px under the footing at 58%, so y ≤ 363) and at the arrows' height, so it keeps the Controls rule for buttons off the action. It shows only in Kanga and Roo's runs, is drawn at 40% opacity where Roo can't come out (a press there still gives the "not here" peek), and is hidden with the other touch buttons on the tally and during the end-of-area scene. Its icon is Roo's head.
+- **`{R}` glyph,** drawn in code like `{J}`: the ↓ key cap on keyboard, the pad's own name for button 2 (□ drawn as a shape on PlayStation, X on Xbox, Y on Nintendo), and the pouch-button icon on touch.
+- **Pressed in the air** (Kanga jumping): ignored, with a small squeak. **Pressed during a hop out or home:** ignored.
+- **Teaching spot** (area 1, x 700): "Press {R} to let Roo hop out: he fits in small places! Press {R} again to call him home." The first time Kanga stands by the basket in each area with Roo home, she says "Roo could fit in those hollow logs, I expect."
+- The Controls table gains a row for the pouch; the pause menu, menus and everything else are unchanged.
+
+### Kanga and Roo: levels
+
+Positions in px (ground top at 0; up is negative). Every basket is on a ground run, at least 300 px from the nearest edge and 400 px from the nearest creature.
+
+| Area | Basket x | Left nook (opens right) | Right nook (opens left) | Roo's sandwiches | Main-path sandwiches |
+|---|---|---|---|---|---|
+| 1, the Wood | 6050 | 5800–6000 | 6100–6300 | (5850, −25), (5930, −25), (6250, −25) | (2550, −195) on Piglet's bank (up the root step); (4450, −210) over Eeyore's first branch (up from the stump, before the gust) |
+| 2, the Frosty Pines | 1940 | 1690–1890 | 1990–2190 | (1740, −25), (1820, −25), (2140, −25) | (1480, −195) on the root bank; (4376, −175) over the stump |
+| 3, the Larch Spinney | 2050 | 1800–2000 | 2100–2300 | (1850, −25), (1930, −25), (2250, −25) | (1420, −210) over the low branch above the larch step; (5146, −175) over the stump |
+| 4, the Stream | 4950 | 4700–4900 | 5000–5200 | (4750, −25), (4830, −25), (5150, −25) | (750, −195) on the root bank; (4626, −175) over the stump |
+
+- Every Roo sandwich is at most 210 px from the basket, well inside the 450 px leash. Areas 1 and 2 use `nook` and `basket`; areas 3 and 4 (snowy) use `nook-snowy` and `basket-snowy`.
+- The platforms above the nooks are all 70 px or more above the roof and none is on Kanga's way (Owl's branches in area 1, the low branch at x 1900 in area 2, Eeyore's branches in area 4; Kanga on a roof stays below area 4's gust, whose bottom is at −215).
+- Kanga's start, respawn markers and the rest of each level are as they are for everyone. **Area card subtitles** read naturally for two: each area gets a `subPlural`: "set out", "go very quietly", "meet some Woozles", "reach the North Pole" ("in which Kanga and Roo set out").
+
+### Kanga and Roo: solver and tests
+
+- **One macro table** (R, RJ, RT, RH, L, LJ, LH, N, NJ, NH, plus the new **P**, a pouch press with no movement) moves into `game/src/macros.js`, imported by `tools/solve.mjs`, `tools/verify.mjs` and the replay in `play.js`, so the three can't drift apart.
+- `sim.js`: `step()` takes `pouchPressed` in the input, updates the world against the active body (`W.update(DT, active)`), updates only the active body, and handles the hop out, the hop home and Roo's falls. `finished(W, f)` is true only with Roo home and not hopping, and checks Kanga.
+- `solve.mjs`: `snapF` deep-copies `f.roo` (and its bubble, fall state and hop); the search key adds whether Roo is out, the hop state and Kanga's x, and otherwise uses the active body's fields; the heuristic uses the active body's speed. Kanga's goals are her respawn markers and main-path sandwiches left to right as usual; at her basket the plan inserts: reach the basket (a mark goal), P, Roo to each of his three sandwiches (nearest first), P, then N until Roo is home. `--plain` forbids P and skips Roo's sandwiches.
+- `verify.mjs` replays P; a run counts as finished only by the new `finished`.
+- Tests added to the full-run check: plain and all routes for Kanga and Roo in all four areas, with every friend's existing routes re-verified (the area 1 bees moved 6 px). From inside each nook, at the leash in each direction and in mid-air, P brings Roo home within 0.7 s. Roo dropped into a pit and into the stream comes home with nothing lost. Roo walked to the signpost hops home by himself. Pressing P at each "not here" kind of place (a stone, the bridge, ice, a gust, by an edge, by each creature, on a nook roof) gives the peek and never lets him out.
+- `S.state()` adds `rooOut`, `active` ('kanga' or 'roo'), `kangaX` and `kangaY`; `x` and `y` report the active body. It also reports `scene` (below).
+
+### Screens and saves
+
+`FRIENDS.kanga` has `name: 'Kanga and Roo'` and `plural: true`; every line with a verb picks its form from that ("has/have found", "is/are having a little rest", "which he/which Roo"). The places: the present card, the Choose a Friend menu ("Kanga and Roo have found a present. Off again?"), the pause menu ("Kanga and Roo are having a little rest.") and the area card. The tally reads "3 of 5 sandwiches" (`items: 'sandwiches'`, `itemOne: 'sandwich'`).
+
+**Seven-friend layouts** (logical 960 × 540, the same at 667x375 and every other size):
+- **Title:** xs = 100, 205, 310, 415, 590, 710, 830; ys = 500, 515, 505, 512, 505, 490, 500; the last three (Rabbit, Kanga, Tigger) face left. Kanga stands a step back (y 490, scale 0.97) and is drawn before Rabbit and Tigger, so her long tail tucks behind Tigger instead of across him.
+- **Choose a Friend:** xs = 100 + i × 126 (100 to 856), friends and mounds at scale 0.85, buttons 116 wide at xs − 58, the focus ring 46 × 11. "Kanga and Roo" wraps to two lines ("Kanga / and Roo") under her mound. When the six others all have presents and Kanga doesn't, a paper note at the top reads "Kanga and Roo would like to come too".
+- **How to Play:** still two columns, now four rows 60 px apart (yy = 180 + row × 60), sprites at scale 0.2, names at 24 px, knacks at 20 px, at most two lines (the last row ends by y 404, clear of the line at 436). Kanga and Roo: "{R}: Roo hops out and fits in small places. {R} again: home."
+- **Ending row (seven):** x = 56 + k × 100 (56 to 656), staggered two deep: even k in front at y 505, odd k behind at y 482 and drawn first; presents at x + 36, y + 16. The rightmost present ends near x 720, clear of Christopher Robin's parcel (766) and Christopher Robin (820). The muffler's chest heights gain `kanga: 92`, above Roo's head in the pouch. A six-present ending (see saves) uses the old row (70 + k × 116) with the six.
+- **Story, page 2:** the puppets are Pooh, Piglet, Rabbit and Kanga at x 290, 430, 570 and 710 (the last facing left), and the text gains a last sentence: "And Kanga said Roo could come too, if he was good." (three lines, ending by y 424).
+- The loading screen's friend list, the ending's loads, `GIFT` (`kanga: 'mittens'`) and every `ORDER` loop take the seventh friend.
+
+**Saves.** The key stays `expotition-v1`; the version goes to 2, and `loadSave` accepts versions 1 and 2 (a version 1 save is migrated, never wiped).
+- `friends.kanga` is added with nothing done; the other six keep everything.
+- `endingSeen` becomes **`endingSeenCount`** (0, 6 or 7: how many presents the last ending seen had). Migration: an old `endingSeen: true`, or all six old presents, becomes 6.
+- **"Open the Presents"** shows when all seven have presents, or when `endingSeenCount` is at least 6, so nobody who had it loses it. It plays the ending with everyone who has a present (six or seven).
+- After any present screen: if all seven have presents and `endingSeenCount` is below 7, the seven-present ending plays (so a player who already had six sees the new one once Kanga and Roo are home); otherwise back to Choose a Friend as now.
+- New field **`scenesSeen`**: for each friend, three flags (areas 1 to 3). Both new fields go into `freshSave` and the `loadSave` whitelist (booleans only; the count clamped to 0, 6 or 7).
+
+### Assets
+
+**Kanga and Roo's look** (Shepard's 1926 drawings, as written; no Disney): both bare, no clothes. Kanga: a small deer-like head with a longish narrow muzzle and small bead eyes (no big cartoon eyes, no lashes); tall oval upright ears, narrower than Rabbit's; a slim neck, narrow sloping shoulders, short forearms held close to the chest, big hind feet; a long thick tapering tail that reaches the ground (she leans back on it to sit); a visible pouch lip. Muted rosy fawn **#B58F7A** with a cream front **#E8D9C2** (clearly apart from Rabbit's grey-brown #9C8872). Roo: tiny, paler **#C9AA92**, a round head, big ears for his size, a short muzzle, a short thin tail and an eager forward lean.
+
+**Concept first:** one concept picture of Kanga and Roo (nanogen, with the style anchor as the reference image, a few cents), then a lineup of the clay Kanga beside Rabbit, Pooh and Eeyore at play size before any clip is baked. A second concept sheet (one image) for the sandwich, the mittens, the nook, the basket and Rabbit's list and pencil.
+
+**Models** (claygen, free). The body is split into `cast/kanga-body.js` (an empty pouch with a visible lip) and `cast/roo-body.js`, so a waiting Kanga never shows a second Roo. Play size is height × 314 px per metre.
+
+| Model | Height | On screen | Bake | Clips (frames @ fps) |
+|---|---|---|---|---|
+| `kanga` (Roo baked in the pouch, head and paws showing) | 0.41 m | about 129 px | heightPx 272, `--size 340` | idle 8@4, run (a bounding hop) 8@12, jump 4@12, fall 4@6, flinch 6@12, cheer 10@12; three-quarter: idle, cheer |
+| `kanga-alone` (empty pouch) | 0.41 m | 129 px | as `kanga` | wait (seated, leaning back on her tail, watching) 8@4, idle 8@4 |
+| `roo` | 0.16 m | about 50 px | heightPx 106, `--size 128` | idle 8@4, run 8@12, jump 4@12, fall 4@6, flinch 6@12, cheer 10@12, hop-out 6@12, hop-in 6@12 |
+| `kanga-hold` (carrying the present, Roo's head and paws above it) | 0.41 m | 129 px | as `kanga` | idle, walk, lift, give; three-quarter: idle, give |
+| `present-kanga` (from present.js) | 0.15 m | as the others | heightPx 98 | open |
+| `mittens` (gift, a pair tied by a string, red #B5483B and cream) | 0.12 m | — | `--size 160`, into props/gift/ | still (the ending draws it bigger for a gold ribbon, as for the others) |
+| `sandwich` (paper-wrapped, tied with string) | 0.10 m | about 31 px | `--size 80` (pickup and HUD icon) | still |
+| `nook`, `nook-snowy` (hollow log from log-long's helper, plus snowcap.js) | 0.287 m tall, 0.637 m long | 90 × 200 px, opening 60 px (0.191 m) | heightPx 180 | still; the inside dark (#2E2219) so a sandwich reads; the opening box goes into sprite-meta.js |
+| `basket`, `basket-snowy` (wicker, a red-and-cream checked cloth) | 0.12 m | about 38 px | heightPx 76 | still |
+| seven `<friend>-scene` models | as each friend | as each friend | as each friend's sprite | three-quarter only, see the scenes |
+
+Kanga's names avoid `sit`, which the scenes might want. `chooseClip` gives Kanga `run` at any speed over 20 (her run is the hop cycle; she has no walk). Every strip stays under 4096 px wide (Kanga's tail widens her frames: 10 frames × about 340 px). The seventh present colourway is **ink blue #3E5478** (lifted to 0x46608A for the studio light, like the others), with the usual red ribbon: darker and greyer than Pooh's balloon blue #6E8FB0 and bluer than Owl's teal #3F6E73; checked on the rebuilt art sheet beside the six.
+
+**Sounds** (audiogen, a few cents): `pickup-sandwich` (a paper crinkle and a soft chime) and `roo-squeak` (played at rate 1.15 hopping out and 0.95 hopping home; also the "not here" peek and the squeak in the air). Roo's pop back from a fall reuses `splash` or `pit-poof` with the squeak. The scenes reuse existing sounds (below). Both new sounds join the play sound list.
+
+**Re-made:** the art sheet (.gamegen/art-sheet), with Kanga, Roo, the mittens, the present, the sandwich, the nook and the basket; the story's page 2 (above); the title screenshot in the README; the social card (game/social-card.jpg, 1200x630) and the GitHub preview (media/github-social.jpg, 1280x640), re-shot from the seven-friend title.
+
+### The end-of-area scenes
+
+When a friend reaches an area's signpost in areas 1 to 3 (the Stream ends at the Pole with the present scene), a **4.5 s scene** plays before the tally card, in the manner of a chapter's last paragraph. Nothing about play changes: the area is already finished and saved when it starts.
+
+**When it plays:** the first time each friend finishes each area (even in a "Go to" run), and after that only on a full run, never after "Look again" (the tally's "Look again" passes a `lookAgain` flag) or in a "Go to" run. It's marked seen in `scenesSeen` (saved) as it starts.
+
+**The scene state.** `finishArea` saves and plays the tally flourish as now, then, instead of opening the tally, sets `S.scene = { t: 0 }`:
+- 0 to 0.3 s: the HUD and the pause button fade out; touch buttons hide (as on the tally).
+- 0 to 1.2 s: the world layer zooms from 1.0 to 1.12 (ease out) about the friend's chest, inside drawWorld's transform, so the parallax layers aren't stretched and the world still fills the view.
+- 0.5 s: a stop-motion cut from the side cheer to the friend's three-quarter scene clip, looping.
+- 0.8 s: a paper strip rises from the bottom (0.25 s) with `page-swish` at 40%.
+- 1.4 s: one small foley sound, below.
+- 4.5 s: the tally opens.
+
+**Skipping:** any fresh press (jump, ok, back, pause, pouch, any key or pad button, a tap or a click anywhere) after 0.5 s goes straight to the tally. Anything already held when the scene starts is ignored until let go, and the skipping press is used up (cleared), so it doesn't also choose on the tally. The tally already ignores input for its first 0.6 s, which covers the press after that. Pause isn't offered during a scene (Esc skips it).
+
+**The strip:** paper, 800 × 92 logical px, centred, its bottom 24 px above the bottom of the view and above the safe area on phones, Patrick Hand at 25 px, at most two lines; every line is at most 124 characters, checked at build.
+
+**For the build and tests:** the seven scene strips are loaded with the area (in `areaAssets`, for areas 1 to 3); `S.state()` reports `scene` (`{ t, friend, area }` or null); the debug hook gains `skipScene()`, so replays and play-tests never wait on it.
+
+**The clips** (one `<friend>-scene.model.js` each, three-quarter pass only, the prop sculpted in, since claygen has no attach points; 10 frames at 6 fps unless noted) and their sound at 1.4 s:
+- Pooh, `eat`: sitting, a honey pot in his lap, paw to the pot and to his mouth. `pickup-honey`, quiet.
+- Piglet, `count`: standing, three haycorns on the snow before him, pointing at each in turn. `pickup-haycorn`, quiet.
+- Eeyore, `munch`: a thistle in his mouth, chewing slowly. `thistle-rustle`.
+- Owl, `read`: standing on the ground, a letter held upside down in his wing tips, nodding. `pickup-letter`.
+- Rabbit, `list`: a blank paper and a pencil, writing and ticking. `page-swish`, quiet.
+- Kanga and Roo, `tidy`: Kanga seated on her tail, smoothing Roo's ears, Roo up in the pouch holding a sandwich high. `pickup-sandwich`, quiet.
+- Tigger, `bounce`: bouncing on the spot, 8 frames at 8 fps. `tigger-bounce`.
+
+**The 21 lines**, written for the game in Milne's manner (nothing quoted from the books), one sentence each, none assuming anything was gathered:
+
+| Friend | 1, the Wood | 2, the Frosty Pines | 3, the Larch Spinney |
+|---|---|---|---|
+| Pooh | So Pooh sat down by the signpost and had a little something, to keep him going, because it was still nearly a long way. | Pooh had a very small smackerel under the pines, which is the quietest kind, so as not to wake anything that was Sleeping. | Pooh counted the Woozles twice and got a different number each time, so he had a little something to help him think. |
+| Piglet | Piglet counted everything twice, to be sure, and found that he had been a Very Brave Animal all morning, or nearly. | Piglet had tiptoed past a whole Heffalump, and he told himself it hadn't been so very big, really, for a Heffalump. | Piglet looked back at the Woozle tracks and decided that, now he came to think of it, he had hardly been frightened at all. |
+| Eeyore | Eeyore ate a thistle slowly, because somebody had to, and said that as Woods went it hadn't been the worst. | Eeyore said the pines had been cold and the snow had been wet, which was just what he'd expected, so he wasn't disappointed. | Eeyore looked at all the Woozle footprints and said that some people had a great many friends, and went on munching. |
+| Owl | Owl read a letter to himself, upside down, and said it was clearly about Expotitions, which was what he'd thought all along. | Owl told nobody in particular that a pine is a kind of tree, and then read the next bit of his letter, which was longer. | Owl said that Woozle, properly spelt, has a great many letters in it, and that he would write them all down presently. |
+| Rabbit | Rabbit made a list of Things Done and a list of Things Still To Do, and was pleased to see that the second one was shorter. | Rabbit wrote PINES, QUIETLY, DONE at the bottom of his list and underlined it twice, because that is what Organizing is. | Rabbit counted the Woozles, wrote down a number, crossed it out, and decided it was the sort of thing for a Committee. |
+| Kanga and Roo | Kanga tidied Roo's ears, which had got untidy in the Wood, and Roo said he wasn't a bit tired, and yawned. | Roo wanted to know whether Heffalumps liked sandwiches, and Kanga said they would talk about it after his rest. | Roo said he had very nearly seen a Woozle, and Kanga said that was quite near enough for one day, dear. |
+| Tigger | Tigger bounced on the spot to show that Tiggers don't get tired, and then bounced a bit more in case anybody hadn't seen. | Tigger had been quiet for nearly all of the pines, which he said was the longest anybody had ever been quiet, ever. | Tigger said Woozles were the sort of thing Tiggers weren't afraid of, mostly, and bounced to show how much he wasn't. |

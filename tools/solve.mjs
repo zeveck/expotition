@@ -52,7 +52,7 @@ function key(f, W, got) {
   const near = W.creatures.some((c) => c.active && Math.abs(c.x - f.x) < 500);
   const tb = near ? Math.floor((W.t % 10) / 0.4) : 0;
   return [Math.round(f.x / 6), Math.round(f.y / 6), Math.round(f.vx / 50), Math.round(f.vy / 80), f.grounded ? 1 : 0,
-    f.flaps, f.floating ? 1 : 0, f.gliding ? 1 : 0, f.planted ? 1 : 0, f.hop2 ? 1 : 0, f.plonking ? 1 : 0, f.diving ? f.diving.i + 1 : 0, f.fallState ? 1 : 0, got, tb].join(',');
+    f.flaps, f.floating ? 1 : 0, f.gliding ? 1 : 0, f.planted ? 1 : 0, f.hop2 ? 1 : 0, f.plonking ? 1 : 0, f.diving ? f.diving.i + 1 : 0, f.fallState ? 1 : 0, f.bounceChain || 0, got, tb].join(',');
 }
 
 // A* toward one goal: an item index, or the end.

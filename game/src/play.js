@@ -267,7 +267,7 @@ function handleEvents(S, evs, vyBefore) {
       case 'flap': sfx('owl-flap', { rate: 0.95 + f.flaps * 0.04 }); feathers(S, f.x, f.y - f.h * 0.6); break;
       case 'dive': sfx('rabbit-dig'); puff(S, f.x, f.y, S.area.id >= 2 ? '#F2EEE6' : '#C08A3E', 12); break;
       case 'diveOut': puff(S, f.x, f.y, S.area.id >= 2 ? '#F2EEE6' : '#C08A3E', 10); break;
-      case 'bounce': case 'spring': sfx('tigger-bounce', { rate: e.type === 'spring' ? 0.9 : 1 }); S.squash = 0.12; break;
+      case 'bounce': case 'spring': sfx('tigger-bounce', { rate: e.type === 'spring' ? 0.9 : 0.92 + 0.08 * (e.n || 1) }); S.squash = 0.12; break;
       case 'flinch':
         sfx('flinch-bonk'); setTimeout(() => sfx('pip-' + f.s.pip, { rate: f.s.rate }), 120);
         S.bumps++; if (game.save.settings.vibration !== false) rumble(0.5, 0.25, 140);

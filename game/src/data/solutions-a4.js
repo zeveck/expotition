@@ -91,7 +91,7 @@ export default {
  },
  "4:tigger:all": {
   "macro": 6,
-  "path": "RT R R L RT R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R RT R R R R R R R R R R R R R R R R R R R R R R R R LJ RJ L R R RJ R R R R R R L R L NJ R R R R R R R R L L L L L R R R R R R R R R RJ LJ R R L LJ LJ LJ L R R R R R R R R R R R R R R R R R R R R R R R R RT R R L R R R R R R R R R R RT R R R R R R R R R R R R R R R R RT R R R L R R RT R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R RJ R R R R R R R R R R R R RT R R R R R R R R RT R R R R R R R R R R R R R R R R RT R R R L L R R RT R R R R R R R R R R",
+  "path": "RT R R L RT R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R RT R R R R R R R R R R R R R R R R R R R R R R R R LJ RJ L R R RJ R R R R R R L R L NJ R R R R R R R R L L L L L R R R R R R R R R RJ LJ R R L LJ LJ LJ L R R R R R R R R R R R R R R R R R R R R R R R R RT R R L R R R R R R R R R R RT R R R R R R R R R R R R R R R R RT R R R L R R RT R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R RT R R R R R RJ R R R R R R R R R R R R RT R R R R R R R R RT R R R R R R R R R R R R R R R R RT R R R L L R R RT R R R R R R R R R R",
   "got": 5,
   "secs": 28.8,
   "bumps": 0,

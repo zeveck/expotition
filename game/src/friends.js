@@ -44,7 +44,7 @@ export const FRIENDS = {
   tigger: {
     name: 'Tigger', speed: 250, jump: 210, w: 44, h: 105, air: 1600,
     item: 'malt', items: 'jars of Extract of Malt', itemOne: 'jar of Extract of Malt',
-    knack: 'Bounces ever so high', line: 'Worraworraworra!', pip: 'recorder', rate: 1.0,
+    knack: 'Bounces higher and higher', line: 'Worraworraworra!', pip: 'recorder', rate: 1.0,
     colour: '#7A5A8E', jumpSfx: 'jump-medium',
   },
 };
@@ -60,7 +60,7 @@ export function makeFriend(id, x, y) {
     hop2: false, plonking: false, planted: false, diving: null,
     flinch: 0, grace: 0, bubble: null, fallState: null, lastSafe: null,
     tiggerPress: -1, // time since a fresh Jump press while falling (Tigger's bounce)
-    springs: 0, events: [], stepDist: 0, inGust: false, onIce: false, inThistle: false,
+    springs: 0, bounceChain: 0, events: [], stepDist: 0, inGust: false, onIce: false, inThistle: false,
     t: 0, footing: y, lastAction: 'idle', actionT: 0, bumpsHere: 0,
   };
 }
@@ -218,11 +218,16 @@ function land(f, inp, world, vyBefore) {
   if (f.id === 'tigger' && f.tiggerPress >= 0 && f.tiggerPress <= BUFFER) {
     const sup = f.support;
     if (!sup || !(sup.stone || sup.bridge || sup.heff || world.isBank(f.x))) {
-      doJump(f, s.jump * 1.2, world, false);
-      emit(f, 'bounce'); f.lastAction = 'bounce'; f.actionT = f.t;
+      // Each bounce in a row goes higher: 1.2, 1.35, then 1.5 times his jump (252, 283, 315 px).
+      f.bounceChain = Math.min(f.bounceChain + 1, 3);
+      doJump(f, s.jump * (1.05 + 0.15 * f.bounceChain), world, false);
+      emit(f, 'bounce', { n: f.bounceChain }); f.lastAction = 'bounce'; f.actionT = f.t;
       f.buffer = 0;
+      f.tiggerPress = -1;
+      return;
     }
   }
+  f.bounceChain = 0; // a landing without a bounce starts the run again
   f.tiggerPress = -1;
 }
 
