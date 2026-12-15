@@ -17,17 +17,19 @@ function loadImage(src) {
   });
 }
 
-// Load a sprite sheet (all clips, or just the listed ones).
+// Load a sprite sheet (all clips, or just the listed ones). Loads of one sheet run one after another,
+// and each adds the clips it asks for that aren't in yet, so an early load of a few clips (the loading
+// screen's running Pooh) never leaves a later whole-sheet load with only those few.
 export function loadSprite(name, dir = 'sprites', clips = null) {
   const key = dir + '/' + name;
+  const wanted = (sh) => clips || Object.keys(sh.meta.clips);
   const have = sheets[key];
-  if (have && (!clips || clips.every((c) => have.clips[c]))) return Promise.resolve(have);
-  if (loading[key] && !clips) return loading[key];
-  const p = (async () => {
-    const meta = have?.meta || await (await fetch(`${BASE}${dir}/${name}.json`)).json();
-    const sh = have || { meta, clips: {}, name };
-    const list = clips || Object.keys(meta.clips);
-    await Promise.all(list.map(async (c) => {
+  if (have && wanted(have).every((c) => have.clips[c] || !have.meta.clips[c])) return Promise.resolve(have);
+  const before = loading[key] || Promise.resolve();
+  const p = before.catch(() => {}).then(async () => {
+    const meta = sheets[key]?.meta || await (await fetch(`${BASE}${dir}/${name}.json`)).json();
+    const sh = sheets[key] || { meta, clips: {}, name };
+    await Promise.all(wanted(sh).map(async (c) => {
       if (sh.clips[c]) return;
       const m = meta.clips[c];
       if (!m) return;
@@ -37,9 +39,10 @@ export function loadSprite(name, dir = 'sprites', clips = null) {
     }));
     sheets[key] = sh;
     return sh;
-  })();
-  if (!clips) loading[key] = p;
-  return p.finally(() => { if (!clips) delete loading[key]; });
+  });
+  loading[key] = p;
+  p.then(() => { if (loading[key] === p) delete loading[key]; }, () => { if (loading[key] === p) delete loading[key]; });
+  return p;
 }
 
 export function sprite(name, dir = 'sprites') { return sheets[dir + '/' + name] || null; }

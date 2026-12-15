@@ -136,6 +136,10 @@ export function makePlay(friendId, areaIndex, opts = {}) {
       S.gustHold = (S.gustHold || 0) + dt;
       if (S.gustHold > 1.2 && !f.bubble && S.windyT === 0) { f.bubble = { text: 'Too windy up here! Better go down.', t: 3 }; S.windyT = 10; }
     } else S.gustHold = Math.max(0, (S.gustHold || 0) - dt * 0.5); // pushed back and forth at the edge still counts
+    if (f.inThistle && f.grounded && Math.abs(f.x - oldX) > 0.3) {
+      S.thistleAcc = (S.thistleAcc || 0) + Math.abs(f.x - oldX);
+      if (S.thistleAcc > 46) { S.thistleAcc = 0; sfx('thistle-rustle', { vol: 0.35, rate: 0.9 + Math.random() * 0.2 }); }
+    }
     if (S.streakT > 0) { S.streakT -= dt; if (S.streakT <= 0) S.streak = 0; }
     // Breath in the cold, and footprints in the snow.
     const cold = S.area.id >= 2;
@@ -406,6 +410,9 @@ function drawWorld(ctx, S) {
     const h = Math.max(480, base + 10);
     let x0 = -((cam.x * 0.5) % w); if (x0 > 0) x0 -= w;
     ctx.globalAlpha = 0.92;
+    // Some mid layers are trees with no ground under them (their back row ends 15% up from the bottom):
+    // give those a far ground of their own, the area's ground art in small, so no trunk stands on air.
+    if (midNeedsGround(mid)) drawFarGround(ctx, S, x0 * 0.6, base - h + h * 0.85);
     for (let x = x0; x < VW; x += w - 1) ctx.drawImage(mid, x, base - h, w, h);
     ctx.globalAlpha = 1;
     ctx.fillStyle = L.haze2 || 'rgba(245,236,216,0.10)'; ctx.fillRect(0, 0, VW, VH);
@@ -421,7 +428,12 @@ function drawWorld(ctx, S) {
   const gr = S.W.solids.filter((g) => g.ground).sort((a, b) => a.x - b.x);
   for (let i = 0; i < gr.length - 1; i++) {
     const a = gr[i], b = gr[i + 1], x1 = a.x + a.w, x2 = b.x;
-    if (x2 <= x1 + 4 || x2 < vis.l || x1 > vis.r) continue;
+    if (x2 < vis.l || x1 > vis.r) continue;
+    if (x2 <= x1 + 4) {
+      // Two runs meeting at different heights: earth behind the seam, so no sky shows between their painted edges.
+      if (Math.abs(a.y - b.y) > 2) { const im = img(`bg/${S.area.look.ground}.png`); ctx.fillStyle = im ? groundFill(im, S.area.look.ground) : '#5a3d28'; ctx.fillRect(x1 - 40, Math.max(a.y, b.y) + 6, 80, 900); }
+      continue;
+    }
     if (S.W.water.some((w) => w[0] < x2 && w[1] > x1)) continue;
     const top = Math.min(a.y, b.y) + 20;
     const g = ctx.createLinearGradient(0, top, 0, top + 260);
@@ -468,6 +480,7 @@ function drawWorld(ctx, S) {
   for (const c of S.W.creatures) if (c.x > vis.l - 200 && c.x < vis.r + 200) drawCreature(ctx, S, c);
   // The friend.
   drawFriend(ctx, S);
+  for (const t of S.W.thistle) if (t[1] > vis.l && t[0] < vis.r) drawThistles(ctx, S, t, true);
   drawParts(ctx, S);
   // Gust streams in front.
   for (const g of S.W.gusts) if (g.x2 > vis.l && g.x1 < vis.r) drawGust(ctx, S, g);
@@ -500,12 +513,42 @@ function groundFill(im, key) {
   } catch { groundCols[key] = '#5a3e2a'; }
   return groundCols[key];
 }
+// Does a mid layer's art stop short of its bottom edge (trees standing on nothing)? Checked once per picture.
+const midGroundCache = new WeakMap();
+function midNeedsGround(mid) {
+  if (midGroundCache.has(mid)) return midGroundCache.get(mid);
+  let need = false;
+  try {
+    const c = document.createElement('canvas'); c.width = 256; c.height = 8;
+    const g = c.getContext('2d'); g.drawImage(mid, 0, mid.height - 8, mid.width, 8, 0, 0, 256, 8);
+    const d = g.getImageData(0, 4, 256, 1).data; let n = 0;
+    for (let i = 3; i < d.length; i += 4) if (d[i] > 128) n++;
+    need = n / 256 < 0.6;
+  } catch (e) { need = false; }
+  midGroundCache.set(mid, need);
+  return need;
+}
+// The far ground: the area's ground strip, small and hazed, its far edge on the given line.
+function drawFarGround(ctx, S, x0, line) {
+  const im = img(`bg/${S.area.look.ground}.png`);
+  if (!im) return;
+  const k = 0.3, tw = im.width * k, th = im.height * k;
+  const y0 = line - 56 * k;
+  ctx.fillStyle = groundFill(im, S.area.look.ground); ctx.fillRect(0, y0 + th - 2, VW, VH);
+  let x = x0 % tw; if (x > 0) x -= tw;
+  for (; x < VW; x += tw - 0.5) ctx.drawImage(im, x, y0, tw, th);
+  ctx.fillStyle = S.area.look.haze || 'rgba(245,236,216,0.18)'; ctx.fillRect(0, y0, VW, VH - y0);
+  ctx.fillStyle = 'rgba(245,240,232,0.22)'; ctx.fillRect(0, y0, VW, VH - y0);
+}
+const GROUND_LINE_ROW = 82; // in the ground strip art's own pixels
 function drawGround(ctx, S, s) {
   const L = S.area.look;
   const im = img(`bg/${L.ground}.png`);
   const capR = img(`bg/endcap-${S.area.id}.png`), capL = img(`bg/endcap-${S.area.id}-left.png`);
   if (!im) { ctx.fillStyle = '#6b4a30'; ctx.fillRect(s.x, s.y, s.w, 600); return; }
-  const k = 0.5, tw = im.width * k, th = im.height * k, top = 56 * k;
+  // The strip's painted top surface runs from row 56 (its far edge) to about row 108 (its front lip):
+  // the walking line sits about halfway across it, so feet stand on the ground, not on its far edge.
+  const k = 0.5, tw = im.width * k, th = im.height * k, top = GROUND_LINE_ROW * k;
   const y0 = s.y - top;
   const hasL = s.x > -100, hasR = s.x + s.w < S.area.length + 100;
   const capW = 128 * k;
@@ -630,12 +673,18 @@ function drawDrift(ctx, S, d) {
     for (let i = 0; i < 14; i++) { const a = Math.PI + (i / 13) * Math.PI, rr = 0.6 + ((i * 37) % 10) / 25; ctx.fillStyle = ['#D9A441', '#A65A2A', '#E0B04A'][i % 3]; ctx.beginPath(); ctx.ellipse(d.x + d.w / 2 + Math.cos(a) * d.w / 2 * rr, d.y + d.h + Math.sin(a) * d.h * rr, 9, 5, a, 0, Math.PI * 2); ctx.fill(); }
   }
 }
-function drawThistles(ctx, S, t) {
+function drawThistles(ctx, S, t, front = false) {
   if (prop('thistle-patch')) {
-    const sh = prop('thistle-patch');
-    for (let x = t[0] + 40; x < t[1]; x += 90) drawSprite(ctx, sh, 'still', 0, x, S.W.groundTopAt(x, 0) + 4, {});
+    // A back row behind the friend and a front row over their legs, so anyone but Eeyore is seen
+    // wading through, not walking past. Each row's clay base is hidden in the ground.
+    const sh = prop('thistle-patch'), gy = S.W.groundTopAt((t[0] + t[1]) / 2, 0);
+    ctx.save(); ctx.beginPath(); ctx.rect(t[0] - 60, gy - 200, t[1] - t[0] + 120, front ? 210 : 208); ctx.clip();
+    if (front) for (let x = t[0] + 85; x < t[1] - 20; x += 90) drawSprite(ctx, sh, 'still', 0, x, gy + 22, { scale: 0.85 * sh.meta.height * PPM / sh.meta.heightPx });
+    else for (let x = t[0] + 40; x < t[1]; x += 90) drawSprite(ctx, sh, 'still', 0, x, gy + 12, {});
+    ctx.restore();
     return;
   }
+  if (front) return;
   for (let x = t[0] + 10; x < t[1]; x += 26) {
     const gy = S.W.groundTopAt(x, 0);
     ctx.strokeStyle = '#5E7A3E'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x, gy); ctx.lineTo(x + Math.sin(x) * 4, gy - 22); ctx.stroke();
