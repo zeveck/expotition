@@ -482,7 +482,7 @@ export function howToPlay(onBack, inPause = false) {
       const knacks = {
         pooh: 'Press again in the air to float on his balloon.', piglet: 'A little second hop, and fits in burrows.',
         eeyore: 'Press again to plonk down; keep holding to stay planted.', owl: 'Press in the air to flap (four times); hold to glide.',
-        rabbit: 'Run at a leaf pile or snowdrift and press jump to dive through.', tigger: 'Press just before landing to bounce ever so high.',
+        rabbit: 'Run at a leaf pile or snowdrift and press jump to dive through.', tigger: 'Press just before landing to bounce: higher and higher!',
       };
       ORDER.forEach((id, i) => {
         const col = i % 2, row = Math.floor(i / 2);
