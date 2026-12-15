@@ -86,3 +86,4 @@
 - Published 2026-12-15: game at https://expotition.synapticnoise.com/ (deploy green, live run of Kanga area 1 5/5 with the burrow, credits checked); plans page, walkthrough (99 pictures), trailer page and trailers page updated.
 
 - Then, at the person's word: the snowy burrows' inside is earth, Woozle pairs pass behind each other, Eeyore's lid flies clear (reviewed); published, and the walkthrough retaken from a third full run and republished. Tool feedback filed: gamegen #68-#76, claygen #24.
+- Trailer remade a third time to a plan the person agreed (57.5 s: a calm opening on Pooh's balloon, one paced moment per friend, Pooh's scene, two cards; no area cards, no Roo card). Credits: Back clear of the edge, claygen linked without a separate claymation line (gamegen #77 filed to match). Both published; trailer page live.
