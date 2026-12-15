@@ -1,0 +1,39 @@
+{
+  "name": "kanga-alone",
+  "claygenVersion": "2026.12.14",
+  "angle": "side",
+  "frame": [
+    343,
+    352
+  ],
+  "anchor": [
+    199,
+    328
+  ],
+  "height": 0.41,
+  "heightPx": 314,
+  "directions": [
+    "right"
+  ],
+  "mirror": "The strips face right; flip them for left (the light flips with them).",
+  "shadow": false,
+  "clips": {
+    "wait": {
+      "frames": 8,
+      "fps": 4,
+      "loop": true,
+      "files": {
+        "right": "kanga-alone-wait.png"
+      }
+    },
+    "idle": {
+      "frames": 8,
+      "fps": 4,
+      "loop": true,
+      "files": {
+        "right": "kanga-alone-idle.png"
+      }
+    }
+  },
+  "bytes": 900404
+}

@@ -1,0 +1,87 @@
+{
+  "name": "roo",
+  "claygenVersion": "2026.12.14",
+  "angle": "side",
+  "frame": [
+    107,
+    136
+  ],
+  "anchor": [
+    55,
+    116
+  ],
+  "height": 0.16,
+  "heightPx": 99,
+  "directions": [
+    "right"
+  ],
+  "mirror": "The strips face right; flip them for left (the light flips with them).",
+  "shadow": false,
+  "clips": {
+    "idle": {
+      "frames": 8,
+      "fps": 4,
+      "loop": true,
+      "files": {
+        "right": "roo-idle.png"
+      }
+    },
+    "run": {
+      "frames": 8,
+      "fps": 12,
+      "loop": true,
+      "files": {
+        "right": "roo-run.png"
+      }
+    },
+    "jump": {
+      "frames": 4,
+      "fps": 12,
+      "loop": false,
+      "files": {
+        "right": "roo-jump.png"
+      }
+    },
+    "fall": {
+      "frames": 4,
+      "fps": 6,
+      "loop": true,
+      "files": {
+        "right": "roo-fall.png"
+      }
+    },
+    "flinch": {
+      "frames": 6,
+      "fps": 12,
+      "loop": false,
+      "files": {
+        "right": "roo-flinch.png"
+      }
+    },
+    "cheer": {
+      "frames": 10,
+      "fps": 12,
+      "loop": true,
+      "files": {
+        "right": "roo-cheer.png"
+      }
+    },
+    "hop-out": {
+      "frames": 6,
+      "fps": 12,
+      "loop": false,
+      "files": {
+        "right": "roo-hop-out.png"
+      }
+    },
+    "hop-in": {
+      "frames": 6,
+      "fps": 12,
+      "loop": false,
+      "files": {
+        "right": "roo-hop-in.png"
+      }
+    }
+  },
+  "bytes": 447206
+}

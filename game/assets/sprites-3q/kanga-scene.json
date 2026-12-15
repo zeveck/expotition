@@ -1,0 +1,38 @@
+{
+ "name": "kanga-scene",
+ "claygenVersion": "2026.12.14",
+ "angle": "side",
+ "frame": [
+  373,
+  352
+ ],
+ "anchor": [
+  187,
+  291
+ ],
+ "height": 0.41,
+ "heightPx": 301,
+ "directions": [
+  "front",
+  "front-right",
+  "right",
+  "back-right",
+  "back",
+  "back-left",
+  "left",
+  "front-left"
+ ],
+ "mirror": null,
+ "shadow": false,
+ "clips": {
+  "tidy": {
+   "frames": 10,
+   "fps": 6,
+   "loop": true,
+   "files": {
+    "front-right": "kanga-scene-tidy-front-right.png"
+   }
+  }
+ },
+ "bytes": 4095661
+}

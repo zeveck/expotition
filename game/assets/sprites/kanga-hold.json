@@ -1,0 +1,55 @@
+{
+  "name": "kanga-hold",
+  "claygenVersion": "2026.12.14",
+  "angle": "side",
+  "frame": [
+    377,
+    352
+  ],
+  "anchor": [
+    201,
+    332
+  ],
+  "height": 0.41,
+  "heightPx": 299,
+  "directions": [
+    "right"
+  ],
+  "mirror": "The strips face right; flip them for left (the light flips with them).",
+  "shadow": false,
+  "clips": {
+    "idle": {
+      "frames": 8,
+      "fps": 4,
+      "loop": true,
+      "files": {
+        "right": "kanga-hold-idle.png"
+      }
+    },
+    "walk": {
+      "frames": 8,
+      "fps": 12,
+      "loop": true,
+      "files": {
+        "right": "kanga-hold-walk.png"
+      }
+    },
+    "lift": {
+      "frames": 8,
+      "fps": 12,
+      "loop": false,
+      "files": {
+        "right": "kanga-hold-lift.png"
+      }
+    },
+    "give": {
+      "frames": 8,
+      "fps": 12,
+      "loop": false,
+      "files": {
+        "right": "kanga-hold-give.png"
+      }
+    }
+  },
+  "bytes": 2386576
+}

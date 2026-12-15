@@ -1,0 +1,38 @@
+{
+ "name": "tigger-scene",
+ "claygenVersion": "2026.12.14",
+ "angle": "side",
+ "frame": [
+  275,
+  372
+ ],
+ "anchor": [
+  138,
+  352
+ ],
+ "height": 0.38,
+ "heightPx": 258,
+ "directions": [
+  "front",
+  "front-right",
+  "right",
+  "back-right",
+  "back",
+  "back-left",
+  "left",
+  "front-left"
+ ],
+ "mirror": null,
+ "shadow": false,
+ "clips": {
+  "bounce": {
+   "frames": 8,
+   "fps": 8,
+   "loop": true,
+   "files": {
+    "front-right": "tigger-scene-bounce-front-right.png"
+   }
+  }
+ },
+ "bytes": 436364
+}

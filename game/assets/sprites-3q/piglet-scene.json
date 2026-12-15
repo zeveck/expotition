@@ -1,0 +1,38 @@
+{
+ "name": "piglet-scene",
+ "claygenVersion": "2026.12.14",
+ "angle": "side",
+ "frame": [
+  269,
+  189
+ ],
+ "anchor": [
+  135,
+  168
+ ],
+ "height": 0.2186,
+ "heightPx": 165,
+ "directions": [
+  "front",
+  "front-right",
+  "right",
+  "back-right",
+  "back",
+  "back-left",
+  "left",
+  "front-left"
+ ],
+ "mirror": null,
+ "shadow": false,
+ "clips": {
+  "count": {
+   "frames": 10,
+   "fps": 6,
+   "loop": true,
+   "files": {
+    "front-right": "piglet-scene-count-front-right.png"
+   }
+  }
+ },
+ "bytes": 249669
+}

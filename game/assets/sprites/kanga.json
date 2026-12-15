@@ -1,0 +1,71 @@
+{
+  "name": "kanga",
+  "claygenVersion": "2026.12.14",
+  "angle": "side",
+  "frame": [
+    315,
+    352
+  ],
+  "anchor": [
+    187,
+    321
+  ],
+  "height": 0.41,
+  "heightPx": 279,
+  "directions": [
+    "right"
+  ],
+  "mirror": "The strips face right; flip them for left (the light flips with them).",
+  "shadow": false,
+  "clips": {
+    "idle": {
+      "frames": 8,
+      "fps": 4,
+      "loop": true,
+      "files": {
+        "right": "kanga-idle.png"
+      }
+    },
+    "run": {
+      "frames": 8,
+      "fps": 12,
+      "loop": true,
+      "files": {
+        "right": "kanga-run.png"
+      }
+    },
+    "jump": {
+      "frames": 4,
+      "fps": 12,
+      "loop": false,
+      "files": {
+        "right": "kanga-jump.png"
+      }
+    },
+    "fall": {
+      "frames": 4,
+      "fps": 6,
+      "loop": true,
+      "files": {
+        "right": "kanga-fall.png"
+      }
+    },
+    "flinch": {
+      "frames": 6,
+      "fps": 12,
+      "loop": false,
+      "files": {
+        "right": "kanga-flinch.png"
+      }
+    },
+    "cheer": {
+      "frames": 10,
+      "fps": 12,
+      "loop": true,
+      "files": {
+        "right": "kanga-cheer.png"
+      }
+    }
+  },
+  "bytes": 2000859
+}
