@@ -18,6 +18,9 @@
 11. (walkthrough) "You'll probably then want to redo the walkthrough, again keeping an eye out for bugs to fix and gamegen/claygen feedback."
 12. (change) "In credits gamegen should be a link instead of its own button. I'm not sure if we should mention Disney at all. Do we have to? Is it useful? We may want to credit the repo library claygen is based on."
 13. (change) "Do not mention Disney anywhere in the README."
+14. (change) "none of these sound great. where are they?" (of: Eeyore's lid across his legs at the ending, Woozles walking through each other, the snowy burrows' flat blue-grey inside)
+15. (report) "Double check that those are useful fixes that'll reliably improve gamegen in general and file them"
+16. (change) "The Back button is too near the bottom of the credits dialog and looks oddly place. I guess maybe we should drop the line about claymation as long as we explain that in claygen if we're linking to claygen?"
 
 ## Settings
 

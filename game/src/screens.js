@@ -602,8 +602,7 @@ export function credits(onBack) {
   const LINES = [
     [['An idea by Rich Conlan'], 28, UI.ink],
     [['Made with ', { link: 'gamegen', url: 'https://github.com/zeveck/gamegen' }], 24, UI.ink],
-    [['Clay figures sculpted in code with ', { link: 'claygen', url: 'https://github.com/zeveck/claygen' }, ','], 24, UI.soft],
-    [['adapted from ', { link: 'claymation', url: 'https://github.com/fournarin/claymation' }, ' by Narinthon Yangngam'], 24, UI.soft],
+    [['Clay figures sculpted in code with ', { link: 'claygen', url: 'https://github.com/zeveck/claygen' }], 24, UI.soft],
     [['After Winnie-the-Pooh by A. A. Milne (1926)'], 24, UI.ink],
     [['and The House at Pooh Corner (1928),'], 24, UI.ink],
     [['with drawings by E. H. Shepard'], 24, UI.ink],
@@ -613,7 +612,7 @@ export function credits(onBack) {
   LINES.forEach(([segs, size]) => segs.forEach((g) => { if (typeof g === 'object') links.push({ label: g.link, link: true, size, x: -999, y: -999, w: 1, h: size + 8, act: open(g.url) }); }));
   const S = {
     name: 'credits', focus: links.length,
-    buttons: [...links, { label: 'Back', x: VW / 2 - 90, y: VH - 74, w: 180, h: 50, act: () => onBack() }],
+    buttons: [...links, { label: 'Back', x: VW / 2 - 90, y: VH - 116, w: 180, h: 50, act: () => onBack() }],
     update(dt) { if (input.pressed.back) { input.pressed.back = false; onBack(); return; } menuUpdate(S, dt); },
     draw(ctx) {
       ctx.fillStyle = 'rgba(30,22,15,0.55)'; ctx.fillRect(0, 0, VW, VH);
@@ -621,7 +620,7 @@ export function credits(onBack) {
       text(ctx, 'Credits', VW / 2, 62, { size: 40, font: 'IM Fell English' });
       let li = 0;
       LINES.forEach(([segs, size, colour], i) => {
-        const y = 120 + i * 40;
+        const y = 122 + i * 42;
         ctx.save(); ctx.font = `${size}px "Patrick Hand"`;
         const ws = segs.map((g) => ctx.measureText(typeof g === 'object' ? g.link : g).width);
         ctx.restore();

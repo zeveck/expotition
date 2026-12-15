@@ -71,9 +71,27 @@ Later changes, each made with gamegen's `--change`, fixed carefully and checked 
 
 So Pooh's walk plays again (it had been stuck in one pose), everyone stands on the ground, the trees reach theirs, the thistles grow tall, the pause menu fits, Tigger bounces higher and higher, Kanga and Roo joined the expotition, and each of the first three areas ends with a short scene for each friend.
 
+Then, of two suggestions (a new trailer, and "Roo can also squeeze through Piglet's little root-burrows"):
+
+> "Do both of those."
+
+> "You'll probably then want to redo the walkthrough, again keeping an eye out for bugs to fix and gamegen/claygen feedback."
+
+> "In credits gamegen should be a link instead of its own button. I'm not sure if we should mention Disney at all. Do we have to? Is it useful? We may want to credit the repo library claygen is based on."
+
+> "Do not mention Disney anywhere in the README."
+
+> "none of these sound great. where are they?" (of three small things left as they were: a present's lid across Eeyore's legs, Woozles walking through each other, and the snowy burrows' flat insides)
+
+> "Double check that those are useful fixes that'll reliably improve gamegen in general and file them"
+
+> "The Back button is too near the bottom of the credits dialog and looks oddly place. I guess maybe we should drop the line about claymation as long as we explain that in claygen if we're linking to claygen?"
+
+So Roo now fetches a sandwich from under Piglet's bank in every area, the trailer and walkthrough were made again from the finished game (the walkthrough runs turned up a dark block at some pits, a crowded ending, Owl seeming to stand on his present, a prompt that never showed, and more, all fixed), the end-of-area scenes stay long enough to read, the credits link gamegen and claygen inside their lines, and the gamegen and claygen feedback worth filing went to their repos as issues.
+
 gamegen designed the game, had review agents polish the design, made the art, animation, music and sound with these plugins, built it, and play-tested it:
 
-- [claygen](https://github.com/zeveck/claygen): every character, creature and prop, sculpted in clay in code and rendered as stop-motion sprites. Its sculpting is adapted from [claymation](https://github.com/fournarin/claymation) by Narinthon Yangngam (MIT License).
+- [claygen](https://github.com/zeveck/claygen): every character, creature and prop, sculpted in clay in code and rendered as stop-motion sprites.
 - [nanogen](https://github.com/zeveck/nanogen): the painted miniature sets (backdrops, tree layers, ground strips).
 - [imagegen2](https://github.com/zeveck/imagegen2): the style anchor and character concepts the clay was sculpted from, the Wood's backdrop, and the leaf pile.
 - [audiogen](https://github.com/zeveck/audiogen): the music for each area and all the sound effects.
@@ -101,5 +119,5 @@ then open http://localhost:8000.
 
 - An idea by Rich Conlan.
 - After *Winnie-the-Pooh* by A. A. Milne (1926) and *The House at Pooh Corner* (1928), with drawings by E. H. Shepard.
-- Made with [gamegen](https://github.com/zeveck/gamegen); the clay figures sculpted in code with [claygen](https://github.com/zeveck/claygen), adapted from [claymation](https://github.com/fournarin/claymation) by Narinthon Yangngam.
+- Made with [gamegen](https://github.com/zeveck/gamegen); the clay figures sculpted in code with [claygen](https://github.com/zeveck/claygen).
 - Fonts: IM Fell English and Patrick Hand, under the SIL Open Font License (bundled in `game/fonts/` with their licences).
