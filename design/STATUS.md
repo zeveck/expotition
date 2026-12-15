@@ -74,3 +74,11 @@
 
 - Done early, in parallel with the review: 10 concept pictures, the 10 clay characters (sprites in .gamegen/candidates/sprites/), and all audio (game/assets/audio/).
 - Next: prop sculpting (3 helpers), bg-1 + test frame, mocks, share design.
+
+## Round, 2026-12-15 (requests 10-13)
+- Roo through Piglet's root-burrows: one of Roo's sandwiches under each area's burrow bank, a pouch spot before it, Kanga's line, solver trips, tests. Reviewed; review fixes reviewed.
+- Credits: gamegen, claygen, claymation as links; no Disney line in the game or README.
+- Walkthrough redone from a fresh full run (12 chapters, 99 pictures), then retaken after its bug fixes: the pit dark block, the seven-present ending, Owl's present screen, the leash prompt, "six friends" in the page description. Fixes reviewed.
+- Trailer remade (56.2 s, 28.3 MB): media/trailer.mp4, page in .gamegen/trailer/. From it: end-of-area scenes now last long enough to read.
+- Committed locally; not yet published.
+
