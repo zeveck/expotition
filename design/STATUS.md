@@ -62,6 +62,7 @@
 - [x] Checks: verify.mjs (only the known area 4 Eeyore plain bumps), kanga-test all pass, full run of all seven to the ending in the browser clean, phone touch check, offline and update on a stamped copy.
 - [x] Re-made: art sheet, walkthrough (12 chapters), README, social card, GitHub preview (media/github-social.jpg, to upload by the person).
 - Costs this round: concepts $0.15, sounds $0.24 = $0.39 (total $13.36 of $25). Clay models free.
+- [x] Published 2026-12-15 (--no-confirm): pushed to zeveck/expotition, deploy green, issue #1 closed by the fix. Live game checked on desktop and phone (no missing files, no errors). Plans page updated (design page chapter, plan copies, card text), art sheet and walkthrough re-published there, gallery card text updated; all pages' pictures load.
 - Not re-made: the trailer (it shows the old frozen-pose Pooh walk); `/gamegen --trailer` makes a new one.
 - Tool feedback kept in .gamegen/tool-feedback.md (12 gamegen items, 2 claygen).
 
