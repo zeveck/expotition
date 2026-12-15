@@ -47,7 +47,7 @@ A run with one friend is four short areas, a few minutes in all. Your best for e
 
 An Expotition to the North Pole was made by [Claude Code](https://claude.com/claude-code) with [gamegen](https://github.com/zeveck/gamegen), from this request:
 
-> A gentle 2D side-scrolling platformer in a stop-motion claymation style. You pick one of five friends from the public domain Winnie the Pooh books, which includes the 1926 book (Pooh, Piglet, Eeyore, Owl or Rabbit) and The House at Pooh Corner, which allows Tigger. You make your way through the Forest to the North Pole where you get a present for Christopher Robin. Once you play through as everybody there's an ending where they open presents together with Christopher Robin. Perhaps on the title/selection screen the character is holding a present once you've got it for them so you know who you've gotten it with. Each friend plays a little differently, in a way that suits them, and gathers things they'd love, like Pooh and his honey pots. Bees, other suitable enemies/obstacles, a Woozle and a Heffalump get in the way, but nobody ever gets hurt: a bump just makes you flinch. The book never describes the Woozle or the Heffalump, so make them our own. Lean into classic Milne and stay strictly in the public domain: the 1926 book and E. H. Shepard's 1926 drawings only, nothing from Disney. Each play through is a few minutes long, and worth playing as all the characters without being too hard. --budget 25 --share-design --art-sheet --walkthrough --trailer --gamepad --feedback --publish --no-confirm
+> A gentle 2D side-scrolling platformer in a stop-motion claymation style. You pick one of five friends from the public domain Winnie the Pooh books, which includes the 1926 book (Pooh, Piglet, Eeyore, Owl or Rabbit) and The House at Pooh Corner, which allows Tigger. You make your way through the Forest to the North Pole where you get a present for Christopher Robin. Once you play through as everybody there's an ending where they open presents together with Christopher Robin. Perhaps on the title/selection screen the character is holding a present once you've got it for them so you know who you've gotten it with. Each friend plays a little differently, in a way that suits them, and gathers things they'd love, like Pooh and his honey pots. Bees, other suitable enemies/obstacles, a Woozle and a Heffalump get in the way, but nobody ever gets hurt: a bump just makes you flinch. The book never describes the Woozle or the Heffalump, so make them our own. Lean into classic Milne and stay strictly in the public domain: the 1926 book and E. H. Shepard's 1926 drawings only… Each play through is a few minutes long, and worth playing as all the characters without being too hard. --budget 25 --share-design --art-sheet --walkthrough --trailer --gamepad --feedback --publish --no-confirm
 
 Then, about the second area's name: "Six Pine Trees isn't a very good name", "Also not a great name" (of "The Heffalump Trap"), and "Where the Heffalump Sleep sounds good maybe, unless that works better as a surprise, then could use what you had." It became **The Frosty Pines**, keeping the Heffalump a surprise.
 
@@ -73,7 +73,7 @@ So Pooh's walk plays again (it had been stuck in one pose), everyone stands on t
 
 gamegen designed the game, had review agents polish the design, made the art, animation, music and sound with these plugins, built it, and play-tested it:
 
-- [claygen](https://github.com/zeveck/claygen): every character, creature and prop, sculpted in clay in code and rendered as stop-motion sprites.
+- [claygen](https://github.com/zeveck/claygen): every character, creature and prop, sculpted in clay in code and rendered as stop-motion sprites. Its sculpting is adapted from [claymation](https://github.com/fournarin/claymation) by Narinthon Yangngam (MIT License).
 - [nanogen](https://github.com/zeveck/nanogen): the painted miniature sets (backdrops, tree layers, ground strips).
 - [imagegen2](https://github.com/zeveck/imagegen2): the style anchor and character concepts the clay was sculpted from, the Wood's backdrop, and the leaf pile.
 - [audiogen](https://github.com/zeveck/audiogen): the music for each area and all the sound effects.
@@ -100,5 +100,6 @@ then open http://localhost:8000.
 ## Credits
 
 - An idea by Rich Conlan.
-- After *Winnie-the-Pooh* by A. A. Milne (1926) and *The House at Pooh Corner* (1928), with drawings by E. H. Shepard. Not connected with Disney.
+- After *Winnie-the-Pooh* by A. A. Milne (1926) and *The House at Pooh Corner* (1928), with drawings by E. H. Shepard.
+- Made with [gamegen](https://github.com/zeveck/gamegen); the clay figures sculpted in code with [claygen](https://github.com/zeveck/claygen), adapted from [claymation](https://github.com/fournarin/claymation) by Narinthon Yangngam.
 - Fonts: IM Fell English and Patrick Hand, under the SIL Open Font License (bundled in `game/fonts/` with their licences).
