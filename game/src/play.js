@@ -136,9 +136,10 @@ export function makePlay(friendId, areaIndex, opts = {}) {
       S.gustHold = (S.gustHold || 0) + dt;
       if (S.gustHold > 1.2 && !f.bubble && S.windyT === 0) { f.bubble = { text: 'Too windy up here! Better go down.', t: 3 }; S.windyT = 10; }
     } else S.gustHold = Math.max(0, (S.gustHold || 0) - dt * 0.5); // pushed back and forth at the edge still counts
+    if (!f.inThistle) S.thistleAcc = 30;
     if (f.inThistle && f.grounded && Math.abs(f.x - oldX) > 0.3) {
       S.thistleAcc = (S.thistleAcc || 0) + Math.abs(f.x - oldX);
-      if (S.thistleAcc > 46) { S.thistleAcc = 0; sfx('thistle-rustle', { vol: 0.35, rate: 0.9 + Math.random() * 0.2 }); }
+      if (S.thistleAcc > 60) { S.thistleAcc = 0; sfx('thistle-rustle', { vol: 0.35, rate: 0.9 + Math.random() * 0.2 }); }
     }
     if (S.streakT > 0) { S.streakT -= dt; if (S.streakT <= 0) S.streak = 0; }
     // Breath in the cold, and footprints in the snow.
@@ -412,7 +413,7 @@ function drawWorld(ctx, S) {
     ctx.globalAlpha = 0.92;
     // Some mid layers are trees with no ground under them (their back row ends 15% up from the bottom):
     // give those a far ground of their own, the area's ground art in small, so no trunk stands on air.
-    if (midNeedsGround(mid)) drawFarGround(ctx, S, x0 * 0.6, base - h + h * 0.85);
+    if (midNeedsGround(mid)) drawFarGround(ctx, S, -cam.x * 0.5, base - h + h * 0.85);
     for (let x = x0; x < VW; x += w - 1) ctx.drawImage(mid, x, base - h, w, h);
     ctx.globalAlpha = 1;
     ctx.fillStyle = L.haze2 || 'rgba(245,236,216,0.10)'; ctx.fillRect(0, 0, VW, VH);
@@ -530,15 +531,19 @@ function midNeedsGround(mid) {
 }
 // The far ground: the area's ground strip, small and hazed, its far edge on the given line.
 function drawFarGround(ctx, S, x0, line) {
+  // Scrolls with the trees above it (x0 is the mid layer's own unwrapped offset), so trunks stay put on it.
   const im = img(`bg/${S.area.look.ground}.png`);
   if (!im) return;
   const k = 0.3, tw = im.width * k, th = im.height * k;
   const y0 = line - 56 * k;
-  ctx.fillStyle = groundFill(im, S.area.look.ground); ctx.fillRect(0, y0 + th - 2, VW, VH);
+  // Earth under the strip starts behind it, so no seam shows where the strip ends.
+  ctx.fillStyle = groundFill(im, S.area.look.ground); ctx.fillRect(0, y0 + th * 0.6, VW, VH);
   let x = x0 % tw; if (x > 0) x -= tw;
   for (; x < VW; x += tw - 0.5) ctx.drawImage(im, x, y0, tw, th);
-  ctx.fillStyle = S.area.look.haze || 'rgba(245,236,216,0.18)'; ctx.fillRect(0, y0, VW, VH - y0);
-  ctx.fillStyle = 'rgba(245,240,232,0.22)'; ctx.fillRect(0, y0, VW, VH - y0);
+  // Haze that fades in from the far edge, so it never draws a straight line across the backdrop.
+  const g = ctx.createLinearGradient(0, y0, 0, y0 + th * 0.7);
+  g.addColorStop(0, 'rgba(245,238,226,0)'); g.addColorStop(1, 'rgba(245,238,226,0.36)');
+  ctx.fillStyle = g; ctx.fillRect(0, y0, VW, VH - y0);
 }
 const GROUND_LINE_ROW = 82; // in the ground strip art's own pixels
 function drawGround(ctx, S, s) {
@@ -675,11 +680,11 @@ function drawDrift(ctx, S, d) {
 }
 function drawThistles(ctx, S, t, front = false) {
   if (prop('thistle-patch')) {
-    // A back row behind the friend and a front row over their legs, so anyone but Eeyore is seen
-    // wading through, not walking past. Each row's clay base is hidden in the ground.
+    // A back row behind the friend and a front row over their legs, so friends are seen wading through,
+    // not walking past (Eeyore too, though he isn't slowed). Each row's clay base is hidden in the ground.
     const sh = prop('thistle-patch'), gy = S.W.groundTopAt((t[0] + t[1]) / 2, 0);
-    ctx.save(); ctx.beginPath(); ctx.rect(t[0] - 60, gy - 200, t[1] - t[0] + 120, front ? 210 : 208); ctx.clip();
-    if (front) for (let x = t[0] + 85; x < t[1] - 20; x += 90) drawSprite(ctx, sh, 'still', 0, x, gy + 22, { scale: 0.85 * sh.meta.height * PPM / sh.meta.heightPx });
+    ctx.save(); ctx.beginPath(); ctx.rect(t[0] - 60, gy - 200, t[1] - t[0] + 120, 202); ctx.clip();
+    if (front) for (let x = t[0] + 85; x < t[1] - 20; x += 90) drawSprite(ctx, sh, 'still', 0, x, gy + 12, {});
     else for (let x = t[0] + 40; x < t[1]; x += 90) drawSprite(ctx, sh, 'still', 0, x, gy + 12, {});
     ctx.restore();
     return;

@@ -55,9 +55,9 @@ export default {
  },
  "3:piglet:all": {
   "macro": 6,
-  "path": "R R RT R R R R R R R R R R R R R R R R R R R R R R R R R R R RJ R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R RT R R R R R RT R R RJ R L R L RT R R R R R R R L L R R R R R R R R R R R R R R L RJ R R R R R R R R R R RT RJ R R R R R R R R R R R R R R R R R R R R R R RJ R R R R NJ R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R RJ R R R RJ R R R R R RT R R R L R R R L L N R R R R R R R R R R R R R R R R R",
+  "path": "R R RT R R R R R R R R R R R R R R R R R R R R R R R R R R R RJ R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R RT R R R R R RT R R RJ R L R L RT R R R R R R R L L R R R R R R R R R R R R R R R R R R R R R R R R R RT RJ R R R R R R R R R R R R R R R R R R R R R R RJ R R R R LJ R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R RJ R R R RJ R R R R R RT R R R L R R R L L N R R R R R R R R R R R R R R R R R",
   "got": 5,
-  "secs": 25.7,
+  "secs": 25.6,
   "bumps": 0,
   "falls": 0,
   "failed": null
