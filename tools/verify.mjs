@@ -3,8 +3,8 @@
 import { startArea, step, finished } from '../game/src/sim.js';
 import { ORDER } from '../game/src/friends.js';
 import SOL from '../game/src/data/solutions.js';
-const RP = { R: { right: 1 }, RJ: { right: 1, jump: 1, press: 1 }, RT: { right: 1, jump: 1, press: 1, tap: 1 }, RH: { right: 1, jump: 1 },
-  L: { left: 1 }, LJ: { left: 1, jump: 1, press: 1 }, LH: { left: 1, jump: 1 }, N: {}, NJ: { jump: 1, press: 1 }, NH: { jump: 1 } };
+import { inputFor } from '../game/src/macros.js';
+import { activeBody } from '../game/src/kanga.js';
 const [onlyArea, onlyFriend] = process.argv.slice(2);
 let bad = 0;
 for (let id = 1; id <= 4; id++) {
@@ -16,11 +16,11 @@ for (let id = 1; id <= 4; id++) {
       const sol = SOL[`${id}:${fr}:${kind}`]; if (!sol) { console.log(`area ${id} ${fr} ${kind}: MISSING`); bad++; continue; }
       const { W, f } = startArea(area, fr); let bumps = 0, falls = 0, done = false, at = [];
       for (const s of sol.path.split(' ').filter(Boolean)) {
-        const a = RP[s] || {};
         for (let k = 0; k < (sol.macro || 6); k++) {
-          step(W, f, { left: !!a.left, right: !!a.right, jump: !!a.jump && !(a.tap && k > 0), jumpPressed: !!a.press && k === 0 });
-          for (const e of W.events) if (e.type === 'bump') { bumps++; at.push(Math.round(f.x)); }
-          if (f.fallState && !f._fc) { falls++; f._fc = 1; } else if (!f.fallState) f._fc = 0;
+          step(W, f, inputFor(s, k));
+          const A = activeBody(f);
+          for (const e of W.events) if (e.type === 'bump') { bumps++; at.push(Math.round(A.x)); }
+          if (A.fallState && !A._fc) { falls++; A._fc = 1; } else if (!A.fallState) A._fc = 0;
           if (finished(W, f)) { done = true; break; }
         }
         if (done) break;

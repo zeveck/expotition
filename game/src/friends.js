@@ -41,6 +41,12 @@ export const FRIENDS = {
     knack: 'Dives through snowdrifts', line: 'Well, really!', pip: 'clarinet', rate: 1.15,
     colour: '#D07A3A', jumpSfx: 'jump-medium',
   },
+  kanga: {
+    name: 'Kanga and Roo', plural: true, speed: 220, airSpeed: 270, jump: 150, w: 48, h: 110, air: 1600,
+    item: 'sandwich', items: 'sandwiches', itemOne: 'sandwich',
+    knack: 'Roo hops out to fit in small places', line: 'Gracious!', pip: 'bassoon', rate: 0.9,
+    colour: '#46608A', jumpSfx: 'jump-heavy',
+  },
   tigger: {
     name: 'Tigger', speed: 250, jump: 210, w: 44, h: 105, air: 1600,
     item: 'malt', items: 'jars of Extract of Malt', itemOne: 'jar of Extract of Malt',
@@ -48,7 +54,13 @@ export const FRIENDS = {
     colour: '#7A5A8E', jumpSfx: 'jump-medium',
   },
 };
-export const ORDER = ['pooh', 'piglet', 'eeyore', 'owl', 'rabbit', 'tigger'];
+// Roo, out of Kanga's pouch: a body of his own, never chosen on his own (not in ORDER).
+FRIENDS.roo = {
+  name: 'Roo', speed: 240, jump: 100, w: 30, h: 50, air: 1800,
+  item: 'sandwich', items: 'sandwiches', itemOne: 'sandwich',
+  line: 'Oo!', pip: 'recorder', rate: 1.4, colour: '#46608A', jumpSfx: 'jump-light',
+};
+export const ORDER = ['pooh', 'piglet', 'eeyore', 'owl', 'rabbit', 'kanga', 'tigger'];
 
 // A friend in play. x is the middle of the hitbox, y the feet.
 export function makeFriend(id, x, y) {

@@ -10,7 +10,7 @@ export function makeWorld(area, friendId, opts = {}) {
     area, friendId, t: 0,
     solids: [], plats: [], drifts: [], water: area.water || [], gusts: [],
     ice: area.ice || [], thistle: area.thistle || [],
-    items: (area.items[friendId] || []).map((p, i) => ({ x: p[0], y: p[1], i, got: false, route: !!p[2] })),
+    items: (area.items[friendId] || []).map((p, i) => ({ x: p[0], y: p[1], i, got: false, route: !!p[2], roo: !!p[3] })),
     respawns: (area.respawn || []).slice().sort((a, b) => a.x - b.x),
     creatures: [], events: [], killY: area.killY ?? 700,
     end: area.end, pole: area.pole, length: area.length,
@@ -18,6 +18,22 @@ export function makeWorld(area, friendId, opts = {}) {
   };
   for (const g of area.ground) W.solids.push({ x: g[0], y: g[2], w: g[1] - g[0], h: 3000, ground: true, kind: g[3] || 'ground' });
   for (const s of area.solids || []) W.solids.push({ ...s });
+  // Kanga and Roo's run only: Roo's nooks, hollow logs 200 long and 90 tall with a 60 px space inside,
+  // open at one end (open: 1 opens to the right). Kanga (110 tall) can't get in; Roo (50) can.
+  W.nooks = [];
+  if (friendId === 'kanga' && area.kanga) {
+    for (const [x1, x2, open] of area.kanga.nooks) {
+      const gy = topAt(W, (x1 + x2) / 2, 0);
+      const roof = { x: x1, y: gy - 90, w: x2 - x1, h: 30, kind: 'nook', open, gy };
+      const wall = { x: open > 0 ? x1 : x2 - 20, y: gy - 60, w: 20, h: 60, kind: 'nook-wall' };
+      W.solids.push(roof, wall); W.nooks.push(roof);
+    }
+    W.basket = { x: area.kanga.basket, y: topAt(W, area.kanga.basket, 0) };
+    // No respawn inside a hollow log: markers under a nook give way to the basket (wide, still ground).
+    W.respawns = W.respawns.filter((m) => !W.nooks.some((n) => m.x > n.x - 30 && m.x < n.x + n.w + 30));
+    W.respawns.push({ x: W.basket.x, y: W.basket.y });
+    W.respawns.sort((p, q) => p.x - q.x);
+  }
   for (const p of area.plats || []) {
     const q = { ...p, baseY: p.y };
     if (q.kind === 'stone') q.stone = true;

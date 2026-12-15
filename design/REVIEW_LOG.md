@@ -80,3 +80,16 @@ Checks run: claygen.cjs `cmdSprites` (l.480-508): the sprite JSON has `frame, an
 ## Round 2 (2026-12-14)
 
 Reviewers: Player, Builder, Art and sound director. 30 findings (no must-fix; 28 should-fix, 2 nice). All were fixed by the refiner; full table in `.gamegen/review/round2-outcomes.md`. The main changes: Eeyore plants with a second press in the air ("plonk") and his plodding lines are steady gusts; Tigger has one 0.12 s window and never bounces on stones or banks; a 24 px landing assist, 150 px stones with 75 px gaps, and stone runs of at most 3; creatures are overlap-only with clamped knockback and capped patrols; a hitbox table with derived limits; ice and thistle numbers; the sleeping Heffalump is a height field (2 s breath, as rendered) in a pit with 45 px gaps; a last-footing camera at 70% (desktop) or 58% (touch); `tools/sprite-meta.py` writes `game/src/data/sprite-meta.js` for game and solver; 8-frame runs stepped by distance; areas of 6,500 to 7,000 px (3 to 4 minutes a run, 20 to 25 for all six); "Go to <area>", "Look again" and "Not a single bump!"; Patrick Hand at 24 px or more; distinct present colours; snowy prop variants and per-strip end caps; three-quarter presentation sprites; ending staging (kneeling open, `robin-hold`, chest-point muffler, hovering Owl); prop on-screen sizes; valid imagegen2 sizes; wider backdrops with parallax; loop-ready music. The Pooh and Tigger concepts weren't remade: the text and the sculptors' notes govern.
+
+## Change review, 2026-12-15: Kanga and Roo, and the end-of-area scenes (one round)
+
+Reviewers: player, builder, art and sound director (independent), then a refiner. Findings merged in .gamegen/progress/change2-findings.md (24, of which 6 must-fix). All settled in the design's last section:
+- Two bodies: Roo is a sub-body and the active body while out; Kanga only waits on still, wide ground (respawn-marker rules plus 300 px from creatures); finishing needs Roo home; Roo's falls pop him home.
+- Leash 450 px with a two-mode camera so both stay on screen; one basket (waiting spot) per area with two hollow-log nooks 60 px high for all three of Roo's sandwiches (none in Piglet's burrow).
+- A separate `pouch` action (↓/S, pad button 2 only, a touch button up-left of Jump); `{R}` glyph.
+- Shared macro table, solver plan through the basket, state fields and tests.
+- Seven-friend layouts with numbers; plural text; save version 2 with migration, `endingSeenCount`, `scenesSeen`.
+- Assets: split Kanga/Roo bodies (empty-pouched waiting Kanga), heights, present colourway ink blue, mittens gift, sandwich, nook and basket (plain and snowy), two sounds; seven three-quarter scene models with the props sculpted in.
+- Scenes: their own state, a fresh press after 0.5 s skips, held input ignored, touch buttons hidden, 21 lines that don't assume items.
+Two reviewer claims corrected by the refiner: Rabbit's clay is #9C8872; the tally already ignores input for 0.6 s.
+Converged: no must-fix or should-fix left.

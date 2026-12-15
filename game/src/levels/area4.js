@@ -18,6 +18,7 @@ export default {
   id: 4, name: 'The Stream', length: 7000, killY: 420,
   look: { bg: 'bg-4', mid: 'mid-4', ground: 'ground-4', grade: 'gold', snow: 0.6, music: 'stream', amb: 'amb-stream', land: 'snow' },
   sub: 'reaches the North Pole',
+  subPlural: 'reach the North Pole',
   start: { x: 400 },
   end: { x: 6860 },
   pole: { x: 6950 },
@@ -91,7 +92,10 @@ export default {
     eeyore: [[4800, -260, 1], [4880, -260, 1], [4950, -260, 1], [3000, -40], [6530, -40]],
     owl: [[3260, -240, 1], [3540, -345, 1], [3780, -405, 1], [1000, -40], [4626, -120]],
     rabbit: [[2080, 40, 1], [2150, 40, 1], [2230, -340, 1], [1450, -40], [3850, -40]],
+    kanga: [[4750, -25, 1, 1], [4830, -25, 1, 1], [5150, -25, 1, 1], [750, -195], [4626, -175]],
     tigger: [[2700, -430, 1], [2850, -445, 1], [3070, -550, 1], [3720, -40], [4500, -40]],
   },
+  // Kanga and Roo's run only: her basket (where she waits) and Roo's two hollow-log nooks.
+  kanga: { basket: 4950, nooks: [[4700, 4900, 1], [5000, 5200, -1]] },
   scenery: [],
 };

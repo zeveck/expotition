@@ -6,6 +6,15 @@
 
 - "Six Pine Trees isn't a very good name" / "Also not a great name" (of "The Heffalump Trap") / "Where the Heffalump Sleep sounds good maybe, unless that works better as a surprise, then could use what you had." → area 2 is now The Frosty Pines.
 
+2. (change) "Why does pooh just slide thorugh  thistles? There are some background trees in The Frosty Pines just floating in the air. When standing still Pooh is sometimes floating slightly above the ground."
+3. (change) "It feels weird to leave out Kanga and Roo if they were in the covered books. There could play as one friend and there could be a key to hop Roo out of Kanga's pouch to get into small places or something. I like the idea overall. Consider how complicated and report. I def like the short end-of-area scene for each friend you proposed."
+4. (change) #1: Floating pooh (https://github.com/zeveck/expotition/issues/1), with: "I put a screenshot of the floating Pooh in Issue #1. You can close that if you fix it. For each change, make sure to fix it carefully and have the fix reviewed. When done, go ahead and --publish --no-confirm."
+5. (change) "Let's go ahead and say you should include Kanga and Roo and include that in what you Publish."
+6. (note) "As we go keep track of feedback that's worth filing to generally improve gamegen/claygen."
+7. (change) "Taller thistles seems a good idea anyways. Visually they were very flat."
+8. (change) "The Pause menu is getting slightly cut off when I view it in a browser."
+9. (change) "Tigger should probably go higher each successful \"bounce\"?"
+
 ## Settings
 
 - Platform: both (desktop and phone)

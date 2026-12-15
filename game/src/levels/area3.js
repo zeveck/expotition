@@ -8,6 +8,7 @@ export default {
   id: 3, name: 'The Larch Spinney', length: 7000, killY: 420,
   look: { bg: 'bg-3', mid: 'mid-3', ground: 'ground-3', grade: 'grey', snow: 1, music: 'spinney', amb: 'amb-snow', land: 'snow' },
   sub: 'meets some Woozles',
+  subPlural: 'meet some Woozles',
   start: { x: 380 },
   end: { x: 6800 },
   ground: [
@@ -94,8 +95,11 @@ export default {
     eeyore: [[5330, -250, 1], [5450, -250, 1], [5560, -250, 1], [760, -40], [4680, -40]],
     owl: [[6278, -395, 1], [6488, -465, 1], [6698, -415, 1], [1780, -40], [4180, -40]],
     rabbit: [[4620, 40, 1], [4780, 40, 1], [4960, -320, 1], [3250, -90], [6370, -110]],
+    kanga: [[1850, -25, 1, 1], [1930, -25, 1, 1], [2250, -25, 1, 1], [1420, -210], [5146, -175]],
     tigger: [[3538, -470, 1], [3640, -540, 1], [3728, -480, 1], [520, -100], [5650, -40]],
   },
+  // Kanga and Roo's run only: her basket (where she waits) and Roo's two hollow-log nooks.
+  kanga: { basket: 2050, nooks: [[1800, 2000, 1], [2100, 2300, -1]] },
   scenery: [
     { kind: 'signpost', x: 6800, y: 0 },
   ],

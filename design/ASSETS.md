@@ -30,3 +30,11 @@ Scenery: 16 claygen props (logs, stump, branches, snowy variants, stone, drift, 
 
 Running total: $12.97
 - leaf-pile (area 1 drift, Rabbit's dive): imagegen2 gpt-image-2.6-flare high, transparent, with the clay drift as reference → game/assets/props/leaf-pile-still.png. ~$0.19. (OpenAI credits re-added by the person.)
+
+## Change 2026-12-15: Kanga and Roo
+
+| Asset | File | Tool | Notes | Takes | Cost |
+|---|---|---|---|---|---|
+| C-kanga-roo | .gamegen/candidates/concepts/kanga-roo-v2.png | imagegen2 | bare rosy-fawn toy kangaroo, cream front, long tail, Roo peeping from the pouch (v1 too orange and grinning) | 2 | $0.10 |
+| pickup-sandwich | game/assets/audio/sfx/pickup-sandwich.mp3 | audiogen | paper crinkle and a soft chime; trimmed, peak -3 dBFS | 1 | $0.12 |
+| roo-squeak | game/assets/audio/sfx/roo-squeak.mp3 | audiogen | a small happy squeak (played higher hopping out, lower hopping home) | 1 | $0.12 |

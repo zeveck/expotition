@@ -106,5 +106,23 @@ export default {
   "bumps": 0,
   "falls": 0,
   "failed": null
+ },
+ "3:kanga:all": {
+  "macro": 6,
+  "path": "R RT R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R RJ R R R R RJ R R R R R RT R R L R N L L R R R R R R R R R RJ R R R R R R R R R R R R R R R L R R R P N N N N R R R R R N L L L L L L L L L L L L L L L R P N N N N N N RJ RJ R R R RT R R R R RT R R R R LJ RT R R R R R R R R R R R R R R R R R R R R R R L N R R RT R R R R R R RT R R RT R R R L RT R R R R R R R R R R R R L L R R R R R R R R R R R R R R R R R R R R R R R R R R R R R RT R R R R R R R R R R R R R R R R R R RT R R R L RT R R R R R RJ R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R RJ R R R R R RT R R RT R R R R R RT R R R R R L L R R R R R R R R R R R R R R R R R R",
+  "got": 5,
+  "secs": 32.3,
+  "bumps": 0,
+  "falls": 0,
+  "failed": null
+ },
+ "3:kanga:plain": {
+  "macro": 6,
+  "path": "R RT R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R RJ R R R R R R R R R R R R R R R R R R R R R R R RJ R R R R R R R R R R R R R R L N R LJ R R R R R RT R R R R R RJ R R R R R R R R R R R R R R R R R R R R R R R R R R L L R R RT R R R R R R RJ R R R R R RT R R R R R RT R R R R N R R L R R R R R R R R R R R R R R R R R R R R R R R R R R R R RT R R R R R R R R R R R R R R R R R R R R RT R R R R R R R RJ R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R RT R R R RT R R R RT R R R R R R R RT R R R R L L L R R R R R R R R R R R R R R R R R R R R R",
+  "got": 1,
+  "secs": 28.3,
+  "bumps": 0,
+  "falls": 0,
+  "failed": null
  }
 };

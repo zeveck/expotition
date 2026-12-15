@@ -17,6 +17,7 @@ export default {
   id: 2, name: 'The Frosty Pines', length: 6950, killY: 420,
   look: { bg: 'bg-2', mid: 'mid-2', ground: 'ground-2', grade: 'frost', snow: 0, music: 'pines', amb: 'amb-snow', land: 'snow', pitWall: true },
   sub: 'goes very quietly',
+  subPlural: 'go very quietly',
   start: { x: 380 },
   end: { x: 6780 },
   ground: [
@@ -84,8 +85,11 @@ export default {
     eeyore: [[4530, -265, 1], [4600, -265, 1], [4665, -265, 1], [2634, -40], [6000, -40]],
     owl: [[6228, -300, 1], [6428, -400, 1], [6628, -340, 1], [1000, -40], [4000, -40]],
     rabbit: [[760, 40, 1], [1040, 40, 1], [820, -310, 1], [3000, -40], [5700, -40]],
+    kanga: [[1740, -25, 1, 1], [1820, -25, 1, 1], [2140, -25, 1, 1], [1480, -195], [4376, -175]],
     tigger: [[1398, -500, 1], [1578, -580, 1], [1778, -510, 1], [4376, -120], [5900, -40]],
   },
+  // Kanga and Roo's run only: her basket (where she waits) and Roo's two hollow-log nooks.
+  kanga: { basket: 1940, nooks: [[1690, 1890, 1], [1990, 2190, -1]] },
   scenery: [
     { kind: 'honey-tree', x: 5860, y: 0, back: true },
     { kind: 'signpost', x: 6780, y: 0 },
