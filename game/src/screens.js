@@ -481,8 +481,10 @@ export function presentFound(id, gotHere) {
     draw(ctx) {
       cover(ctx, img('bg/bg-4.jpg') || img('bg/title-bg.jpg'));
       ctx.fillStyle = 'rgba(255,240,210,0.18)'; ctx.fillRect(0, 0, VW, VH);
-      shadowAt(ctx, 300, 470, 60);
-      drawPuppet(ctx, id, 300, 470, S.t, { hold: true, scale: 1.3, clip: S.t < 1.2 ? 'idle' : 'idle' });
+      shadowAt(ctx, 300, 470, id === 'owl' ? 44 : 60);
+      // Owl carries his present in his talons: on the ground he looked to be standing on it, so he hovers, bobbing.
+      const lift = id === 'owl' ? 34 + Math.sin(S.t * 2.2) * 5 : 0;
+      drawPuppet(ctx, id, 300, 470 - lift, S.t, { hold: true, scale: 1.3, clip: 'idle' });
       // Sparkles.
       for (let i = 0; i < 14; i++) { const a = i * 2.4 + S.t * 0.6, r = 90 + (i * 23) % 70; ctx.globalAlpha = 0.5 + 0.5 * Math.sin(S.t * 3 + i); ctx.fillStyle = UI.gold; drawStar(ctx, 300 + Math.cos(a) * r, 330 + Math.sin(a) * r * 0.7, 6); }
       ctx.globalAlpha = 1;

@@ -526,7 +526,8 @@ function drawWorld(ctx, S) {
       continue;
     }
     if (S.W.water.some((w) => w[0] < x2 && w[1] > x1)) continue;
-    const top = Math.min(a.y, b.y) + 20;
+    // From the lower side's top: above that the pit is open air (from the higher side it drew a dark block over the lower ground).
+    const top = Math.max(a.y, b.y) + 20;
     const g = ctx.createLinearGradient(0, top, 0, top + 260);
     g.addColorStop(0, '#3b281b'); g.addColorStop(1, '#1d130c');
     ctx.fillStyle = g; ctx.fillRect(x1 - 6, top, x2 - x1 + 12, 900);
@@ -1024,8 +1025,9 @@ function drawHUD(ctx, S) {
   ctx.restore();
   // Teaching hint.
   const teach = S.area.teach?.[S.friendId];
-  if (teach && S.teachT > 0 && !S.paused && !game.overlay && !(S.cardT > 0)) screens.drawHint(ctx, teach.text, S.teachT);
-  else if (S.leashPrompt > 0 && !S.paused && !game.overlay) screens.drawHint(ctx, 'Press {R} to call Roo home', Math.min(1, S.leashPrompt * 2));
+  // Roo at the leash comes first (the one-time prompt was used up unseen under the area 1 teaching hint).
+  if (S.leashPrompt > 0 && !S.paused && !game.overlay) screens.drawHint(ctx, 'Press {R} to call Roo home', Math.min(1, S.leashPrompt * 2));
+  else if (teach && S.teachT > 0 && !S.paused && !game.overlay && !(S.cardT > 0)) screens.drawHint(ctx, teach.text, S.teachT);
 }
 
 function drawAreaCard(ctx, S) {

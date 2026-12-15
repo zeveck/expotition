@@ -22,7 +22,7 @@ const LINES = {
 
 // Where each friend stands: six in a row, or seven staggered two deep (odd places a step behind).
 function rowPos(k, n) {
-  if (n >= 7) return { x: 56 + k * 100, y: k % 2 ? 482 : 505, sc: k % 2 ? 0.92 : 1 };
+  if (n >= 7) return { x: 40 + k * 104, y: k % 2 ? 482 : 505, sc: k % 2 ? 0.9 : 0.96 };
   return { x: 70 + k * 116, y: 500 - (k % 2) * 10, sc: 1 };
 }
 
@@ -92,16 +92,16 @@ export function endingScreen() {
         ctx.fillStyle = 'rgba(20,20,40,0.25)'; ctx.beginPath(); ctx.ellipse(x, y, 34, 8, 0, 0, Math.PI * 2); ctx.fill();
         if (sh) drawSprite(ctx, sh, clip, frameAt(sh, clip, clip === 'idle' ? S.t + k : S.lineT), x, y, { scale: (sh.meta.height * PPM / sh.meta.heightPx) * sc });
         const pr = sprite('present-' + id, 'props');
-        const ox = x + (cast.length >= 7 ? 36 : 40), oy = y + 16;
+        const ox = x + (cast.length >= 7 ? 52 : 40), oy = y + (cast.length >= 7 ? 22 : 16);
         if (pr && !holding) {
           const clip = Object.keys(pr.clips)[0];
           const f = opened[id] != null ? Math.min(pr.clips[clip].frames - 1, Math.floor((S.t - opened[id]) * 12)) : 0;
-          drawSprite(ctx, pr, clip, f, ox, oy, { scale: 0.52 });
+          drawSprite(ctx, pr, clip, f, ox, oy, { scale: cast.length >= 7 ? 0.44 : 0.52 });
         }
         if (opened[id] != null) {
           const gs = sprite(GIFT[id], 'props/gift') || sprite(GIFT[id], 'props');
           const rise = Math.min(1, (S.t - opened[id]) / 0.8);
-          if (gs) drawSprite(ctx, gs, 'still', 0, ox, oy - 30 - rise * 26, { scale: (gs.meta.height * PPM / gs.meta.heightPx) * (totalBest(game.save.friends[id]) >= 20 ? 1.5 : 1.2) * (cast.length >= 7 ? 0.85 : 1) });
+          if (gs) drawSprite(ctx, gs, 'still', 0, ox, oy - (cast.length >= 7 ? 26 + rise * 20 : 30 + rise * 26), { scale: (gs.meta.height * PPM / gs.meta.heightPx) * (totalBest(game.save.friends[id]) >= 20 ? 1.5 : 1.2) * (cast.length >= 7 ? 0.68 : 1) });
         }
       });
       // Christopher Robin's own parcel at his feet: shut while he brings it, opening for the muffler.
@@ -110,7 +110,7 @@ export function endingScreen() {
       if (bp && pi >= 0 && S.i >= pi) {
         const n = bp.clips.open.frames;
         const f = S.i > pi ? Math.min(n - 1, Math.floor((S.i === pi + 1 ? S.lineT : 9) * 12)) : 0;
-        drawSprite(ctx, bp, 'open', f, 766, 504, { scale: (bp.meta.height * PPM / bp.meta.heightPx) * 0.62 });
+        drawSprite(ctx, bp, 'open', f, cast.length >= 7 ? 792 : 766, 504, { scale: (bp.meta.height * PPM / bp.meta.heightPx) * 0.62 });
       }
       if (S.i >= steps.length - 2) drawMuffler(ctx);
       // Snow.
