@@ -115,7 +115,8 @@ function choose(m, b) { sfx('menu-choose'); input.pressed.ok = false; b.act?.();
 async function boot() {
   game.canvas = document.getElementById('game');
   game.ctx = game.canvas.getContext('2d');
-  game.touch = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
+  // Windows is a computer, whatever its browser says about touch (a touch still brings the touch prompts, by input.last)
+  game.touch = !/Windows NT/.test(navigator.userAgent) && (matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window);
   document.body.classList.toggle('touch', game.touch);
   fit();
   addEventListener('resize', fit);
