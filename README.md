@@ -39,6 +39,7 @@ Bees, Woozles, snow clumps and a Heffalump (our own: the book never says what Wo
 - **Knack:** your friend's own move, mostly a second press in the air (see How to Play in the game). Kanga and Roo: Down or S lets Roo out and calls him home (□, X or Y on a controller; the Roo button on a phone).
 - **Pause:** Esc or P. **Mute:** M.
 - **Controller:** plug one in and press any button (PlayStation, Xbox and similar).
+- Found a bug? Pause and pick "Report a bug", press Ctrl+Shift+F, or hold Create on a controller for a second.
 - On a phone, hold it sideways and use the on-screen buttons. You can install it as an app (Settings, then Install app, or your browser's menu) to play full screen, even offline.
 
 A run with one friend is four short areas, a few minutes in all. Your best for each area, the gold ribbons (all 20 things) and the presents are saved in your browser.

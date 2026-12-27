@@ -124,7 +124,7 @@ export function makePlay(friendId, areaIndex, opts = {}) {
     S.hudButtons = [{ label: 'Pause', x: VW - 66, y: 10, w: 56, h: 56, act: () => S.pause() }];
   };
   S.skipScene = () => endScene(S);
-  S.exit = () => { stopLoops(); duckMusic(false); document.body.classList.remove('kanga-run'); };
+  S.exit = () => { window.gameReport?.resumed(); stopLoops(); duckMusic(false); document.body.classList.remove('kanga-run'); };
 
   const camFrac = () => (input.last === 'touch' || game.touch && input.last !== 'gamepad' && input.last !== 'keyboard' ? 0.58 : 0.7);
   const clampCamX = (x) => Math.max(0, Math.min((S.area?.length ?? 7000) - VW, x));

@@ -107,14 +107,28 @@ export function setupTouch(root) {
   root.addEventListener('contextmenu', (e) => e.preventDefault());
 }
 
+// The controller in use: the last one with a button down or a stick moved, not the first listed. Some
+// computers list one controller twice, and only one of the two ever changes.
+let padIndex = null;
+const lastAxes = {};
+function activePad() {
+  let pads = [];
+  try { pads = [...(navigator.getGamepads?.() || [])].filter((p) => p?.connected); } catch { /* not allowed here */ }
+  // A stick counts when it moves, not where it rests (one can rest off-center).
+  const used = pads.find((p) => p.buttons.some((b) => b.pressed)
+    || p.axes.some((a, i) => Math.abs(a - (lastAxes[p.index]?.[i] ?? a)) > 0.5));
+  for (const p of pads) if (!lastAxes[p.index] || p === used) lastAxes[p.index] = [...p.axes];
+  if (used) padIndex = used.index;
+  return pads.find((p) => p.index === padIndex) || pads[0] || null;
+}
+
 // Controllers: read every update; never keep the Gamepad object.
+let createDown = false; // Create (button 8) went down, and hasn't opened the bug report
 let padPrev = [];
 let wakeHeld = new Set(); // buttons held when the controller woke: ignored until let go
 export function pollGamepad() {
-  const pads = navigator.getGamepads ? navigator.getGamepads() : [];
-  let pad = null;
-  for (const p of pads) if (p && p.connected) { pad = p; break; }
-  if (!pad) { padPrev = []; return; }
+  const pad = activePad();
+  if (!pad) { padPrev = []; createDown = false; return; }
   if (!input.padSeen) {
     // The press that reveals the controller only wakes it: it presses nothing.
     input.padSeen = true; input.padConnected = true;
@@ -135,12 +149,18 @@ export function pollGamepad() {
     jump: btn(0), ok: btn(0), back: btn(1), pause: btn(9),
     pouch: btn(2), // the left face button only: never the stick or d-pad, which would fire it while running
   };
-  const anyNew = pad.buttons.some((b, i) => b.pressed && !padPrev[i]);
+  // Create counts as "any button" as it's let go: held for a second, it reports a bug instead (vendor/report.js).
+  if (pad.buttons[8]?.pressed && !padPrev[8]) { createDown = true; if (!input.blocked()) input.last = 'gamepad'; }
+  if (window.gameReport?.isOpen?.()) createDown = false;
+  const createTap = createDown && !pad.buttons[8]?.pressed;
+  if (createTap) createDown = false;
+  const anyNew = createTap || pad.buttons.some((b, i) => i !== 8 && b.pressed && !padPrev[i]);
   padPrev = pad.buttons.map((b) => b.pressed);
   if (input.blocked()) {
-    // Keep tracking states so the closing press does nothing else.
+    // Whatever's held now does nothing until it's let go, so the closing press does nothing else.
     for (const [a, v] of Object.entries(now)) sources.pad[a] = v;
-    if (anyNew && btn(1)) { window.gameReport?.close?.(); window.otherDevices?.dismiss?.(); }
+    pad.buttons.forEach((b, i) => { if (b.pressed) wakeHeld.add(i); });
+    if (anyNew && pad.buttons[1]?.pressed) { window.gameReport?.close?.(); window.otherDevices?.dismiss?.(); }
     else if (anyNew) window.otherDevices?.dismiss?.();
     return;
   }
@@ -160,8 +180,7 @@ function setPadKind(id) {
 export function rumble(strong = 0.6, weak = 0.3, ms = 120) {
   if (input.last !== 'gamepad') return;
   try {
-    const pads = navigator.getGamepads ? navigator.getGamepads() : [];
-    for (const p of pads) if (p && p.connected) { p.vibrationActuator?.playEffect?.('dual-rumble', { duration: ms, strongMagnitude: strong, weakMagnitude: weak }); break; }
+    activePad()?.vibrationActuator?.playEffect?.('dual-rumble', { duration: ms, strongMagnitude: strong, weakMagnitude: weak });
   } catch { /* no rumble */ }
 }
 

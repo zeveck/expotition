@@ -553,6 +553,7 @@ export function howToPlay(onBack, inPause = false) {
       });
       text(ctx, 'Nobody ever gets hurt. A bump just makes you flinch.', VW / 2, 436, { size: 26, color: UI.red });
       if (dev !== 'pad') text(ctx, game.touch ? 'Plug in a controller and press any button to play with it.' : 'Plug in a controller and press any button (best in Chrome or Edge).' + (window.gameReport?.shown?.() ? ' Ctrl+Shift+F: report a bug.' : ''), VW / 2, 463, { size: 22, color: UI.soft, max: VW - 140 });
+      else if (window.gameReport?.shown?.()) text(ctx, `Hold ${{ ps: 'Create', nintendo: 'the minus button' }[input.padKind] || 'View'} for a second: report a bug.`, VW / 2, 463, { size: 22, color: UI.soft, max: VW - 140 });
       drawButtons(ctx, S);
     },
   };

@@ -181,6 +181,7 @@
   body.portrait #rotate { display: flex; }
   gh-feedback { font-family: 'Patrick Hand', sans-serif; }
 </style>
+<script src="vendor/report.js"></script>
 </head>
 <body>
 <canvas id="game" width="960" height="540"></canvas>
@@ -193,10 +194,11 @@
 <a id="lnk-gallery" class="corner-link" href="https://synapticnoise.com/" target="_blank" rel="noopener">synapticnoise.com</a>
 <a id="lnk-gh" class="corner-link" href="https://github.com/zeveck/expotition" target="_blank" rel="noopener" title="An Expotition to the North Pole on GitHub: how it was made">GitHub</a>
 <div id="rotate"><div><svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#F5ECD8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="38" y="18" width="44" height="78" rx="8" opacity="0.45"/><rect x="21" y="40" width="78" height="44" rx="8" fill="#B5483B" fill-opacity="0.25"/><circle cx="91" cy="62" r="2.5" fill="#F5ECD8"/><path d="M90 26 a34 34 0 0 1 14 22"/><path d="M106 40 l-2 9 l-8 -4"/></g></svg><p style="margin:14px 0 0">Turn your phone sideways to play.</p></div></div>
-<gh-feedback id="report" trigger="none" repo="zeveck/expotition" template="bug.yml"
+<gh-feedback id="report" trigger="none" repo="zeveck/expotition" template="bug.yml" voice gamepad
+  endpoint="https://gamegen-feedback.royal-firefly-5112.workers.dev/feedback" send-screenshot labels="player-report"
+ 
   heading="Report a bug" types="bug,feature" theme="light" color="#B5483B"></gh-feedback>
 <script src="vendor/pwa.js" data-optional></script>
-<script src="vendor/report.js"></script>
 <script src="vendor/other-devices.js" data-optional></script>
 <script src="vendor/gh-feedback.js" data-optional></script>
 <script type="module" src="src/main.js"></script>
